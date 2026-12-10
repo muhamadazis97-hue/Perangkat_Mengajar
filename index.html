@@ -97,6 +97,7 @@
         { key: "A", label: "Alpa", color: "#D9534F" },
     ];
     const JENIS_NILAI = ["Tugas", "Ulangan Harian", "UTS", "UAS", "Praktikum"];
+    const labelJenisNilai = (jenis) => jenis === "UTS" ? "ASTS" : jenis === "UAS" ? "ASAS" : jenis;
     function todayISO() {
         const d = new Date();
         const off = d.getTimezoneOffset();
@@ -2387,12 +2388,12 @@
                     });
                     const daftar = Array.from(map.values()).sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
                     if (daftar.length === 0) {
-                        kolom.push({ jenis: j, header: j, key: null });
+                        kolom.push({ jenis: j, header: labelJenisNilai(j), key: null });
                     }
                     else {
                         daftar.forEach((a, i) => {
                             const judul = a.keterangan ? ` (${a.keterangan.length > 18 ? a.keterangan.slice(0, 18) + "…" : a.keterangan})` : "";
-                            kolom.push({ jenis: j, header: `${j} ${i + 1}${judul}`, key: a.key });
+                            kolom.push({ jenis: j, header: `${labelJenisNilai(j)} ${i + 1}${judul}`, key: a.key });
                         });
                     }
                 });
@@ -2425,7 +2426,7 @@
                         React.createElement(Select, { value: kelas, onChange: setKelas, options: classes, placeholder: "Pilih kelas" })),
                     React.createElement("div", { style: { minWidth: 160 } },
                         React.createElement("label", { style: label }, "Jenis Penilaian"),
-                        React.createElement(Select, { value: jenis, onChange: setJenis, options: JENIS_NILAI })),
+                        React.createElement(Select, { value: jenis, onChange: setJenis, options: JENIS_NILAI.map((j) => ({ value: j, label: labelJenisNilai(j) })) })),
                     React.createElement("div", { style: { minWidth: 160 } },
                         React.createElement("label", { style: label }, "Tanggal"),
                         React.createElement("input", { type: "date", value: tanggal, onChange: (e) => setTanggal(e.target.value), style: inputStyle })),
@@ -2521,7 +2522,7 @@
                         React.createElement("div", { style: { width: 150 } },
                             React.createElement(Select, { value: filterKelasRiwayat, onChange: setFilterKelasRiwayat, options: ["Semua", ...classes] })),
                         React.createElement("div", { style: { width: 170 } },
-                            React.createElement(Select, { value: filterJenisRiwayat, onChange: setFilterJenisRiwayat, options: ["Semua", ...JENIS_NILAI] })),
+                            React.createElement(Select, { value: filterJenisRiwayat, onChange: setFilterJenisRiwayat, options: [{ value: "Semua", label: "Semua" }, ...JENIS_NILAI.map((j) => ({ value: j, label: labelJenisNilai(j) }))] })),
                         React.createElement("button", { style: btnPrimary, onClick: unduhRekapPerSiswa },
                             React.createElement(FileSpreadsheet, { size: 15 }),
                             " Unduh Rekap per Siswa"),
@@ -2555,7 +2556,7 @@
                                         React.createElement("td", { style: td }, (s === null || s === void 0 ? void 0 : s.nama) || "(dihapus)"),
                                         React.createElement("td", { style: td }, g.kelas),
                                         React.createElement("td", { style: td },
-                                            React.createElement(Select, { value: editForm.jenis, onChange: (v) => setEditForm({ ...editForm, jenis: v }), options: JENIS_NILAI })),
+                                            React.createElement(Select, { value: editForm.jenis, onChange: (v) => setEditForm({ ...editForm, jenis: v }), options: JENIS_NILAI.map((j) => ({ value: j, label: labelJenisNilai(j) })) })),
                                         React.createElement("td", { style: td },
                                             React.createElement("input", { type: "number", min: 0, max: 100, value: editForm.nilai, onChange: (e) => setEditForm({ ...editForm, nilai: e.target.value }), style: { ...inputStyle, width: 70, padding: "6px 6px", textAlign: "center" } })),
                                         React.createElement("td", { style: td },
@@ -2853,7 +2854,7 @@
                     React.createElement(Select, { value: filterKelas, onChange: setFilterKelas, options: ["Semua", ...classes] })),
                 React.createElement("div", { style: { minWidth: 170 } },
                     React.createElement("label", { style: label }, "Jenis Tugas/Nilai"),
-                    React.createElement(Select, { value: filterJenis, onChange: setFilterJenis, options: ["Semua", ...JENIS_NILAI] })),
+                    React.createElement(Select, { value: filterJenis, onChange: setFilterJenis, options: [{ value: "Semua", label: "Semua" }, ...JENIS_NILAI.map((j) => ({ value: j, label: labelJenisNilai(j) }))] })),
                 React.createElement("div", { style: { minWidth: 100 } },
                     React.createElement("label", { style: label }, "Batas KKM"),
                     React.createElement("input", { type: "number", min: 0, max: 100, value: kkm, onChange: (e) => setKkm(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
@@ -3297,7 +3298,7 @@
                     var _a;
                     return (React.createElement("div", { key: j },
                         React.createElement("label", { style: label },
-                            j,
+                            labelJenisNilai(j),
                             " (%)"),
                         React.createElement("input", { type: "number", min: 0, max: 100, value: (_a = localBobot[j]) !== null && _a !== void 0 ? _a : 0, onChange: (e) => ubahBobot(j, e.target.value), style: { ...inputStyle, textAlign: "center" } })));
                 })),
@@ -3420,7 +3421,7 @@
                                     ? kolom.map((c) => (React.createElement("th", { key: c.key, style: { ...th, textAlign: "center", minWidth: 76 } },
                                         c.label,
                                         c.sub && (React.createElement("div", { style: { fontWeight: 400, fontSize: 10.5, color: "#A9B6B4" } }, c.sub.length > 14 ? c.sub.slice(0, 14) + "…" : c.sub)))))
-                                    : JENIS_NILAI.map((j) => (React.createElement("th", { key: j, style: { ...th, textAlign: "center" } }, j))),
+                                    : JENIS_NILAI.map((j) => (React.createElement("th", { key: j, style: { ...th, textAlign: "center" } }, labelJenisNilai(j)))),
                                 React.createElement("th", { style: { ...th, textAlign: "center" } }, "Nilai Rapor"))),
                         React.createElement("tbody", null, siswaKelas.map((s, idx) => {
                             var _a;
