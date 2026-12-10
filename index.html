@@ -1442,11 +1442,11 @@
                         React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 20, color: "#18181B" } }, (_a = NAV.find((n) => n.key === tab)) === null || _a === void 0 ? void 0 : _a.label),
                         React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginTop: 2 } }, formatTanggal(todayISO())))),
                 React.createElement("main", { style: { flex: 1, minHeight: 0, overflowY: "auto", padding: "20px 24px 100px" } },
-                    tab === "dashboard" && (React.createElement(Dashboard, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
-                    tab === "absensi" && (React.createElement(Absensi, { classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
-                    tab === "nilai" && (React.createElement(InputNilai, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
-                    tab === "jurnal" && (React.createElement(JurnalMengajar, { classes: classes, journal: journal, jadwal: jadwal, onSave: persistJournal, notify: notify })),
-                    tab === "remidial" && (React.createElement(Remidial, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
+                    tab === "dashboard" && (React.createElement(Dashboard, { logoKustom: logoKustom, classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
+                    tab === "absensi" && (React.createElement(Absensi, { logoKustom: logoKustom, classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
+                    tab === "nilai" && (React.createElement(InputNilai, { logoKustom: logoKustom, classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
+                    tab === "jurnal" && (React.createElement(JurnalMengajar, { logoKustom: logoKustom, classes: classes, journal: journal, jadwal: jadwal, onSave: persistJournal, notify: notify })),
+                    tab === "remidial" && (React.createElement(Remidial, { logoKustom: logoKustom, classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
                     tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, profil: profil, tahunAjaran: tahunAjaran, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, notify: notify })),
                     tab === "akademik" && (React.createElement(AkademikTools, { classes: classes, students: students, grades: grades, attendance: attendance, raporNilai: raporNilai, catatanSiswa: catatanSiswa, setCatatanSiswa: async (v) => { setCatatanSiswa(v); await saveKey("catatan-anekdot-siswa", v); }, poinAktif: poinAktif, setPoinAktif: async (v) => { setPoinAktif(v); await saveKey("poin-keaktifan", v); }, onSaveGrades: persistGrades, siswaAktif: siswaAktif, setSiswaAktif: setSiswaAktif, notify: notify })),
                     tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
@@ -1560,7 +1560,36 @@
     // ----------------------------------------------------------------------------
     // Dashboard
     // ----------------------------------------------------------------------------
-    function Dashboard({ classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, onOpenStudent, notify }) {
+    async function salinLaporanWhatsApp(teks, notify) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(teks);
+            else {
+                const area = document.createElement("textarea"); area.value = teks; area.style.position = "fixed"; area.style.opacity = "0";
+                document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove();
+            }
+            notify("Laporan berhasil disalin. Silakan tempel ke WhatsApp.");
+        } catch (e) { notify("Gagal menyalin laporan. Izinkan akses clipboard pada browser."); }
+    }
+    function cetakLaporanSekolah(judul, subjudul, headers, rows, logo) {
+        const escapeHtml = (v) => String(v == null ? "-" : v).replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+        const img = logo || (typeof LOGO_SEKOLAH_B64 !== "undefined" ? `data:image/png;base64,${LOGO_SEKOLAH_B64}` : "");
+        const w = window.open("", "_blank");
+        if (!w) { alert("Izinkan pop-up untuk mencetak atau menyimpan PDF."); return; }
+        w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(judul)}</title><style>
+        @page{size:A4 landscape;margin:15mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#111;margin:0}
+        .kop{display:flex;align-items:center;gap:16px;border-bottom:3px double #111;padding-bottom:10px;margin-bottom:16px}.kop img{width:72px;height:72px;object-fit:contain}
+        .identitas{text-align:center;flex:1}.identitas h2{font-size:17px;margin:0 0 5px}.identitas p{margin:2px 0;font-size:11px}
+        h3{text-align:center;font-size:15px;margin:14px 0 4px}.sub{text-align:center;margin:0 0 14px;color:#333}
+        table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #333;padding:6px;text-align:left;vertical-align:top}th{text-align:center;background:#eee}
+        .ttd{display:flex;justify-content:space-between;margin:34px 30px 0;text-align:center;break-inside:avoid}.ttd div{width:240px}.space{height:68px}
+        @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+        </style></head><body><div class="kop">${img?`<img src="${escapeHtml(img)}">`:""}<div class="identitas"><h2>PEMERINTAH KABUPATEN SANGGAU</h2><h2>SMP NEGERI 2 SANGGAU</h2><p>Kabupaten Sanggau, Kalimantan Barat</p></div><div style="width:72px"></div></div>
+        <h3>${escapeHtml(judul)}</h3><p class="sub">${escapeHtml(subjudul || "")}</p><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+        <div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<div class="space"></div><b>( ........................................ )</b><br>NIP. ................................</div><div>Sanggau, ${new Date().toLocaleDateString("id-ID")}<br>Guru Mata Pelajaran<div class="space"></div><b>( ........................................ )</b><br>NIP. ................................</div></div>
+        <script>window.onload=()=>setTimeout(()=>window.print(),350);<\/script></body></html>`);
+        w.document.close();
+    }
+    function Dashboard({ logoKustom, classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, onOpenStudent, notify }) {
         const today = todayISO();
         const [selectedSemester, setSelectedSemester] = useState(semesterOf(today).key);
         const sudahDiingatkanRef = useRef(new Set());
@@ -1791,6 +1820,7 @@
                     })())))))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Siswa Tidak Hadir Hari Ini"),
+                React.createElement("button", { style: { ...btnGhost, marginBottom: 10 }, onClick: () => salinLaporanWhatsApp(`LAPORAN SISWA TIDAK HADIR\n${formatTanggal(today)}\n\n${siswaTidakHadirHariIni.map(s => { const st = STATUS_HADIR.find(x => x.key === s.status); return `- ${s.nama} (${s.kelas}): ${(st && st.label) || s.status}`; }).join("\n") || "Tidak ada siswa tidak hadir."}`, notify) }, "Salin Laporan untuk WhatsApp"),
                 React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } }, formatTanggal(today)),
                 siswaTidakHadirHariIni.length === 0 ? (React.createElement(EmptyState, { icon: ClipboardCheck, title: "Belum ada catatan siswa tidak hadir hari ini", hint: "Data muncul setelah absensi diisi di menu Absensi" })) : (React.createElement("div", { style: { overflowX: "auto" } },
                     React.createElement("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 13 } },
@@ -1883,6 +1913,24 @@
                                 } }, r.persenHadir === null ? "-" : `${r.persenHadir.toFixed(0)}%`))))))))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, color: "#18181B" } }, "Belum Mengumpulkan Tugas / Ulangan"),
+                React.createElement("button", { style: { ...btnGhost, marginBottom: 10 }, onClick: () => {
+                    const perKelas = belumMengumpulkan.map(r => {
+                        const siswaMap = new Map();
+                        r.assignments.forEach(a => {
+                            const label = `${a.jenis}: ${a.keterangan || "tanpa keterangan"} (${a.tanggal})`;
+                            a.missing.forEach(s => {
+                                if (!siswaMap.has(s.id)) siswaMap.set(s.id, { nama: s.nama, tugas: [] });
+                                siswaMap.get(s.id).tugas.push(label);
+                            });
+                        });
+                        const daftar = Array.from(siswaMap.values()).sort((a,b) => a.nama.localeCompare(b.nama, "id"))
+                            .map((s,i) => `${i+1}. ${s.nama}\n   Belum: ${[...new Set(s.tugas)].join("; ")}`);
+                        return `KELAS ${r.kelas}\n${daftar.join("\n")}`;
+                    });
+                    const totalSiswa = belumMengumpulkan.reduce((n,r) => n + new Set(r.assignments.flatMap(a => a.missing.map(s => s.id))).size, 0);
+                    const laporan = `LAPORAN SISWA BELUM MENGUMPULKAN TUGAS / ULANGAN\n${semesterLabelFromKey(selectedSemester)}\n\n${perKelas.join("\n\n") || "Tidak ada siswa yang tercatat belum mengumpulkan."}\n\nJumlah siswa (akumulasi per kelas): ${totalSiswa}`;
+                    salinLaporanWhatsApp(laporan, notify);
+                } }, "Salin Laporan untuk WhatsApp"),
                 React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } },
                     "Mencakup semua tugas & ulangan harian (termasuk yang keterangannya berbeda) pada ",
                     semesterLabelFromKey(selectedSemester),
@@ -1939,7 +1987,7 @@
     // ----------------------------------------------------------------------------
     // Absensi
     // ----------------------------------------------------------------------------
-    function Absensi({ classes, students, attendance, onSave, logOtomatis, onSaveLog, onOpenStudent, notify }) {
+    function Absensi({ logoKustom, classes, students, attendance, onSave, logOtomatis, onSaveLog, onOpenStudent, notify }) {
         const today = todayISO();
         const [kelas, setKelas] = useState(classes[0] || "");
         const [tanggal, setTanggal] = useState(today);
@@ -2155,13 +2203,14 @@
                 React.createElement("div", { style: { marginLeft: "auto" } },
                     React.createElement("button", { style: btnGhost, onClick: unduhExcel },
                         React.createElement(Download, { size: 15 }),
-                        " Unduh Excel")))));
+                        " Unduh Excel"),
+                    React.createElement("button", { style: btnGhost, onClick: () => cetakLaporanSekolah("REKAP ABSENSI", `Kelas ${kelas} · Bulan ${bulanRekap}`, ["No.","Nama Siswa","NIS","Hadir","Sakit","Izin","Alpa","Total","% Kehadiran"], rekapBulanan.map((s,i)=>[i+1,s.nama,s.nis||"-",s.counts.H,s.counts.S,s.counts.I,s.counts.A,s.total,s.persenHadir===null?"-":`${s.persenHadir.toFixed(0)}%`]), logoKustom) }, "Cetak / Simpan PDF")))));
     }
     const label = { display: "block", fontSize: 12, fontWeight: 600, color: "#52525B", marginBottom: 5 };
     // ----------------------------------------------------------------------------
     // Input Nilai
     // ----------------------------------------------------------------------------
-    function InputNilai({ classes, students, grades, onSave, notify }) {
+    function InputNilai({ logoKustom, classes, students, grades, onSave, notify }) {
         const [kelas, setKelas] = useState(classes[0] || "");
         const [jenis, setJenis] = useState(JENIS_NILAI[0]);
         const [tanggal, setTanggal] = useState(todayISO());
@@ -2518,6 +2567,7 @@
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 10 } },
                     React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, color: "#18181B" } }, "Riwayat Nilai"),
+                    React.createElement("button", { style: btnGhost, onClick: () => { const rows = riwayat.map((g,i)=>{const st=students.find(x=>x.id===g.studentId);return [i+1,(st&&st.nama)||"(siswa dihapus)",g.kelas,g.jenis,g.nilai,g.tanggal,g.keterangan||"-"];}); cetakLaporanSekolah("DAFTAR NILAI", `Kelas: ${filterKelasRiwayat} · Jenis: ${filterJenisRiwayat}`, ["No.","Nama Siswa","Kelas","Jenis Penilaian","Nilai","Tanggal","Keterangan"], rows, logoKustom); } }, "Cetak / Simpan PDF"),
                     React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } },
                         React.createElement("div", { style: { width: 150 } },
                             React.createElement(Select, { value: filterKelasRiwayat, onChange: setFilterKelasRiwayat, options: ["Semua", ...classes] })),
@@ -2631,7 +2681,7 @@
     // ----------------------------------------------------------------------------
     // Jurnal Mengajar
     // ----------------------------------------------------------------------------
-    function JurnalMengajar({ classes, journal, jadwal, onSave, notify }) {
+    function JurnalMengajar({ logoKustom, classes, journal, jadwal, onSave, notify }) {
         const blank = { tanggal: todayISO(), kelas: classes[0] || "", jamKe: "", materi: "", kegiatan: "", catatan: "" };
         const [form, setForm] = useState(blank);
         const [editId, setEditId] = useState(null);
@@ -2677,6 +2727,18 @@
             }
         };
         const list = useMemo(() => [...journal].sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1)), [journal]);
+        const salinKeKelasLain = async (j) => {
+            const tujuan = window.prompt(`Salin jurnal ke kelas mana?\nKelas tersedia: ${classes.filter(k => k !== j.kelas).join(", ")}`);
+            if (!tujuan) return;
+            if (!classes.includes(tujuan) || tujuan === j.kelas) { notify("Nama kelas tujuan tidak valid"); return; }
+            await onSave([{ ...j, id: uid(), kelas: tujuan, otomatis: false }, ...journal]);
+            notify(`Jurnal berhasil disalin ke kelas ${tujuan}`);
+        };
+        const progresKelas = classes.map(k => {
+            const terakhir = list.find(j => j.kelas === k);
+            return { kelas: k, terakhir };
+        });
+        const tanggalTerbaru = list.length ? list[0].tanggal : "";
         const unduhExcel = () => {
             if (list.length === 0) {
                 notify("Belum ada data jurnal untuk diunduh");
@@ -2757,9 +2819,16 @@
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 10 } },
                     React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, color: "#18181B" } }, "Riwayat Jurnal"),
-                    React.createElement("button", { style: btnGhost, onClick: unduhExcel },
-                        React.createElement(Download, { size: 15 }),
-                        " Unduh Excel")),
+                    React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+                        React.createElement("button", { style: btnGhost, onClick: unduhExcel }, React.createElement(Download, { size: 15 }), " Unduh Excel"),
+                        React.createElement("button", { style: btnGhost, onClick: () => cetakLaporanSekolah("JURNAL MENGAJAR", "Rekap jurnal pembelajaran", ["No.","Tanggal","Kelas","Jam ke-","Materi","Kegiatan Pembelajaran","Catatan / Refleksi"], list.map((j,i)=>[i+1,j.tanggal,j.kelas,j.jamKe||"-",j.materi,j.kegiatan||"-",j.catatan||"-"]), logoKustom) }, "Cetak / Simpan PDF"))),
+                React.createElement("div", { style: { ...card, marginBottom: 0 } },
+                    React.createElement("div", { style: { fontWeight: 700, marginBottom: 8 } }, "Progres Materi Kelas Paralel"),
+                    React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 10 } }, "Dibandingkan dengan tanggal jurnal terbaru: ", tanggalTerbaru || "belum ada jurnal"),
+                    React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 8 } }, progresKelas.map(x => React.createElement("div", { key: x.kelas, style: { border: "1px solid #E4E4E7", borderRadius: 8, padding: 10 } },
+                        React.createElement("b", null, `Kelas ${x.kelas}`),
+                        React.createElement("div", { style: { fontSize: 12, marginTop: 4 } }, x.terakhir ? `${x.terakhir.tanggal} · ${x.terakhir.materi}` : "Belum memiliki jurnal"),
+                        React.createElement("div", { style: { fontSize: 11, fontWeight: 700, color: !x.terakhir || (tanggalTerbaru && x.terakhir.tanggal < tanggalTerbaru) ? "#B45309" : "#15803D", marginTop: 5 } }, !x.terakhir ? "Belum tercatat" : (tanggalTerbaru && x.terakhir.tanggal < tanggalTerbaru ? "Tertinggal dari kelas lain" : "Progres terbaru")))))),
                 list.length === 0 ? (React.createElement(EmptyState, { icon: BookOpen, title: "Belum ada entri jurnal" })) : (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 10 } }, list.map((j) => (React.createElement("div", { key: j.id, style: { border: "1px solid #E4E4E7", borderRadius: 12, padding: 14 } },
                     React.createElement("div", { style: { display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" } },
                         React.createElement("div", { style: { fontSize: 12, color: "#71717A" } },
@@ -2777,7 +2846,8 @@
                                     borderRadius: 99,
                                     padding: "2px 8px",
                                 } }, "Otomatis \u2014 periksa & sesuaikan"))),
-                        React.createElement("div", { style: { display: "flex", gap: 10 } },
+                        React.createElement("div", { style: { display: "flex", gap: 10, flexWrap: "wrap" } },
+                            React.createElement("button", { onClick: () => salinKeKelasLain(j), style: { border: "none", background: "none", color: "#15803D", fontSize: 12, fontWeight: 600 } }, "Salin ke Kelas Lain"),
                             React.createElement("button", { onClick: () => edit(j), style: { border: "none", background: "none", color: "#4C7DE0" } },
                                 React.createElement(Pencil, { size: 14 })),
                             React.createElement("button", { onClick: () => hapus(j.id), style: { border: "none", background: "none", color: "#D9534F" } },
@@ -2791,7 +2861,7 @@
     // ----------------------------------------------------------------------------
     // Remidial
     // ----------------------------------------------------------------------------
-    function Remidial({ classes, students, grades, onSave, notify }) {
+    function Remidial({ logoKustom, classes, students, grades, onSave, notify }) {
         const [filterKelas, setFilterKelas] = useState("Semua");
         const [filterJenis, setFilterJenis] = useState("Semua");
         const [kkm, setKkm] = useState(75);
@@ -2859,9 +2929,8 @@
                     React.createElement("label", { style: label }, "Batas KKM"),
                     React.createElement("input", { type: "number", min: 0, max: 100, value: kkm, onChange: (e) => setKkm(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
                 React.createElement("div", { style: { marginLeft: "auto" } },
-                    React.createElement("button", { style: btnGhost, onClick: unduhExcel },
-                        React.createElement(Download, { size: 15 }),
-                        " Unduh Excel"))),
+                    React.createElement("button", { style: btnGhost, onClick: unduhExcel }, React.createElement(Download, { size: 15 }), " Unduh Excel"),
+                    React.createElement("button", { style: btnGhost, onClick: () => salinLaporanWhatsApp(`LAPORAN REMIDIAL · KKM ${kkm}\nFilter kelas: ${filterKelas} · Jenis: ${filterJenis}\n\n${daftarRemidial.map((g,i)=>{const s=students.find(x=>x.id===g.studentId);return `${i+1}. ${(s&&s.nama)||"(siswa dihapus)"} — Kelas ${g.kelas}\n   ${g.jenis} | Nilai awal: ${g.nilaiAsli!==undefined?g.nilaiAsli:g.nilai} | Nilai terbaru: ${g.nilai} | Tgl remedial: ${g.tanggalRemedial||"-"}\n   Keterangan: ${g.keterangan||"-"}`;}).join("\n") || "Tidak ada data remedial."}`, notify) }, "Salin Laporan untuk WhatsApp"))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } },
                     "Siswa Perlu Remidial (Nilai < ",
