@@ -13,10 +13,9 @@
   body { background: #FAFAFA; -webkit-text-size-adjust: 100%; }
   #muat { font-family: sans-serif; color: #71717A; padding: 40px; text-align: center; }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<script>if (typeof window.XLSX === "undefined") { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" onerror="document.write('<script src=https://unpkg.com/react@18.3.1/umd/react.production.min.js><\/script>')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" onerror="document.write('<script src=https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js><\/script>')"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" onerror="document.write('<script src=https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js><\/script>')"></script>
 <script>
   // Penyimpanan data: disimpan di browser perangkat ini (localStorage), dengan cadangan di memori
   // bila localStorage tidak tersedia. Data TIDAK dikirim ke server mana pun.
@@ -1361,7 +1360,6 @@
         }
         return (React.createElement("div", { style: shell },
             React.createElement("style", null, `
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
         * { box-sizing: border-box; }
         :root {
           --latar: #FAFAFA;
@@ -3480,12 +3478,89 @@
         const deskripsi = (sid) => { const rap=raporNilai.find(r=>r.studentId===sid); const arr=grades.filter(g=>g.studentId===sid && Number.isFinite(Number(g.nilai))).map(g=>{const key=`${g.jenis}|${g.tanggal}|${g.keterangan||""}`; const nilai=rap && rap.komponen && rap.komponen[key]!==undefined?Number(rap.komponen[key]):Number(g.nilai); return {...g,nilai};}); if(!arr.length)return {tinggi:"Belum ada data sumatif",rendah:"Belum ada data sumatif"}; const sorted=[...arr].sort((a,b)=>Number(b.nilai)-Number(a.nilai)); const label=(g)=>{const teks=g.keterangan||g.jenis||"materi pembelajaran"; const idx=lmList.findIndex(x=>x && teks.toLowerCase().includes(String(x).toLowerCase())); return idx>=0?`LM ${idx+1} (${lmList[idx]})`:teks;}; const hi=sorted[0],lo=sorted[sorted.length-1]; return {tinggi:`Menunjukkan capaian sangat baik pada ${label(hi)} dengan nilai ${hi.nilai}.`,rendah:`Perlu meningkatkan pemahaman dan latihan pada ${label(lo)} (nilai ${lo.nilai}).`}; };
         const eksporDeskripsi = () => { const rows=students.filter(s=>s.kelas===kelasDeskripsi).map(s=>({Nama:s.nama,Kelas:s.kelas,Deskripsi_Capaian_Tertinggi:deskripsi(s.id).tinggi,Deskripsi_Capaian_Terendah:deskripsi(s.id).rendah})); if(!rows.length){notify("Tidak ada siswa pada kelas ini");return;} exportToExcel(rows,`Deskripsi_Capaian_${kelasDeskripsi}.xlsx`,`Deskripsi ${kelasDeskripsi}`); };
         const panel={...card};
-        return React.createElement("div",{style:{display:"flex",flexDirection:"column",gap:16}},
-            React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Profil & Rekam Jejak Individual Siswa"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Pilih siswa untuk melihat absensi, nilai, tugas yang belum tercatat, dan catatan anekdot."),
-                React.createElement("div",{style:{display:"flex",gap:10,flexWrap:"wrap",marginBottom:12}},React.createElement("div",{style:{minWidth:130}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelas,onChange:v=>{setKelas(v);setPilihan("");},options:classes})),React.createElement("div",{style:{flex:1,minWidth:220}},React.createElement("label",{style:label},"Nama siswa"),React.createElement(Select,{value:pilihan,onChange:setPilihan,options:[{value:"",label:"Pilih siswa"},...siswaKelas.map(s=>({value:s.id,label:s.nama}))]}))),
-                siswa?React.createElement(React.Fragment,null,React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(110px,1fr))",gap:8,marginBottom:12}},[...[{k:"Hadir",v:rekapHadir.H},{k:"Sakit",v:rekapHadir.S},{k:"Izin",v:rekapHadir.I},{k:"Alpa",v:rekapHadir.A},{k:"Rata-rata nilai",v:average(nilaiSiswa.map(g=>Number(g.nilai)))??"-"}].map(x=>React.createElement("div",{style:{background:"#F4F4F5",borderRadius:9,padding:10}},React.createElement("div",{style:{fontSize:11,color:"#71717A"}},x.k),React.createElement("div",{style:{fontWeight:700,fontSize:20}},x.v)))),React.createElement("div",{style:{fontSize:13,fontWeight:700,margin:"8px 0"}},"Tren nilai"),React.createElement("div",{style:{display:"flex",gap:6,flexWrap:"wrap",marginBottom:12}},nilaiSiswa.slice(-12).map(g=>React.createElement("span",{key:g.id,style:pillStyle},`${g.tanggal||"-"} · ${g.jenis}: ${g.nilai}`))),React.createElement("div",{style:{fontSize:13,fontWeight:700,marginBottom:6}},"Tugas yang masih bolong"),tugasBolong.length?React.createElement("ul",{style:{marginTop:0}},tugasBolong.map((t,i)=>React.createElement("li",{key:i,style:{fontSize:12.5}},`${t.jenis} · ${t.tanggal} · ${t.keterangan||"Tanpa keterangan"}`))):React.createElement("div",{style:{fontSize:12,color:"#2F8F7A",marginBottom:10}},"Tidak ada tugas yang terdeteksi bolong."),React.createElement("div",{style:{borderTop:"1px solid #E4E4E7",paddingTop:12,marginTop:10}},React.createElement("div",{style:{fontWeight:700,fontSize:13,marginBottom:8}},"Catatan Anekdot / Sikap"),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:8}},React.createElement(Select,{value:jenisCatatan,onChange:setJenisCatatan,options:["Sikap / Anekdot","Prestasi","Keaktifan","Perilaku"]}),React.createElement("input",{value:catatan,onChange:e=>setCatatan(e.target.value),placeholder:"Tulis catatan perkembangan siswa…",style:{...inputStyle,flex:1,minWidth:180}}),React.createElement("button",{style:btnPrimary,onClick:simpanCatatan},"Simpan Catatan")),(catatanSiswa[siswa.id]||[]).slice().reverse().map(c=>React.createElement("div",{key:c.id,style:{fontSize:12.5,padding:"7px 0",borderTop:"1px solid #F4F4F5"}},React.createElement("b",null,`${c.tanggal} · ${c.jenis}: `),c.teks))))):React.createElement(EmptyState,{icon:Users,title:"Pilih siswa untuk membuka profil"})),
+        const profilSiswa = siswa ? React.createElement(React.Fragment, null,
+            React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(110px,1fr))", gap: 8, marginBottom: 12 } },
+                ...[
+                    { k: "Hadir", v: rekapHadir.H },
+                    { k: "Sakit", v: rekapHadir.S },
+                    { k: "Izin", v: rekapHadir.I },
+                    { k: "Alpa", v: rekapHadir.A },
+                    { k: "Rata-rata nilai", v: average(nilaiSiswa.map(g => Number(g.nilai))) ?? "-" }
+                ].map(x => React.createElement("div", { style: { background: "#F4F4F5", borderRadius: 9, padding: 10 } },
+                    React.createElement("div", { style: { fontSize: 11, color: "#71717A" } }, x.k),
+                    React.createElement("div", { style: { fontWeight: 700, fontSize: 20 } }, x.v)
+                ))
+            ),
+            React.createElement("div", { style: { fontSize: 13, fontWeight: 700, margin: "8px 0" } }, "Tren nilai"),
+            React.createElement("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 } },
+                nilaiSiswa.slice(-12).map(g => React.createElement("span", { key: g.id, style: pillStyle }, `${g.tanggal || "-"} · ${g.jenis}: ${g.nilai}`))
+            ),
+            React.createElement("div", { style: { fontSize: 13, fontWeight: 700, marginBottom: 6 } }, "Tugas yang masih bolong"),
+            tugasBolong.length
+                ? React.createElement("ul", { style: { marginTop: 0 } }, tugasBolong.map((t, i) => React.createElement("li", { key: i, style: { fontSize: 12.5 } }, `${t.jenis} · ${t.tanggal} · ${t.keterangan || "Tanpa keterangan"}`)))
+                : React.createElement("div", { style: { fontSize: 12, color: "#2F8F7A", marginBottom: 10 } }, "Tidak ada tugas yang terdeteksi bolong."),
+            React.createElement("div", { style: { borderTop: "1px solid #E4E4E7", paddingTop: 12, marginTop: 10 } },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 13, marginBottom: 8 } }, "Catatan Anekdot / Sikap"),
+                React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 } },
+                    React.createElement(Select, { value: jenisCatatan, onChange: setJenisCatatan, options: ["Sikap / Anekdot", "Prestasi", "Keaktifan", "Perilaku"] }),
+                    React.createElement("input", { value: catatan, onChange: e => setCatatan(e.target.value), placeholder: "Tulis catatan perkembangan siswa…", style: { ...inputStyle, flex: 1, minWidth: 180 } }),
+                    React.createElement("button", { style: btnPrimary, onClick: simpanCatatan }, "Simpan Catatan")
+                ),
+                (catatanSiswa[siswa.id] || []).slice().reverse().map(c => React.createElement("div", { key: c.id, style: { fontSize: 12.5, padding: "7px 0", borderTop: "1px solid #F4F4F5" } },
+                    React.createElement("b", null, `${c.tanggal} · ${c.jenis}: `), c.teks
+                ))
+            )
+        ) : React.createElement(EmptyState, { icon: Users, title: "Pilih siswa untuk membuka profil" });
+        const classroomPanel = React.createElement("div", { style: panel },
+            React.createElement("div", { style: { fontWeight: 700, fontSize: 16, marginBottom: 5 } }, "Classroom Tools · IPA"),
+            React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } }, "Alat cepat untuk tanya jawab, presentasi, pembagian kelompok, dan pencatatan keaktifan."),
+            React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "end", marginBottom: 12 } },
+                React.createElement("div", { style: { minWidth: 130 } }, React.createElement("label", { style: label }, "Kelas"), React.createElement(Select, { value: kelas, onChange: setKelas, options: classes })),
+                React.createElement("button", { style: btnPrimary, onClick: acak }, "Acak Nama Siswa"),
+                hasilAcak && React.createElement("div", { style: { padding: 10, background: "#F4F4F5", borderRadius: 8, fontWeight: 700 } }, hasilAcak.nama)
+            ),
+            React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "end" } },
+                React.createElement("div", null, React.createElement("label", { style: label }, "Metode pembagian"), React.createElement(Select, { value: modeKelompok, onChange: setModeKelompok, options: [{ value: "acak", label: "Acak merata" }, { value: "gender", label: "Seimbang jenis kelamin" }, { value: "nilai", label: "Sebar capaian nilai" }] })),
+                React.createElement("div", { style: { width: 90 } }, React.createElement("label", { style: label }, "Jumlah grup"), React.createElement("input", { type: "number", min: 2, max: 20, value: jumlahKelompok, onChange: e => setJumlahKelompok(e.target.value), style: inputStyle })),
+                React.createElement("button", { style: btnGhost, onClick: bagiKelompok }, "Buat Kelompok")
+            ),
+            kelompok.length > 0 && React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 8, marginTop: 12 } },
+                kelompok.map((g, i) => React.createElement("div", { key: i, style: { background: "#F4F4F5", borderRadius: 8, padding: 10 } },
+                    React.createElement("b", null, `Kelompok ${i + 1}`),
+                    ...g.map(x => React.createElement("div", { key: x.id, style: { fontSize: 12.5, marginTop: 4 } }, x.nama))
+                ))
+            ),
+            React.createElement("div", { style: { borderTop: "1px solid #E4E4E7", marginTop: 14, paddingTop: 12 } },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 13, marginBottom: 8 } }, "Poin Keaktifan Cepat"),
+                React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "end", flexWrap: "wrap", marginBottom: 8 } },
+                    React.createElement("div", { style: { width: 100 } }, React.createElement("label", { style: label }, "Poin"), React.createElement("input", { type: "number", min: 1, max: 20, value: poin, onChange: e => setPoin(e.target.value), style: inputStyle })),
+                    React.createElement("span", { style: { fontSize: 12, color: "#71717A" } }, "Klik + pada siswa yang aktif."),
+                    React.createElement("div", { style: { width: 130 } }, React.createElement("label", { style: label }, "Nilai per poin"), React.createElement("input", { type: "number", min: 0.1, step: 0.1, value: konversiPerPoin, onChange: e => setKonversiPerPoin(e.target.value), style: inputStyle })),
+                    React.createElement("button", { style: btnPrimary, onClick: konversiPoin }, "Konversi ke Nilai Tugas")
+                ),
+                React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 6 } },
+                    siswaKelas.map(s => React.createElement("div", { key: s.id, style: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: 7, border: "1px solid #E4E4E7", borderRadius: 8 } },
+                        React.createElement("span", { style: { fontSize: 12.5 } }, s.nama),
+                        React.createElement("button", { style: { ...btnGhost, padding: "4px 9px" }, onClick: () => tambahPoin(s.id) }, "+"),
+                        React.createElement("b", { style: { fontSize: 12 } }, (poinAktif || []).filter(x => x.studentId === s.id && !x.terkonversi).reduce((a, x) => a + Number(x.poin || 0), 0))
+                    ))
+                ),
+                React.createElement("div", { style: { fontSize: 11.5, color: "#71717A", marginTop: 8 } }, "Total poin tersimpan dan dapat dijadikan referensi tambahan nilai tugas; belum otomatis mengubah nilai rapor.")
+            )
+        );
+        return React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
+            React.createElement("div", { style: panel },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 16, marginBottom: 5 } }, "Profil & Rekam Jejak Individual Siswa"),
+                React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } }, "Pilih siswa untuk melihat absensi, nilai, tugas yang belum tercatat, dan catatan anekdot."),
+                React.createElement("div", { style: { display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 } },
+                    React.createElement("div", { style: { minWidth: 130 } }, React.createElement("label", { style: label }, "Kelas"), React.createElement(Select, { value: kelas, onChange: v => { setKelas(v); setPilihan(""); }, options: classes })),
+                    React.createElement("div", { style: { flex: 1, minWidth: 220 } }, React.createElement("label", { style: label }, "Nama siswa"), React.createElement(Select, { value: pilihan, onChange: setPilihan, options: [{ value: "", label: "Pilih siswa" }, ...siswaKelas.map(s => ({ value: s.id, label: s.nama }))] }))
+                ),
+                profilSiswa
+            ),
             React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Generator Deskripsi Capaian Kompetensi e-Rapor"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Draf dibuat dari nilai sumatif tertinggi dan terendah yang tersedia. Periksa kesesuaian redaksi dengan tujuan pembelajaran sebelum ditempel ke e-Rapor."),React.createElement("div",{style:{display:"flex",gap:10,alignItems:"end",flexWrap:"wrap"}},React.createElement("div",{style:{minWidth:140}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelasDeskripsi,onChange:setKelasDeskripsi,options:classes})),React.createElement("button",{style:btnPrimary,onClick:eksporDeskripsi},React.createElement(Download,{size:15})," Ekspor Deskripsi Excel")),React.createElement("div",{style:{overflowX:"auto",marginTop:12}},React.createElement("table",{style:{width:"100%",borderCollapse:"collapse",fontSize:12.5}},React.createElement("thead",null,React.createElement("tr",null,...["Nama","Capaian Tertinggi","Capaian Perlu Ditingkatkan"].map(t=>React.createElement("th",{style:th},t)))),React.createElement("tbody",null,students.filter(s=>s.kelas===kelasDeskripsi).map(s=>{const d=deskripsi(s.id);return React.createElement("tr",{key:s.id,style:{borderTop:"1px solid #E4E4E7"}},React.createElement("td",{style:td},s.nama),React.createElement("td",{style:td},d.tinggi),React.createElement("td",{style:td},d.rendah));}))))),
-            React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Classroom Tools · IPA"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Alat cepat untuk tanya jawab, presentasi, pembagian kelompok, dan pencatatan keaktifan."),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"end",marginBottom:12}},React.createElement("div",{style:{minWidth:130}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelas,onChange:setKelas,options:classes})),React.createElement("button",{style:btnPrimary,onClick:acak},"Acak Nama Siswa"),hasilAcak&&React.createElement("div",{style:{padding:10,background:"#F4F4F5",borderRadius:8,fontWeight:700}},hasilAcak.nama)),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"end"}},React.createElement("div",null,React.createElement("label",{style:label},"Metode pembagian"),React.createElement(Select,{value:modeKelompok,onChange:setModeKelompok,options:[{value:"acak",label:"Acak merata"},{value:"gender",label:"Seimbang jenis kelamin"},{value:"nilai",label:"Sebar capaian nilai"}]})),React.createElement("div",{style:{width:90}},React.createElement("label",{style:label},"Jumlah grup"),React.createElement("input",{type:"number",min:2,max:20,value:jumlahKelompok,onChange:e=>setJumlahKelompok(e.target.value),style:inputStyle})),React.createElement("button",{style:btnGhost,onClick:bagiKelompok},"Buat Kelompok")),kelompok.length>0&&React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:8,marginTop:12}},kelompok.map((g,i)=>React.createElement("div",{style:{background:"#F4F4F5",borderRadius:8,padding:10}},React.createElement("b",null,`Kelompok ${i+1}`),...g.map(x=>React.createElement("div",{style:{fontSize:12.5,marginTop:4}},x.nama))))),React.createElement("div",{style:{borderTop:"1px solid #E4E4E7",marginTop:14,paddingTop:12}},React.createElement("div",{style:{fontWeight:700,fontSize:13,marginBottom:8}},"Poin Keaktifan Cepat"),React.createElement("div",{style:{display:"flex",gap:8,alignItems:"end",flexWrap:"wrap",marginBottom:8}},React.createElement("div",{style:{width:100}},React.createElement("label",{style:label},"Poin"),React.createElement("input",{type:"number",min:1,max:20,value:poin,onChange:e=>setPoin(e.target.value),style:inputStyle})),React.createElement("span",{style:{fontSize:12,color:"#71717A"}},"Klik + pada siswa yang aktif."),React.createElement("div",{style:{width:130}},React.createElement("label",{style:label},"Nilai per poin"),React.createElement("input",{type:"number",min:0.1,step:0.1,value:konversiPerPoin,onChange:e=>setKonversiPerPoin(e.target.value),style:inputStyle})),React.createElement("button",{style:btnPrimary,onClick:konversiPoin},"Konversi ke Nilai Tugas")),React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:6}},siswaKelas.map(s=>React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center',padding:7,border:'1px solid #E4E4E7',borderRadius:8}},React.createElement("span",{style:{fontSize:12.5}},s.nama),React.createElement("button",{style:{...btnGhost,padding:'4px 9px'},onClick:()=>tambahPoin(s.id)},"+"),React.createElement("b",{style:{fontSize:12}},(poinAktif||[]).filter(x=>x.studentId===s.id && !x.terkonversi).reduce((a,x)=>a+Number(x.poin||0),0))))))),React.createElement("div",{style:{fontSize:11.5,color:"#71717A",marginTop:8}},"Total poin tersimpan dan dapat dijadikan referensi tambahan nilai tugas; belum otomatis mengubah nilai rapor."))));
+            classroomPanel
+        );
     }
     function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, onOpenStudent, notify, }) {
         const [newClass, setNewClass] = useState("");
@@ -4414,7 +4489,7 @@
     ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(window.__AplikasiMengajar));
   } else {
     document.getElementById("muat").textContent =
-      "Gagal memuat pustaka dari internet. Periksa koneksi lalu muat ulang halaman.";
+      "Pustaka aplikasi belum berhasil dimuat. Periksa koneksi internet atau coba jaringan lain. Komponen yang belum tersedia: " + [!window.React && "React", !window.ReactDOM && "React DOM", !window.XLSX && "Excel (XLSX)"].filter(Boolean).join(", ") + ".";
   }
 </script>
 </body>
