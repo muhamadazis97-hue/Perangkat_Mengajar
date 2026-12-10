@@ -1118,6 +1118,9 @@
         const BOBOT_DEFAULT = { Tugas: 20, "Ulangan Harian": 30, UTS: 20, UAS: 30, Praktikum: 0 };
         const [bobotRapor, setBobotRapor] = useState(BOBOT_DEFAULT);
         const [raporNilai, setRaporNilai] = useState([]); // [{id, studentId, kelas, nilaiAkhir, komponen}]
+        const [catatanSiswa, setCatatanSiswa] = useState({});
+        const [poinAktif, setPoinAktif] = useState([]);
+        const [siswaAktif, setSiswaAktif] = useState(null);
         const TAHUN_AJARAN_DEFAULT = (() => {
             const s = semesterOf(todayISO());
             const [y, sem] = s.key.split("-");
@@ -1131,7 +1134,7 @@
         const [logOtomatis, setLogOtomatis] = useState([]); // [{id, tanggal, kelas, jadwalId, jenis, diperiksa}]
         useEffect(() => {
             (async () => {
-                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp, lk] = await Promise.all([
+                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp, lk, cs, pa] = await Promise.all([
                     loadKey("kelas-list", ["7A", "7B", "8A", "8B"]),
                     loadKey("siswa-list", []),
                     loadKey("absensi-data", {}),
@@ -1147,6 +1150,8 @@
                     loadKey("isi-otomatis-log", []),
                     loadKey("pengaturan-tampilan", { kaca: true }),
                     loadKey("logo-sekolah", ""),
+                    loadKey("catatan-anekdot-siswa", {}),
+                    loadKey("poin-keaktifan", []),
                 ]);
                 setClasses(c);
                 setStudents(urutkanSiswa(s));
@@ -1155,6 +1160,8 @@
                 setJournal(j);
                 setProfil(p);
                 setLogoKustom(lk || "");
+                setCatatanSiswa(cs || {});
+                setPoinAktif(pa || []);
                 setJadwal(jd);
                 setBobotRapor(b);
                 setRaporNilai(r);
@@ -1344,6 +1351,7 @@
             { key: "jurnal", label: "Jurnal Mengajar", icon: BookOpen },
             { key: "remidial", label: "Remidial", icon: AlertTriangle },
             { key: "rapor", label: "Rapor", icon: GraduationCap },
+            { key: "akademik", label: "Akademik & Kelas", icon: Users },
             { key: "admin", label: "Admin", icon: Settings },
         ];
         if (loading) {
@@ -1435,13 +1443,14 @@
                         React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 20, color: "#18181B" } }, (_a = NAV.find((n) => n.key === tab)) === null || _a === void 0 ? void 0 : _a.label),
                         React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginTop: 2 } }, formatTanggal(todayISO())))),
                 React.createElement("main", { style: { flex: 1, minHeight: 0, overflowY: "auto", padding: "20px 24px 100px" } },
-                    tab === "dashboard" && (React.createElement(Dashboard, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, notify: notify })),
-                    tab === "absensi" && (React.createElement(Absensi, { classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, notify: notify })),
+                    tab === "dashboard" && (React.createElement(Dashboard, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
+                    tab === "absensi" && (React.createElement(Absensi, { classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, notify: notify })),
                     tab === "nilai" && (React.createElement(InputNilai, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
                     tab === "jurnal" && (React.createElement(JurnalMengajar, { classes: classes, journal: journal, jadwal: jadwal, onSave: persistJournal, notify: notify })),
                     tab === "remidial" && (React.createElement(Remidial, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
                     tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, profil: profil, tahunAjaran: tahunAjaran, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, notify: notify })),
-                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
+                    tab === "akademik" && (React.createElement(AkademikTools, { classes: classes, students: students, grades: grades, attendance: attendance, raporNilai: raporNilai, catatanSiswa: catatanSiswa, setCatatanSiswa: async (v) => { setCatatanSiswa(v); await saveKey("catatan-anekdot-siswa", v); }, poinAktif: poinAktif, setPoinAktif: async (v) => { setPoinAktif(v); await saveKey("poin-keaktifan", v); }, onSaveGrades: persistGrades, siswaAktif: siswaAktif, setSiswaAktif: setSiswaAktif, notify: notify })),
+                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, onOpenStudent: (id) => { setSiswaAktif(id); setTab("akademik"); }, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
                 React.createElement("div", { className: "mobile-nav", style: mobileNavStyle }, NAV.map((n) => {
                     const active = tab === n.key;
                     const Icon = n.icon;
@@ -1552,7 +1561,7 @@
     // ----------------------------------------------------------------------------
     // Dashboard
     // ----------------------------------------------------------------------------
-    function Dashboard({ classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, notify }) {
+    function Dashboard({ classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, onOpenStudent, notify }) {
         const today = todayISO();
         const [selectedSemester, setSelectedSemester] = useState(semesterOf(today).key);
         const sudahDiingatkanRef = useRef(new Set());
@@ -1794,7 +1803,7 @@
                         React.createElement("tbody", null, siswaTidakHadirHariIni.map((s, idx) => {
                             const st = STATUS_HADIR.find((x) => x.key === s.status);
                             return (React.createElement("tr", { key: s.id, style: { borderTop: idx === 0 ? "none" : "1px solid #F4F4F5" } },
-                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#2563EB", cursor: "pointer", textDecoration: "underline" }, onClick: () => onOpenStudent && onOpenStudent(s.id) }, s.nama),
                                 React.createElement("td", { style: td }, s.kelas),
                                 React.createElement("td", { style: td },
                                     React.createElement("span", { style: {
@@ -1931,7 +1940,7 @@
     // ----------------------------------------------------------------------------
     // Absensi
     // ----------------------------------------------------------------------------
-    function Absensi({ classes, students, attendance, onSave, logOtomatis, onSaveLog, notify }) {
+    function Absensi({ classes, students, attendance, onSave, logOtomatis, onSaveLog, onOpenStudent, notify }) {
         const today = todayISO();
         const [kelas, setKelas] = useState(classes[0] || "");
         const [tanggal, setTanggal] = useState(today);
@@ -2120,7 +2129,7 @@
                                 React.createElement("th", { style: th }, "Alpa"),
                                 React.createElement("th", { style: th }, "% Kehadiran"))),
                         React.createElement("tbody", null, rekapBulanan.map((s) => (React.createElement("tr", { key: s.id, style: { borderTop: "1px solid #F4F4F5" } },
-                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#2563EB", cursor: "pointer", textDecoration: "underline" }, onClick: () => onOpenStudent && onOpenStudent(s.id) }, s.nama),
                             React.createElement("td", { style: td }, s.counts.H),
                             React.createElement("td", { style: td }, s.counts.S),
                             React.createElement("td", { style: td }, s.counts.I),
@@ -2533,8 +2542,10 @@
                                 React.createElement("th", { style: th }, "Siswa"),
                                 React.createElement("th", { style: th }, "Kelas"),
                                 React.createElement("th", { style: th }, "Jenis"),
-                                React.createElement("th", { style: th }, "Nilai"),
-                                React.createElement("th", { style: th }, "Tanggal"),
+                                React.createElement("th", { style: th }, "Nilai Asli"),
+                                React.createElement("th", { style: th }, "Nilai Terbaru"),
+                                React.createElement("th", { style: th }, "Tgl. Remedial"),
+                                React.createElement("th", { style: th }, "Tanggal Nilai"),
                                 React.createElement("th", { style: th }, "Keterangan"),
                                 React.createElement("th", { style: th }))),
                         React.createElement("tbody", null,
@@ -2789,7 +2800,7 @@
         const [editNilai, setEditNilai] = useState("");
         const daftarRemidial = useMemo(() => {
             const batas = Number(kkm) || 0;
-            let list = grades.filter((g) => g.nilai < batas);
+            let list = grades.filter((g) => Number(g.nilai) < batas || (g.nilaiAsli !== undefined && Number(g.nilaiAsli) < batas) || (Array.isArray(g.riwayatRemedial) && g.riwayatRemedial.length > 0));
             if (filterKelas !== "Semua")
                 list = list.filter((g) => g.kelas === filterKelas);
             if (filterJenis !== "Semua")
@@ -2807,7 +2818,7 @@
                 notify("Nilai harus berupa angka");
                 return;
             }
-            const updated = grades.map((x) => (x.id === g.id ? { ...x, nilai: Number(editNilai) } : x));
+            const updated = grades.map((x) => { if (x.id !== g.id) return x; const riwayat = Array.isArray(x.riwayatRemedial) ? x.riwayatRemedial : []; const nilaiAsli = x.nilaiAsli !== undefined ? x.nilaiAsli : x.nilai; return { ...x, nilaiAsli, nilai: Number(editNilai), nilaiRemedial: Number(editNilai), tanggalRemedial: todayISO(), riwayatRemedial: [...riwayat, { nilaiSebelum: x.nilai, nilaiSesudah: Number(editNilai), tanggal: todayISO() }] }; });
             await onSave(updated);
             setEditingId(null);
             notify(Number(editNilai) >= kkm
@@ -2826,7 +2837,10 @@
                     NIS: (s === null || s === void 0 ? void 0 : s.nis) || "-",
                     Kelas: g.kelas,
                     Jenis: g.jenis,
-                    Nilai: g.nilai,
+                    Nilai_Asli: g.nilaiAsli !== undefined ? g.nilaiAsli : g.nilai,
+                    Nilai_Remedial: g.nilaiRemedial !== undefined ? g.nilaiRemedial : g.nilai,
+                    Tanggal_Remedial: g.tanggalRemedial || "-",
+                    Riwayat_Remedial: (g.riwayatRemedial || []).map(r => `${r.tanggal}: ${r.nilaiSebelum} → ${r.nilaiSesudah}`).join("; "),
                     KKM: kkm,
                     Tanggal: g.tanggal,
                     Keterangan: g.keterangan || "-",
@@ -2866,8 +2880,10 @@
                                 React.createElement("th", { style: th }, "Siswa"),
                                 React.createElement("th", { style: th }, "Kelas"),
                                 React.createElement("th", { style: th }, "Jenis"),
-                                React.createElement("th", { style: th }, "Nilai"),
-                                React.createElement("th", { style: th }, "Tanggal"),
+                                React.createElement("th", { style: th }, "Nilai Asli"),
+                                React.createElement("th", { style: th }, "Nilai Terbaru"),
+                                React.createElement("th", { style: th }, "Tgl. Remedial"),
+                                React.createElement("th", { style: th }, "Tanggal Nilai"),
                                 React.createElement("th", { style: th }, "Keterangan"),
                                 React.createElement("th", { style: th }))),
                         React.createElement("tbody", null, daftarRemidial.map((g) => {
@@ -2877,7 +2893,9 @@
                                 React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, (s === null || s === void 0 ? void 0 : s.nama) || "(dihapus)"),
                                 React.createElement("td", { style: td }, g.kelas),
                                 React.createElement("td", { style: td }, g.jenis),
+                                React.createElement("td", { style: td }, g.nilaiAsli !== undefined ? g.nilaiAsli : g.nilai),
                                 React.createElement("td", { style: td }, sedangEdit ? (React.createElement("input", { type: "number", min: 0, max: 100, value: editNilai, onChange: (e) => setEditNilai(e.target.value), style: { ...inputStyle, width: 70, padding: "6px 6px", textAlign: "center" } })) : (React.createElement("span", { style: { fontWeight: 700, color: "#D9534F" } }, g.nilai))),
+                                React.createElement("td", { style: td }, g.tanggalRemedial || "-"),
                                 React.createElement("td", { style: td }, g.tanggal),
                                 React.createElement("td", { style: { ...td, color: "#71717A" } }, g.keterangan || "-"),
                                 React.createElement("td", { style: td }, sedangEdit ? (React.createElement("div", { style: { display: "flex", gap: 8 } },
@@ -3430,7 +3448,46 @@
     // ----------------------------------------------------------------------------
     // Admin Siswa
     // ----------------------------------------------------------------------------
-    function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, notify, }) {
+    // ----------------------------------------------------------------------------
+    // Fitur Akademik & Kurikulum Merdeka: profil siswa, deskripsi capaian,
+    // classroom tools, catatan anekdot, dan poin keaktifan.
+    // ----------------------------------------------------------------------------
+    function AkademikTools({ classes, students, grades, attendance, raporNilai, catatanSiswa, setCatatanSiswa, poinAktif, setPoinAktif, onSaveGrades, siswaAktif, setSiswaAktif, notify }) {
+        const [kelas, setKelas] = useState(classes[0] || "");
+        const [pilihan, setPilihan] = useState(siswaAktif || "");
+        const [catatan, setCatatan] = useState("");
+        const [jenisCatatan, setJenisCatatan] = useState("Sikap / Anekdot");
+        const [modeKelompok, setModeKelompok] = useState("acak");
+        const [jumlahKelompok, setJumlahKelompok] = useState(4);
+        const [kelompok, setKelompok] = useState([]);
+        const [hasilAcak, setHasilAcak] = useState(null);
+        const [poin, setPoin] = useState(1);
+        const [konversiPerPoin, setKonversiPerPoin] = useState(1);
+        const [lmList, setLmList] = useState(["", "", "", ""]);
+        const [kelasDeskripsi, setKelasDeskripsi] = useState(classes[0] || "");
+        useEffect(() => { loadKey("rapor-lm-list", ["", "", "", ""]).then(v => setLmList(Array.isArray(v) ? v : ["", "", "", ""])); }, []);
+        useEffect(() => { if (siswaAktif) setPilihan(siswaAktif); }, [siswaAktif]);
+        const siswaKelas = useMemo(() => students.filter(s => s.kelas === kelas), [students, kelas]);
+        const siswa = students.find(s => s.id === pilihan);
+        const nilaiSiswa = grades.filter(g => g.studentId === pilihan).sort((a,b) => (a.tanggal||"").localeCompare(b.tanggal||""));
+        const rekapHadir = useMemo(() => { const c={S:0,I:0,A:0,H:0}; Object.entries(attendance||{}).forEach(([k,r])=>Object.entries(r||{}).forEach(([id,st])=>{if(id===pilihan && c[st]!==undefined)c[st]++;})); return c; },[attendance,pilihan]);
+        const tugasBolong = useMemo(() => { const out=[]; const kelasSiswa=students.filter(s=>s.kelas===(siswa&&siswa.kelas)); const map=new Map(); grades.filter(g=>g.kelas===(siswa&&siswa.kelas)).forEach(g=>{const k=[g.jenis,g.tanggal,g.keterangan||""].join("|"); if(!map.has(k))map.set(k,{jenis:g.jenis,tanggal:g.tanggal,keterangan:g.keterangan||"",ids:new Set()});map.get(k).ids.add(g.studentId);}); map.forEach(v=>{if(!v.ids.has(pilihan))out.push(v);}); return out.sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||"")); },[grades,students,siswa,pilihan]);
+        const simpanCatatan = async () => { if(!pilihan || !catatan.trim()) { notify("Pilih siswa dan isi catatan terlebih dahulu"); return; } const next={...(catatanSiswa||{})}; next[pilihan]=[...(next[pilihan]||[]),{id:uid(),tanggal:todayISO(),jenis:jenisCatatan,teks:catatan.trim()}]; await setCatatanSiswa(next); setCatatan(""); notify("Catatan siswa tersimpan"); };
+        const acak = () => { if(!siswaKelas.length){notify("Pilih kelas yang memiliki siswa");return;} const a=[...siswaKelas]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} setHasilAcak(a[0]); };
+        const bagiKelompok = () => { if(!siswaKelas.length){notify("Pilih kelas terlebih dahulu");return;} let a=[...siswaKelas]; if(modeKelompok==="gender") a.sort((x,y)=>(x.jenisKelamin||"").localeCompare(y.jenisKelamin||"")); else if(modeKelompok==="nilai") a.sort((x,y)=>average(grades.filter(g=>g.studentId===y.id).map(g=>Number(g.nilai)))-average(grades.filter(g=>g.studentId===x.id).map(g=>Number(g.nilai)))); else a.sort(()=>Math.random()-.5); const n=Math.max(2,Number(jumlahKelompok)||2); const out=Array.from({length:Math.min(n,a.length)},()=>[]); a.forEach((x,i)=>out[i%out.length].push(x)); setKelompok(out); };
+        const tambahPoin = async (sid) => { const entry={id:uid(),studentId:sid,kelas:students.find(s=>s.id===sid)?.kelas||"",tanggal:todayISO(),poin:Number(poin)||1}; await setPoinAktif([...(poinAktif||[]),entry]); notify("Poin keaktifan ditambahkan"); };
+        const konversiPoin = async () => { const belum=(poinAktif||[]).filter(x=>x.kelas===kelas && !x.terkonversi); if(!belum.length){notify("Belum ada poin keaktifan baru untuk dikonversi");return;} const total={}; belum.forEach(x=>total[x.studentId]=(total[x.studentId]||0)+Number(x.poin||0)); const tambahan=Object.entries(total).map(([sid,pt])=>({id:uid(),studentId:sid,kelas,jenis:"Tugas",nilai:Math.min(100,Math.round(pt*Number(konversiPerPoin||1)*100)/100),tanggal:todayISO(),keterangan:"Konversi Poin Keaktifan"})); await onSaveGrades([...(grades||[]),...tambahan]); await setPoinAktif((poinAktif||[]).map(x=>belum.some(b=>b.id===x.id)?{...x,terkonversi:true,tanggalKonversi:todayISO()}:x)); notify(`${tambahan.length} nilai tugas dibuat dari poin keaktifan`); };
+        const deskripsi = (sid) => { const rap=raporNilai.find(r=>r.studentId===sid); const arr=grades.filter(g=>g.studentId===sid && Number.isFinite(Number(g.nilai))).map(g=>{const key=`${g.jenis}|${g.tanggal}|${g.keterangan||""}`; const nilai=rap && rap.komponen && rap.komponen[key]!==undefined?Number(rap.komponen[key]):Number(g.nilai); return {...g,nilai};}); if(!arr.length)return {tinggi:"Belum ada data sumatif",rendah:"Belum ada data sumatif"}; const sorted=[...arr].sort((a,b)=>Number(b.nilai)-Number(a.nilai)); const label=(g)=>{const teks=g.keterangan||g.jenis||"materi pembelajaran"; const idx=lmList.findIndex(x=>x && teks.toLowerCase().includes(String(x).toLowerCase())); return idx>=0?`LM ${idx+1} (${lmList[idx]})`:teks;}; const hi=sorted[0],lo=sorted[sorted.length-1]; return {tinggi:`Menunjukkan capaian sangat baik pada ${label(hi)} dengan nilai ${hi.nilai}.`,rendah:`Perlu meningkatkan pemahaman dan latihan pada ${label(lo)} (nilai ${lo.nilai}).`}; };
+        const eksporDeskripsi = () => { const rows=students.filter(s=>s.kelas===kelasDeskripsi).map(s=>({Nama:s.nama,Kelas:s.kelas,Deskripsi_Capaian_Tertinggi:deskripsi(s.id).tinggi,Deskripsi_Capaian_Terendah:deskripsi(s.id).rendah})); if(!rows.length){notify("Tidak ada siswa pada kelas ini");return;} exportToExcel(rows,`Deskripsi_Capaian_${kelasDeskripsi}.xlsx`,`Deskripsi ${kelasDeskripsi}`); };
+        const panel={...card};
+        return React.createElement("div",{style:{display:"flex",flexDirection:"column",gap:16}},
+            React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Profil & Rekam Jejak Individual Siswa"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Pilih siswa untuk melihat absensi, nilai, tugas yang belum tercatat, dan catatan anekdot."),
+                React.createElement("div",{style:{display:"flex",gap:10,flexWrap:"wrap",marginBottom:12}},React.createElement("div",{style:{minWidth:130}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelas,onChange:v=>{setKelas(v);setPilihan("");},options:classes})),React.createElement("div",{style:{flex:1,minWidth:220}},React.createElement("label",{style:label},"Nama siswa"),React.createElement(Select,{value:pilihan,onChange:setPilihan,options:[{value:"",label:"Pilih siswa"},...siswaKelas.map(s=>({value:s.id,label:s.nama}))]}))),
+                siswa?React.createElement(React.Fragment,null,React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(110px,1fr))",gap:8,marginBottom:12}},[...[{k:"Hadir",v:rekapHadir.H},{k:"Sakit",v:rekapHadir.S},{k:"Izin",v:rekapHadir.I},{k:"Alpa",v:rekapHadir.A},{k:"Rata-rata nilai",v:average(nilaiSiswa.map(g=>Number(g.nilai)))??"-"}].map(x=>React.createElement("div",{style:{background:"#F4F4F5",borderRadius:9,padding:10}},React.createElement("div",{style:{fontSize:11,color:"#71717A"}},x.k),React.createElement("div",{style:{fontWeight:700,fontSize:20}},x.v)))),React.createElement("div",{style:{fontSize:13,fontWeight:700,margin:"8px 0"}},"Tren nilai"),React.createElement("div",{style:{display:"flex",gap:6,flexWrap:"wrap",marginBottom:12}},nilaiSiswa.slice(-12).map(g=>React.createElement("span",{key:g.id,style:pillStyle},`${g.tanggal||"-"} · ${g.jenis}: ${g.nilai}`))),React.createElement("div",{style:{fontSize:13,fontWeight:700,marginBottom:6}},"Tugas yang masih bolong"),tugasBolong.length?React.createElement("ul",{style:{marginTop:0}},tugasBolong.map((t,i)=>React.createElement("li",{key:i,style:{fontSize:12.5}},`${t.jenis} · ${t.tanggal} · ${t.keterangan||"Tanpa keterangan"}`))):React.createElement("div",{style:{fontSize:12,color:"#2F8F7A",marginBottom:10}},"Tidak ada tugas yang terdeteksi bolong."),React.createElement("div",{style:{borderTop:"1px solid #E4E4E7",paddingTop:12,marginTop:10}},React.createElement("div",{style:{fontWeight:700,fontSize:13,marginBottom:8}},"Catatan Anekdot / Sikap"),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:8}},React.createElement(Select,{value:jenisCatatan,onChange:setJenisCatatan,options:["Sikap / Anekdot","Prestasi","Keaktifan","Perilaku"]}),React.createElement("input",{value:catatan,onChange:e=>setCatatan(e.target.value),placeholder:"Tulis catatan perkembangan siswa…",style:{...inputStyle,flex:1,minWidth:180}}),React.createElement("button",{style:btnPrimary,onClick:simpanCatatan},"Simpan Catatan")),(catatanSiswa[siswa.id]||[]).slice().reverse().map(c=>React.createElement("div",{key:c.id,style:{fontSize:12.5,padding:"7px 0",borderTop:"1px solid #F4F4F5"}},React.createElement("b",null,`${c.tanggal} · ${c.jenis}: `),c.teks))))):React.createElement(EmptyState,{icon:Users,title:"Pilih siswa untuk membuka profil"})),
+            React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Generator Deskripsi Capaian Kompetensi e-Rapor"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Draf dibuat dari nilai sumatif tertinggi dan terendah yang tersedia. Periksa kesesuaian redaksi dengan tujuan pembelajaran sebelum ditempel ke e-Rapor."),React.createElement("div",{style:{display:"flex",gap:10,alignItems:"end",flexWrap:"wrap"}},React.createElement("div",{style:{minWidth:140}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelasDeskripsi,onChange:setKelasDeskripsi,options:classes})),React.createElement("button",{style:btnPrimary,onClick:eksporDeskripsi},React.createElement(Download,{size:15})," Ekspor Deskripsi Excel")),React.createElement("div",{style:{overflowX:"auto",marginTop:12}},React.createElement("table",{style:{width:"100%",borderCollapse:"collapse",fontSize:12.5}},React.createElement("thead",null,React.createElement("tr",null,...["Nama","Capaian Tertinggi","Capaian Perlu Ditingkatkan"].map(t=>React.createElement("th",{style:th},t)))),React.createElement("tbody",null,students.filter(s=>s.kelas===kelasDeskripsi).map(s=>{const d=deskripsi(s.id);return React.createElement("tr",{key:s.id,style:{borderTop:"1px solid #E4E4E7"}},React.createElement("td",{style:td},s.nama),React.createElement("td",{style:td},d.tinggi),React.createElement("td",{style:td},d.rendah));}))))),
+            React.createElement("div",{style:panel},React.createElement("div",{style:{fontWeight:700,fontSize:16,marginBottom:5}},"Classroom Tools · IPA"),React.createElement("div",{style:{fontSize:12,color:"#71717A",marginBottom:12}},"Alat cepat untuk tanya jawab, presentasi, pembagian kelompok, dan pencatatan keaktifan."),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"end",marginBottom:12}},React.createElement("div",{style:{minWidth:130}},React.createElement("label",{style:label},"Kelas"),React.createElement(Select,{value:kelas,onChange:setKelas,options:classes})),React.createElement("button",{style:btnPrimary,onClick:acak},"Acak Nama Siswa"),hasilAcak&&React.createElement("div",{style:{padding:10,background:"#F4F4F5",borderRadius:8,fontWeight:700}},hasilAcak.nama)),React.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap",alignItems:"end"}},React.createElement("div",null,React.createElement("label",{style:label},"Metode pembagian"),React.createElement(Select,{value:modeKelompok,onChange:setModeKelompok,options:[{value:"acak",label:"Acak merata"},{value:"gender",label:"Seimbang jenis kelamin"},{value:"nilai",label:"Sebar capaian nilai"}]})),React.createElement("div",{style:{width:90}},React.createElement("label",{style:label},"Jumlah grup"),React.createElement("input",{type:"number",min:2,max:20,value:jumlahKelompok,onChange:e=>setJumlahKelompok(e.target.value),style:inputStyle})),React.createElement("button",{style:btnGhost,onClick:bagiKelompok},"Buat Kelompok")),kelompok.length>0&&React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:8,marginTop:12}},kelompok.map((g,i)=>React.createElement("div",{style:{background:"#F4F4F5",borderRadius:8,padding:10}},React.createElement("b",null,`Kelompok ${i+1}`),...g.map(x=>React.createElement("div",{style:{fontSize:12.5,marginTop:4}},x.nama))))),React.createElement("div",{style:{borderTop:"1px solid #E4E4E7",marginTop:14,paddingTop:12}},React.createElement("div",{style:{fontWeight:700,fontSize:13,marginBottom:8}},"Poin Keaktifan Cepat"),React.createElement("div",{style:{display:"flex",gap:8,alignItems:"end",flexWrap:"wrap",marginBottom:8}},React.createElement("div",{style:{width:100}},React.createElement("label",{style:label},"Poin"),React.createElement("input",{type:"number",min:1,max:20,value:poin,onChange:e=>setPoin(e.target.value),style:inputStyle})),React.createElement("span",{style:{fontSize:12,color:"#71717A"}},"Klik + pada siswa yang aktif."),React.createElement("div",{style:{width:130}},React.createElement("label",{style:label},"Nilai per poin"),React.createElement("input",{type:"number",min:0.1,step:0.1,value:konversiPerPoin,onChange:e=>setKonversiPerPoin(e.target.value),style:inputStyle})),React.createElement("button",{style:btnPrimary,onClick:konversiPoin},"Konversi ke Nilai Tugas")),React.createElement("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:6}},siswaKelas.map(s=>React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center',padding:7,border:'1px solid #E4E4E7',borderRadius:8}},React.createElement("span",{style:{fontSize:12.5}},s.nama),React.createElement("button",{style:{...btnGhost,padding:'4px 9px'},onClick:()=>tambahPoin(s.id)},"+"),React.createElement("b",{style:{fontSize:12}},(poinAktif||[]).filter(x=>x.studentId===s.id && !x.terkonversi).reduce((a,x)=>a+Number(x.poin||0),0))))))),React.createElement("div",{style:{fontSize:11.5,color:"#71717A",marginTop:8}},"Total poin tersimpan dan dapat dijadikan referensi tambahan nilai tugas; belum otomatis mengubah nilai rapor."))));
+    }
+    function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, onOpenStudent, notify, }) {
         const [newClass, setNewClass] = useState("");
         const [filterKelas, setFilterKelas] = useState("Semua");
         const [form, setForm] = useState({ nama: "", nis: "", kelas: classes[0] || "", jenisKelamin: "L" });
@@ -4262,7 +4319,7 @@
                                 React.createElement("th", { style: th }, "L/P"),
                                 React.createElement("th", { style: th }))),
                         React.createElement("tbody", null, daftar.map((s) => (React.createElement("tr", { key: s.id, style: { borderTop: "1px solid #F4F4F5" } },
-                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#2563EB", cursor: "pointer", textDecoration: "underline" }, onClick: () => onOpenStudent && onOpenStudent(s.id) }, s.nama),
                             React.createElement("td", { style: td }, s.nis || "-"),
                             React.createElement("td", { style: td }, s.kelas),
                             React.createElement("td", { style: td }, s.jenisKelamin),
