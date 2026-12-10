@@ -15,7 +15,8 @@
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>if (typeof window.XLSX === "undefined") { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
 <script>
   // Penyimpanan data: disimpan di browser perangkat ini (localStorage), dengan cadangan di memori
   // bila localStorage tidak tersedia. Data TIDAK dikirim ke server mana pun.
@@ -83,8 +84,9 @@
     // Logo resmi SMP Negeri 2 Sanggau, disematkan sebagai base64 supaya tidak
     // bergantung pada file eksternal.
     const LOGO_SEKOLAH_B64 = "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";
-    function LogoSekolah({ size = 36 }) {
-        return (React.createElement("img", { src: `data:image/png;base64,${LOGO_SEKOLAH_B64}`, alt: "Logo SMP Negeri 2 Sanggau", style: { width: size, height: "auto", objectFit: "contain", flexShrink: 0, display: "block" } }));
+    function LogoSekolah({ size = 36, src = "" }) {
+        const sumber = src || `data:image/png;base64,${LOGO_SEKOLAH_B64}`;
+        return (React.createElement("img", { src: sumber, alt: "Logo Sekolah", style: { width: size, height: size, objectFit: "contain", flexShrink: 0, display: "block", borderRadius: 6 } }));
     }
     // ----------------------------------------------------------------------------
     // Konstanta & util
@@ -133,6 +135,717 @@
         });
         XLSX.writeFile(wb, filename);
     }
+    // ----------------------------------------------------------------------------
+    // Ekspor Excel Format Daftar Nilai Sumatif (Rapor & Katrol Nilai)
+    // Mengikuti layout standar Daftar Nilai Sumatif (Header 3 tingkat, rumus Excel
+    // aktif untuk NA Sumatif 1-4, NA Lingkup Materi, STS/SAS, Nilai Rapor, dan
+    // Nilai Rapot/Katrol, plus tabel Persentase Nilai & Keterangan).
+    // ----------------------------------------------------------------------------
+    function buatSheetSumatif({
+        kelasList,
+        students,
+        grades,
+        bobot,
+        raporNilai,
+        activeKelas,
+        activeEditValues,
+        activeKomponenEdit,
+        profil,
+        tahunAjaran,
+        lmList,
+        modeData, // "efektif" | "asli"
+        tandaiKatrol,
+        batasKkm,
+    }) {
+        const ws = {};
+        const merges = [];
+        const rowsMeta = [];
+        let maxRow = 0;
+        const MAX_COL = 37; // Kolom A (0) s.d. AL (37)
+
+        const colL = (c) => XLSX.utils.encode_col(c);
+        const addr = (r, c) => XLSX.utils.encode_cell({ r, c });
+        const setRowH = (r, hpt) => {
+            rowsMeta[r] = { hpt };
+        };
+        const setCell = (r, c, cellObj) => {
+            ws[addr(r, c)] = cellObj;
+            if (r > maxRow)
+                maxRow = r;
+        };
+        const addMerge = (r1, c1, r2, c2) => {
+            merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
+        };
+
+        const THIN = {
+            top: { style: "thin", color: { rgb: "000000" } },
+            bottom: { style: "thin", color: { rgb: "000000" } },
+            left: { style: "thin", color: { rgb: "000000" } },
+            right: { style: "thin", color: { rgb: "000000" } },
+        };
+        const FILL_HEADER = { patternType: "solid", fgColor: { rgb: "9DC3E6" } };
+        const FILL_NA = { patternType: "solid", fgColor: { rgb: "F2F7FC" } };
+        const FILL_RAPOR = { patternType: "solid", fgColor: { rgb: "E8F2FC" } };
+        const FILL_KATROL = { patternType: "solid", fgColor: { rgb: "E3F0FB" } };
+        const FILL_WHITE = { patternType: "solid", fgColor: { rgb: "FFFFFF" } };
+
+        const styleHeader = (sz = 9, wrap = true) => ({
+            font: { name: "Calibri", sz, bold: true, color: { rgb: "000000" } },
+            fill: FILL_HEADER,
+            alignment: { horizontal: "center", vertical: "center", wrapText: wrap },
+            border: THIN,
+        });
+        const styleData = ({ align = "center", bold = false, fill = null, color = "000000", sz = 10, numFmt = null } = {}) => {
+            const st = {
+                font: { name: "Calibri", sz, bold, color: { rgb: color } },
+                alignment: { horizontal: align, vertical: "center", wrapText: false },
+                border: THIN,
+            };
+            if (fill)
+                st.fill = fill;
+            if (numFmt)
+                st.numFmt = numFmt;
+            return st;
+        };
+        const applyRangeStyle = (r1, c1, r2, c2, st) => {
+            for (let r = r1; r <= r2; r++) {
+                for (let c = c1; c <= c2; c++) {
+                    const key = addr(r, c);
+                    if (!ws[key]) {
+                        setCell(r, c, { v: "", t: "s", s: st });
+                    }
+                    else {
+                        ws[key].s = st;
+                    }
+                }
+            }
+        };
+
+        // --- Persentase bobot dari pengaturan aplikasi ---
+        const bTugas = Number((bobot && bobot["Tugas"]) || 0);
+        const bPrak = Number((bobot && bobot["Praktikum"]) || 0);
+        const bUH = Number((bobot && bobot["Ulangan Harian"]) || 0);
+        const bSTS = Number((bobot && bobot["UTS"]) || 0);
+        const bSAS = Number((bobot && bobot["UAS"]) || 0);
+        const bSumatifLM = bTugas + bPrak + bUH;
+        const totalB = bSTS + bSAS + bSumatifLM;
+
+        const pctSTS = totalB > 0 ? bSTS / totalB : 0.1;
+        const pctSAS = totalB > 0 ? bSAS / totalB : 0.2;
+        const pctNA = totalB > 0 ? bSumatifLM / totalB : 0.7;
+
+        const propTP = bSumatifLM > 0 ? (bTugas + bPrak) / bSumatifLM : 0.4;
+        const propUH = bSumatifLM > 0 ? bUH / bSumatifLM : 0.6;
+
+        // --- Identitas Judul, Guru, Semester, LM 1-4 (Baris 1..7 -> 0..6) ---
+        const mapelRaw = String((profil && profil.mataPelajaran) || "IPA").trim();
+        const mapelJudul = mapelRaw.toUpperCase() === "IPA" ? "ILMU PENGETAHUAN ALAM" : mapelRaw.toUpperCase();
+        const tingkatSet = new Set(kelasList.map((k) => {
+            const m = String(k).match(/^\d+/);
+            return m ? m[0] : String(k);
+        }));
+        const labelKelasJudul = kelasList.length === 1
+            ? kelasList[0]
+            : tingkatSet.size === 1
+                ? Array.from(tingkatSet)[0]
+                : kelasList.length <= 4
+                    ? kelasList.join(", ")
+                    : "SEMUA KELAS";
+        const tapel = (tahunAjaran && tahunAjaran.tahunAjaran) || "";
+        const semStr = String((tahunAjaran && tahunAjaran.semester) || "Ganjil").toLowerCase().includes("genap") ? "SEMESTER 2" : "SEMESTER 1";
+        const namaGuru = String((profil && profil.namaLengkap) || "").trim();
+        const nipGuru = String((profil && profil.nip) || "").trim();
+        const teksGuru = `Nama Guru : ${namaGuru || "-"}${nipGuru ? ` (${nipGuru})` : ""}`;
+
+        setRowH(0, 24);
+        setCell(0, 0, {
+            v: `DAFTAR NILAI SUMATIF ${mapelJudul} KELAS ${labelKelasJudul}${tapel ? ` TAPEL ${tapel}` : ""}`,
+            t: "s",
+            s: { font: { name: "Calibri", sz: 15, bold: true, color: { rgb: "000000" } }, alignment: { horizontal: "center", vertical: "center" } },
+        });
+        addMerge(0, 0, 0, 34); // A1:AI1
+
+        setRowH(1, 18);
+        setCell(1, 0, {
+            v: teksGuru,
+            t: "s",
+            s: { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "000000" } }, alignment: { horizontal: "center", vertical: "center" } },
+        });
+        addMerge(1, 0, 1, 34); // A2:AI2
+
+        setRowH(2, 22);
+        setCell(2, 0, {
+            v: semStr,
+            t: "s",
+            s: { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "000000" } }, alignment: { horizontal: "left", vertical: "center" } },
+        });
+
+        const daftarLm = Array.isArray(lmList) && lmList.length === 4 ? lmList : ["", "", "", ""];
+        for (let i = 0; i < 4; i++) {
+            const rLm = 3 + i;
+            setRowH(rLm, 16);
+            setCell(rLm, 0, {
+                v: `LM ${i + 1} : ${daftarLm[i] || ""}`,
+                t: "s",
+                s: { font: { name: "Times New Roman", sz: 11, color: { rgb: "000000" } }, fill: FILL_WHITE, alignment: { horizontal: "left", vertical: "center" } },
+            });
+            addMerge(rLm, 0, rLm, 34);
+        }
+
+        // --- Tabel Referensi Persentase Nilai di sisi kanan (AK10:AL18 -> baris 9..17, kolom 36..37) ---
+        const R_PCT_HDR = 9;  // Row 10
+        const R_PCT_STS = 10; // Row 11 -> $AL$11
+        const R_PCT_SAS = 11; // Row 12 -> $AL$12
+        const R_PCT_NA  = 12; // Row 13 -> $AL$13
+        const R_PROP_HDR = 14; // Row 15
+        const R_PROP_TP  = 15; // Row 16 -> $AL$16
+        const R_PROP_UH  = 16; // Row 17 -> $AL$17
+
+        const REF_STS = `$AL$${R_PCT_STS + 1}`;
+        const REF_SAS = `$AL$${R_PCT_SAS + 1}`;
+        const REF_NA  = `$AL$${R_PCT_NA + 1}`;
+        const REF_TP  = `$AL$${R_PROP_TP + 1}`;
+        const REF_UH  = `$AL$${R_PROP_UH + 1}`;
+
+        setCell(R_PCT_HDR, 36, { v: "Persentase Nilai", t: "s", s: styleHeader(10, false) });
+        setCell(R_PCT_HDR, 37, {
+            f: `SUM(AL${R_PCT_STS + 1}:AL${R_PCT_NA + 1})`,
+            v: pctSTS + pctSAS + pctNA,
+            t: "n",
+            z: "0%",
+            s: { ...styleHeader(10, false), numFmt: "0%" },
+        });
+        [
+            [R_PCT_STS, "STS", pctSTS],
+            [R_PCT_SAS, "SAS", pctSAS],
+            [R_PCT_NA, "NA Sumatif", pctNA],
+        ].forEach(([rr, lbl, val]) => {
+            setCell(rr, 36, { v: lbl, t: "s", s: styleData({ align: "left", bold: true }) });
+            setCell(rr, 37, { v: val, t: "n", z: "0%", s: styleData({ align: "center", numFmt: "0%" }) });
+        });
+
+        setCell(R_PROP_HDR, 36, { v: "Proporsi NA LM", t: "s", s: styleHeader(9, false) });
+        setCell(R_PROP_HDR, 37, {
+            f: `SUM(AL${R_PROP_TP + 1}:AL${R_PROP_UH + 1})`,
+            v: propTP + propUH,
+            t: "n",
+            z: "0%",
+            s: { ...styleHeader(9, false), numFmt: "0%" },
+        });
+        [
+            [R_PROP_TP, "TP (Tugas/Prak)", propTP],
+            [R_PROP_UH, "UH", propUH],
+        ].forEach(([rr, lbl, val]) => {
+            setCell(rr, 36, { v: lbl, t: "s", s: styleData({ align: "left", sz: 9 }) });
+            setCell(rr, 37, { v: val, t: "n", z: "0%", s: styleData({ align: "center", sz: 9, numFmt: "0%" }) });
+        });
+
+        // --- Helper pemetaan nilai per kelas ---
+        const toNumLocal = (v) => (v === "" || v === undefined || v === null || isNaN(Number(v)) ? null : Number(v));
+
+        const kumpulkanKolomKelas = (namaKelas) => {
+            const nilaiK = grades.filter((g) => g.kelas === namaKelas);
+            const perJenis = {};
+            JENIS_NILAI.forEach((j) => {
+                const map = new Map();
+                nilaiK.filter((g) => g.jenis === j).forEach((g) => {
+                    const key = `${j}|${g.tanggal}|${g.keterangan || ""}`;
+                    if (!map.has(key))
+                        map.set(key, { jenis: j, tanggal: g.tanggal, keterangan: g.keterangan || "", key });
+                });
+                const daftar = Array.from(map.values()).sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
+                if (daftar.length === 0) {
+                    perJenis[j] = [{ jenis: j, tanggal: "", keterangan: "", key: `${j}|manual|`, manual: true }];
+                }
+                else {
+                    perJenis[j] = daftar;
+                }
+            });
+
+            // Map nilai asli dari grades
+            const mapAsli = new Map();
+            nilaiK.forEach((g) => {
+                mapAsli.set(`${g.studentId}|${g.jenis}|${g.tanggal}|${g.keterangan || ""}`, Number(g.nilai));
+            });
+
+            // Map komponen edit & nilai akhir tersimpan untuk kelas ini
+            const mapKompEdit = {};
+            const mapAkhir = {};
+            if (namaKelas === activeKelas && activeEditValues && activeKomponenEdit) {
+                Object.entries(activeEditValues).forEach(([sid, val]) => {
+                    const n = toNumLocal(val);
+                    if (n !== null)
+                        mapAkhir[sid] = n;
+                });
+                Object.entries(activeKomponenEdit).forEach(([sid, obj]) => {
+                    mapKompEdit[sid] = obj || {};
+                });
+            }
+            else {
+                (raporNilai || []).filter((r) => r.kelas === namaKelas).forEach((r) => {
+                    if (r.nilaiAkhir !== null && r.nilaiAkhir !== undefined)
+                        mapAkhir[r.studentId] = Number(r.nilaiAkhir);
+                    if (r.komponen)
+                        mapKompEdit[r.studentId] = r.komponen;
+                });
+            }
+
+            const getVal = (sid, colObj) => {
+                const k = `${sid}|${colObj.key}`;
+                const vAsli = mapAsli.has(k) ? mapAsli.get(k) : null;
+                if (modeData === "asli")
+                    return { val: vAsli, changed: false };
+                const edObj = mapKompEdit[sid];
+                if (edObj && edObj[colObj.key] !== undefined && edObj[colObj.key] !== "") {
+                    const vEd = toNumLocal(edObj[colObj.key]);
+                    if (vEd !== null)
+                        return { val: vEd, changed: vAsli !== vEd };
+                }
+                return { val: vAsli, changed: false };
+            };
+
+            // Susun slot Sumatif 1..4: masing-masing { tps: [col? x3], uh: col? } + overflow Sumatif 5..10 (6 slot)
+            const sumatifSlots = [
+                { tps: [], uh: null },
+                { tps: [], uh: null },
+                { tps: [], uh: null },
+                { tps: [], uh: null },
+            ];
+            const extraSlots = []; // maksimal 6 (Sumatif 5..10, kolom X..AC)
+
+            // 1. Ulangan Harian -> UH Sumatif 1..4, sisanya ke Sumatif 5..10
+            const uhList = perJenis["Ulangan Harian"].filter((c) => !c.manual || Object.values(mapKompEdit).some((o) => o && o[c.key] !== undefined && o[c.key] !== ""));
+            uhList.forEach((c, idx) => {
+                if (idx < 4)
+                    sumatifSlots[idx].uh = c;
+                else if (extraSlots.length < 6)
+                    extraSlots.push(c);
+            });
+
+            // 2. Tugas + Praktikum -> TP1..TP3 pada Sumatif 1..4 (urut tanggal), sisanya ke Sumatif 5..10
+            const tpAll = [...perJenis["Tugas"], ...perJenis["Praktikum"]]
+                .filter((c) => !c.manual || Object.values(mapKompEdit).some((o) => o && o[c.key] !== undefined && o[c.key] !== ""))
+                .sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
+
+            tpAll.forEach((c) => {
+                let targetIdx = -1;
+                // Cek apakah keterangan menyebut LM 1..4 / Sumatif 1..4 / Bab 1..4
+                const m = String(c.keterangan || "").match(/\b(?:lm|sumatif|bab)\s*([1-4])\b/i);
+                if (m) {
+                    const idx = parseInt(m[1], 10) - 1;
+                    if (sumatifSlots[idx].tps.length < 3)
+                        targetIdx = idx;
+                }
+                // Jika tidak disebut eksplisit & ada UH bertanggal, cocokkan berdasarkan urutan tanggal UH
+                if (targetIdx === -1 && c.tanggal && uhList.some((u) => u.tanggal)) {
+                    for (let i = 0; i < 4; i++) {
+                        if (sumatifSlots[i].uh && sumatifSlots[i].uh.tanggal && c.tanggal <= sumatifSlots[i].uh.tanggal && sumatifSlots[i].tps.length < 3) {
+                            targetIdx = i;
+                            break;
+                        }
+                    }
+                }
+                // Fallback: masukkan ke Sumatif pertama yang masih punya slot TP (< 3)
+                if (targetIdx === -1) {
+                    for (let i = 0; i < 4; i++) {
+                        if (sumatifSlots[i].tps.length < 3) {
+                            targetIdx = i;
+                            break;
+                        }
+                    }
+                }
+                if (targetIdx !== -1)
+                    sumatifSlots[targetIdx].tps.push(c);
+                else if (extraSlots.length < 6)
+                    extraSlots.push(c);
+            });
+
+            const stsCols = perJenis["UTS"].filter((c) => !c.manual || Object.values(mapKompEdit).some((o) => o && o[c.key] !== undefined && o[c.key] !== ""));
+            const sasCols = perJenis["UAS"].filter((c) => !c.manual || Object.values(mapKompEdit).some((o) => o && o[c.key] !== undefined && o[c.key] !== ""));
+
+            const getMultiAvg = (sid, cols) => {
+                const vals = [];
+                let anyChanged = false;
+                cols.forEach((c) => {
+                    const res = getVal(sid, c);
+                    if (res.val !== null)
+                        vals.push(res.val);
+                    if (res.changed)
+                        anyChanged = true;
+                });
+                return { val: vals.length ? Math.round(average(vals) * 100) / 100 : null, changed: anyChanged };
+            };
+
+            return { sumatifSlots, extraSlots, stsCols, sasCols, getVal, getMultiAvg, mapAkhir };
+        };
+
+        // --- Render blok tabel untuk setiap kelas secara vertikal ---
+        let curRow = 8; // Mulai baris 9 (0-indexed: 8), menyisakan 1 baris kosong setelah LM 4
+
+        kelasList.forEach((namaKelas) => {
+            const siswaK = students.filter((s) => s.kelas === namaKelas);
+            const { sumatifSlots, extraSlots, stsCols, sasCols, getVal, getMultiAvg, mapAkhir } = kumpulkanKolomKelas(namaKelas);
+
+            // Baris judul kelas
+            setRowH(curRow, 20);
+            setCell(curRow, 1, {
+                v: `Kelas ${namaKelas}`,
+                t: "s",
+                s: { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "000000" } }, alignment: { horizontal: "left", vertical: "center" } },
+            });
+            curRow += 1;
+
+            const rH1 = curRow;
+            const rH2 = curRow + 1;
+            const rH3 = curRow + 2;
+            setRowH(rH1, 18);
+            setRowH(rH2, 24);
+            setRowH(rH3, 32);
+
+            // Header Utama (baris rH1..rH3, kolom B(1)..AI(34))
+            setCell(rH1, 1, { v: "No", t: "s", s: styleHeader(10) });
+            addMerge(rH1, 1, rH3, 1);
+            applyRangeStyle(rH1, 1, rH3, 1, styleHeader(10));
+
+            setCell(rH1, 2, { v: "Nama Siswa", t: "s", s: styleHeader(10) });
+            addMerge(rH1, 2, rH3, 2);
+            applyRangeStyle(rH1, 2, rH3, 2, styleHeader(10));
+
+            setCell(rH1, 3, { v: "Sumatif Akhir Lingkup Materi", t: "s", s: styleHeader(10) });
+            addMerge(rH1, 3, rH1, 29); // D..AD
+            applyRangeStyle(rH1, 3, rH1, 29, styleHeader(10));
+
+            // Sumatif 1..4 (kolom D..W -> 3..22)
+            for (let sIdx = 0; sIdx < 4; sIdx++) {
+                const cStart = 3 + sIdx * 5;
+                setCell(rH2, cStart, { v: `Sumatif ${sIdx + 1}`, t: "s", s: styleHeader(9) });
+                addMerge(rH2, cStart, rH2, cStart + 4);
+                applyRangeStyle(rH2, cStart, rH2, cStart + 4, styleHeader(9));
+
+                ["TP1", "TP2", "TP3", "UH", "NA"].forEach((lbl, k) => {
+                    setCell(rH3, cStart + k, { v: lbl, t: "s", s: styleHeader(8) });
+                });
+            }
+
+            // Sumatif 5..10 (kolom X..AC -> 23..28)
+            const hurufCadangan = ["E", "F", "G", "H", "I", "J"];
+            for (let ex = 0; ex < 6; ex++) {
+                const c = 23 + ex;
+                setCell(rH2, c, { v: `Sumatif ${5 + ex}`, t: "s", s: styleHeader(8) });
+                setCell(rH3, c, { v: hurufCadangan[ex], t: "s", s: styleHeader(8) });
+            }
+
+            // NA Sumatif Lingkup Materi (AD -> col 29)
+            setCell(rH2, 29, { v: "NA Sumatif Lingkup Materi", t: "s", s: styleHeader(8) });
+            addMerge(rH2, 29, rH3, 29);
+            applyRangeStyle(rH2, 29, rH3, 29, styleHeader(8));
+
+            // STS, SAS, NA Sumatif (AE..AG -> cols 30..32)
+            setCell(rH1, 30, { v: "Sumatif Tengah Semester dan Sumatif Akhir Semester", t: "s", s: styleHeader(8) });
+            addMerge(rH1, 30, rH2, 32);
+            applyRangeStyle(rH1, 30, rH2, 32, styleHeader(8));
+            setCell(rH3, 30, { v: "STS", t: "s", s: styleHeader(8) });
+            setCell(rH3, 31, { v: "SAS", t: "s", s: styleHeader(8) });
+            setCell(rH3, 32, { v: "NA Sumatif", t: "s", s: styleHeader(8) });
+
+            // Nilai Rapor (AH -> col 33) & Nilai Rapot (AI -> col 34)
+            setCell(rH1, 33, { v: "Nilai Rapor", t: "s", s: styleHeader(10) });
+            addMerge(rH1, 33, rH3, 33);
+            applyRangeStyle(rH1, 33, rH3, 33, styleHeader(10));
+
+            setCell(rH1, 34, { v: "Nilai Rapot", t: "s", s: styleHeader(10) });
+            addMerge(rH1, 34, rH3, 34);
+            applyRangeStyle(rH1, 34, rH3, 34, styleHeader(10));
+
+            curRow = rH3 + 1;
+
+            // Baris Data Siswa
+            siswaK.forEach((s, idx) => {
+                const r = curRow;
+                const rNum = r + 1; // 1-indexed Excel row number
+                setRowH(r, 21);
+
+                setCell(r, 1, { v: idx + 1, t: "n", s: styleData({ align: "center", bold: true }) });
+                setCell(r, 2, { v: s.nama || "", t: "s", s: styleData({ align: "left", bold: true }) });
+
+                const naNumericList = [];
+
+                // Sumatif 1..4
+                for (let sIdx = 0; sIdx < 4; sIdx++) {
+                    const cStart = 3 + sIdx * 5;
+                    const slot = sumatifSlots[sIdx];
+                    const tpVals = [];
+
+                    for (let tIdx = 0; tIdx < 3; tIdx++) {
+                        const colObj = slot.tps[tIdx] || null;
+                        const res = colObj ? getVal(s.id, colObj) : { val: null, changed: false };
+                        if (res.val !== null) {
+                            tpVals.push(res.val);
+                            const isMod = tandaiKatrol && res.changed;
+                            const isLow = batasKkm > 0 && res.val < batasKkm;
+                            setCell(r, cStart + tIdx, {
+                                v: res.val,
+                                t: "n",
+                                s: styleData({
+                                    align: "center",
+                                    fill: isMod ? FILL_KATROL : null,
+                                    color: isMod ? "1F4E79" : isLow ? "C00000" : "000000",
+                                    bold: isMod,
+                                }),
+                            });
+                        }
+                        else {
+                            setCell(r, cStart + tIdx, { v: "", t: "s", s: styleData({ align: "center" }) });
+                        }
+                    }
+
+                    // UH
+                    const resUh = slot.uh ? getVal(s.id, slot.uh) : { val: null, changed: false };
+                    if (resUh.val !== null) {
+                        const isMod = tandaiKatrol && resUh.changed;
+                        const isLow = batasKkm > 0 && resUh.val < batasKkm;
+                        setCell(r, cStart + 3, {
+                            v: resUh.val,
+                            t: "n",
+                            s: styleData({
+                                align: "center",
+                                fill: isMod ? FILL_KATROL : null,
+                                color: isMod ? "1F4E79" : isLow ? "C00000" : "000000",
+                                bold: isMod,
+                            }),
+                        });
+                    }
+                    else {
+                        setCell(r, cStart + 3, { v: "", t: "s", s: styleData({ align: "center" }) });
+                    }
+
+                    // NA Sumatif (rumus aktif Excel + nilai cache)
+                    const tpRange = `${colL(cStart)}${rNum}:${colL(cStart + 2)}${rNum}`;
+                    const uhRef = `${colL(cStart + 3)}${rNum}`;
+                    const fNa = `IF(AND(COUNT(${tpRange})>0,COUNT(${uhRef})>0),(AVERAGE(${tpRange})*${REF_TP})+(${uhRef}*${REF_UH}),IF(COUNT(${tpRange})>0,AVERAGE(${tpRange}),IF(COUNT(${uhRef})>0,${uhRef},"")))`;
+                    let naVal = null;
+                    if (tpVals.length > 0 && resUh.val !== null) {
+                        naVal = (average(tpVals) * propTP) + (resUh.val * propUH);
+                    }
+                    else if (tpVals.length > 0) {
+                        naVal = average(tpVals);
+                    }
+                    else if (resUh.val !== null) {
+                        naVal = resUh.val;
+                    }
+                    if (naVal !== null) {
+                        naNumericList.push(naVal);
+                        setCell(r, cStart + 4, {
+                            f: fNa,
+                            v: Math.round(naVal * 100) / 100,
+                            t: "n",
+                            z: "0",
+                            s: styleData({ align: "center", fill: FILL_NA, numFmt: "0" }),
+                        });
+                    }
+                    else {
+                        setCell(r, cStart + 4, {
+                            f: fNa,
+                            v: "",
+                            t: "s",
+                            s: styleData({ align: "center", fill: FILL_NA }),
+                        });
+                    }
+                }
+
+                // Sumatif 5..10 (overflow jika ada)
+                for (let ex = 0; ex < 6; ex++) {
+                    const colObj = extraSlots[ex] || null;
+                    const res = colObj ? getVal(s.id, colObj) : { val: null, changed: false };
+                    if (res.val !== null) {
+                        naNumericList.push(res.val);
+                        const isMod = tandaiKatrol && res.changed;
+                        setCell(r, 23 + ex, {
+                            v: res.val,
+                            t: "n",
+                            s: styleData({ align: "center", fill: isMod ? FILL_KATROL : null, color: isMod ? "1F4E79" : "000000", bold: isMod }),
+                        });
+                    }
+                    else {
+                        setCell(r, 23 + ex, { v: "", t: "s", s: styleData({ align: "center" }) });
+                    }
+                }
+
+                // AD: NA Sumatif Lingkup Materi
+                const fNaLM = `IFERROR(AVERAGE(H${rNum},M${rNum},R${rNum},W${rNum},X${rNum}:AC${rNum}),"")`;
+                const naLMVal = naNumericList.length ? average(naNumericList) : null;
+                if (naLMVal !== null) {
+                    setCell(r, 29, {
+                        f: fNaLM,
+                        v: Math.round(naLMVal * 100) / 100,
+                        t: "n",
+                        z: "0",
+                        s: styleData({ align: "center", bold: true, fill: FILL_NA, numFmt: "0" }),
+                    });
+                }
+                else {
+                    setCell(r, 29, { f: fNaLM, v: "", t: "s", s: styleData({ align: "center", fill: FILL_NA }) });
+                }
+
+                // AE: STS & AF: SAS
+                const resSTS = getMultiAvg(s.id, stsCols);
+                const resSAS = getMultiAvg(s.id, sasCols);
+                if (resSTS.val !== null) {
+                    const isMod = tandaiKatrol && resSTS.changed;
+                    setCell(r, 30, {
+                        v: resSTS.val,
+                        t: "n",
+                        s: styleData({ align: "center", fill: isMod ? FILL_KATROL : null, color: isMod ? "1F4E79" : "000000", bold: isMod }),
+                    });
+                }
+                else {
+                    setCell(r, 30, { v: "", t: "s", s: styleData({ align: "center" }) });
+                }
+                if (resSAS.val !== null) {
+                    const isMod = tandaiKatrol && resSAS.changed;
+                    setCell(r, 31, {
+                        v: resSAS.val,
+                        t: "n",
+                        s: styleData({ align: "center", fill: isMod ? FILL_KATROL : null, color: isMod ? "1F4E79" : "000000", bold: isMod }),
+                    });
+                }
+                else {
+                    setCell(r, 31, { v: "", t: "s", s: styleData({ align: "center" }) });
+                }
+
+                // AG: NA Sumatif (=AD{rNum})
+                const fAg = `IF(AD${rNum}="","",AD${rNum})`;
+                if (naLMVal !== null) {
+                    setCell(r, 32, {
+                        f: fAg,
+                        v: Math.round(naLMVal * 100) / 100,
+                        t: "n",
+                        z: "0",
+                        s: styleData({ align: "center", fill: FILL_NA, numFmt: "0" }),
+                    });
+                }
+                else {
+                    setCell(r, 32, { f: fAg, v: "", t: "s", s: styleData({ align: "center", fill: FILL_NA }) });
+                }
+
+                // AH: Nilai Rapor (Murni, format 0.00, mengacu ke tabel Persentase Nilai)
+                const fAh = `IF(COUNT(AE${rNum},AF${rNum},AG${rNum})=0,"",(IF(ISNUMBER(AE${rNum}),AE${rNum}*${REF_STS},0)+IF(ISNUMBER(AF${rNum}),AF${rNum}*${REF_SAS},0)+IF(ISNUMBER(AG${rNum}),AG${rNum}*${REF_NA},0))/(IF(ISNUMBER(AE${rNum}),${REF_STS},0)+IF(ISNUMBER(AF${rNum}),${REF_SAS},0)+IF(ISNUMBER(AG${rNum}),${REF_NA},0)))`;
+                let wSum = 0;
+                let wDen = 0;
+                if (resSTS.val !== null && pctSTS > 0) {
+                    wSum += resSTS.val * pctSTS;
+                    wDen += pctSTS;
+                }
+                if (resSAS.val !== null && pctSAS > 0) {
+                    wSum += resSAS.val * pctSAS;
+                    wDen += pctSAS;
+                }
+                if (naLMVal !== null && pctNA > 0) {
+                    wSum += naLMVal * pctNA;
+                    wDen += pctNA;
+                }
+                const ahVal = wDen > 0 ? wSum / wDen : null;
+                if (ahVal !== null) {
+                    setCell(r, 33, {
+                        f: fAh,
+                        v: Math.round(ahVal * 100) / 100,
+                        t: "n",
+                        z: "0.00",
+                        s: styleData({ align: "center", bold: true, fill: FILL_RAPOR, numFmt: "0.00" }),
+                    });
+                }
+                else {
+                    setCell(r, 33, { f: fAh, v: "", t: "s", s: styleData({ align: "center", fill: FILL_RAPOR }) });
+                }
+
+                // AI: Nilai Rapot (Final / Hasil Katrol bulat)
+                const savedAkhir = modeData === "efektif" && mapAkhir[s.id] !== undefined ? mapAkhir[s.id] : null;
+                if (savedAkhir !== null) {
+                    const bulat = Math.round(savedAkhir);
+                    const isLow = batasKkm > 0 && bulat < batasKkm;
+                    const isKatrolDiff = tandaiKatrol && ahVal !== null && bulat !== Math.round(ahVal);
+                    setCell(r, 34, {
+                        v: bulat,
+                        t: "n",
+                        z: "0",
+                        s: styleData({
+                            align: "center",
+                            bold: true,
+                            sz: 11,
+                            fill: isKatrolDiff ? FILL_KATROL : FILL_WHITE,
+                            color: isLow ? "C00000" : isKatrolDiff ? "1F4E79" : "000000",
+                            numFmt: "0",
+                        }),
+                    });
+                }
+                else {
+                    const fAi = `IF(ISNUMBER(AH${rNum}),ROUND(AH${rNum},0),"")`;
+                    const bulat = ahVal !== null ? Math.round(ahVal) : null;
+                    if (bulat !== null) {
+                        const isLow = batasKkm > 0 && bulat < batasKkm;
+                        setCell(r, 34, {
+                            f: fAi,
+                            v: bulat,
+                            t: "n",
+                            z: "0",
+                            s: styleData({ align: "center", bold: true, sz: 11, color: isLow ? "C00000" : "000000", numFmt: "0" }),
+                        });
+                    }
+                    else {
+                        setCell(r, 34, { f: fAi, v: "", t: "s", s: styleData({ align: "center", bold: true, sz: 11 }) });
+                    }
+                }
+
+                curRow += 1;
+            });
+
+            curRow += 2; // Jarak antar kelas
+        });
+
+        // --- Keterangan Bawah (mengikuti file referensi) ---
+        const notes = [
+            "Keterangan",
+            "Pada format daftar nilai sumatif ini menggunakan format pengolahan nilai rapor (Opsi Rata-rata)",
+            "dimana tujuan pembelajaran satu bukan menjadi dasar pengetahuan atau prasyarat untuk tujuan pembelajaran berikutnya (Sumber: Panduan Pembelajaran dan Asesmen Edisi Revisi 2025)",
+            "",
+            "Jika Tujuan Pembelajaran bersifat progresif atau berkaitan langsung dan menjadi dasar/prasyarat untuk tujuan pembelajaran berikutnya maka dapat menggunakan Opsi Pembobotan dengan pembobotan yang lebih besar pada TP yang mempunyai kesulitan lebih tinggi",
+            "Contoh: TP 1 (20%), TP 2 (20%), TP 3 (20%), TP 4 (40%)",
+        ];
+        notes.forEach((txt, i) => {
+            if (txt) {
+                setCell(curRow + i, 1, {
+                    v: txt,
+                    t: "s",
+                    s: { font: { name: "Calibri", sz: 10, bold: i === 0, italic: i > 0, color: { rgb: "333333" } }, alignment: { horizontal: "left", vertical: "center" } },
+                });
+            }
+        });
+
+        ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(maxRow, R_PROP_UH), c: MAX_COL } });
+        ws["!merges"] = merges;
+        ws["!rows"] = rowsMeta;
+        ws["!cols"] = [
+            { wch: 2.5 },  // A (margin)
+            { wch: 5.5 },  // B No
+            { wch: 28 },   // C Nama Siswa
+            // Sumatif 1 (D..H)
+            { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6.5 },
+            // Sumatif 2 (I..M)
+            { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6.5 },
+            // Sumatif 3 (N..R)
+            { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6.5 },
+            // Sumatif 4 (S..W)
+            { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6 }, { wch: 6.5 },
+            // Sumatif 5..10 (X..AC)
+            { wch: 5.5 }, { wch: 5.5 }, { wch: 5.5 }, { wch: 5.5 }, { wch: 5.5 }, { wch: 5.5 },
+            // AD NA Sumatif LM, AE STS, AF SAS, AG NA Sumatif, AH Nilai Rapor, AI Nilai Rapot
+            { wch: 9.5 }, { wch: 6.5 }, { wch: 6.5 }, { wch: 8.5 }, { wch: 9.5 }, { wch: 9.5 },
+            // AJ spacer, AK label persentase, AL nilai persentase
+            { wch: 3 }, { wch: 18 }, { wch: 9 },
+        ];
+        return ws;
+    }
+
     function ukuranData(value) {
         try {
             return new TextEncoder().encode(JSON.stringify(value)).length;
@@ -400,6 +1113,7 @@
         const [grades, setGrades] = useState([]); // [{id, studentId, kelas, jenis, nilai, tanggal, keterangan}]
         const [journal, setJournal] = useState([]); // [{id, tanggal, kelas, jamKe, materi, kegiatan, catatan}]
         const [profil, setProfil] = useState({ namaLengkap: "", nip: "", mataPelajaran: "IPA", sekolah: "" });
+        const [logoKustom, setLogoKustom] = useState("");
         const [jadwal, setJadwal] = useState([]); // [{id, hari, jamMulai, jamSelesai, kelas, keterangan}]
         const BOBOT_DEFAULT = { Tugas: 20, "Ulangan Harian": 30, UTS: 20, UAS: 30, Praktikum: 0 };
         const [bobotRapor, setBobotRapor] = useState(BOBOT_DEFAULT);
@@ -417,7 +1131,7 @@
         const [logOtomatis, setLogOtomatis] = useState([]); // [{id, tanggal, kelas, jadwalId, jenis, diperiksa}]
         useEffect(() => {
             (async () => {
-                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp] = await Promise.all([
+                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp, lk] = await Promise.all([
                     loadKey("kelas-list", ["7A", "7B", "8A", "8B"]),
                     loadKey("siswa-list", []),
                     loadKey("absensi-data", {}),
@@ -432,6 +1146,7 @@
                     loadKey("isi-otomatis-pengaturan", PENG_OTOMATIS_DEFAULT),
                     loadKey("isi-otomatis-log", []),
                     loadKey("pengaturan-tampilan", { kaca: true }),
+                    loadKey("logo-sekolah", ""),
                 ]);
                 setClasses(c);
                 setStudents(urutkanSiswa(s));
@@ -439,6 +1154,7 @@
                 setGrades(g);
                 setJournal(j);
                 setProfil(p);
+                setLogoKustom(lk || "");
                 setJadwal(jd);
                 setBobotRapor(b);
                 setRaporNilai(r);
@@ -475,6 +1191,10 @@
         const persistProfil = useCallback(async (next) => {
             setProfil(next);
             await saveKey("profil-guru", next);
+        }, []);
+        const persistLogoKustom = useCallback(async (next) => {
+            setLogoKustom(next || "");
+            await saveKey("logo-sekolah", next || "");
         }, []);
         const persistJadwal = useCallback(async (next) => {
             setJadwal(next);
@@ -628,7 +1348,7 @@
         ];
         if (loading) {
             return (React.createElement("div", { style: { ...shell, alignItems: "center", justifyContent: "center", display: "flex", flexDirection: "column", gap: 14 } },
-                React.createElement(LogoSekolah, { size: 110 }),
+                React.createElement(LogoSekolah, { size: 110, src: logoKustom }),
                 React.createElement("div", { style: { color: "#71717A", fontFamily: "'Inter', sans-serif", fontSize: 14 } }, "Memuat data\u2026")));
         }
         return (React.createElement("div", { style: shell },
@@ -659,7 +1379,7 @@
       `),
             React.createElement("div", { className: "sidebar", style: sidebarStyle },
                 React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, padding: "22px 20px 26px" } },
-                    React.createElement(LogoSekolah, { size: 40 }),
+                    React.createElement(LogoSekolah, { size: 40, src: logoKustom }),
                     React.createElement("div", null,
                         React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 16, color: "#18181B" } }, "Perangkat Mengajar"),
                         React.createElement("div", { style: { fontSize: 11.5, color: "#71717A" } },
@@ -720,8 +1440,8 @@
                     tab === "nilai" && (React.createElement(InputNilai, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
                     tab === "jurnal" && (React.createElement(JurnalMengajar, { classes: classes, journal: journal, jadwal: jadwal, onSave: persistJournal, notify: notify })),
                     tab === "remidial" && (React.createElement(Remidial, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
-                    tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, notify: notify })),
-                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
+                    tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, profil: profil, tahunAjaran: tahunAjaran, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, notify: notify })),
+                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
                 React.createElement("div", { className: "mobile-nav", style: mobileNavStyle }, NAV.map((n) => {
                     const active = tab === n.key;
                     const Icon = n.icon;
@@ -2171,7 +2891,20 @@
     // ----------------------------------------------------------------------------
     // Rapor
     // ----------------------------------------------------------------------------
-    function Rapor({ classes, students, grades, bobot, raporNilai, onSaveBobot, onSaveRapor, notify }) {
+    function Rapor({ classes, students, grades, bobot, raporNilai, profil, tahunAjaran, onSaveBobot, onSaveRapor, notify }) {
+        const [lmList, setLmList] = useState(["", "", "", ""]);
+        const [bukaLm, setBukaLm] = useState(false);
+        useEffect(() => {
+            loadKey("rapor-lm-list", ["", "", "", ""]).then((arr) => {
+                if (Array.isArray(arr) && arr.length === 4)
+                    setLmList(arr);
+            });
+        }, []);
+        const ubahLm = (idx, val) => setLmList((prev) => prev.map((x, i) => (i === idx ? val : x)));
+        const simpanLm = async () => {
+            await saveKey("rapor-lm-list", lmList);
+            notify("Daftar Lingkup Materi (LM 1–4) tersimpan untuk header Excel");
+        };
         const [kelas, setKelas] = useState(classes[0] || "");
         const [mode, setMode] = useState("rapor"); // "rapor" | "katrol"
         const [localBobot, setLocalBobot] = useState(bobot);
@@ -2426,62 +3159,80 @@
             await onSaveRapor([...lainKelas, ...kelasIni]);
             notify("Rapor tersimpan");
         };
-        const unduhRapor = () => {
-            if (siswaKelas.length === 0) {
-                notify("Belum ada siswa di kelas ini");
+        const unduhRapor = (semuaKelas = false) => {
+            const targetKelas = semuaKelas
+                ? classes.filter((k) => students.some((s) => s.kelas === k))
+                : kelas ? [kelas] : [];
+            if (targetKelas.length === 0 || (!semuaKelas && siswaKelas.length === 0)) {
+                notify(semuaKelas ? "Belum ada data siswa di kelas mana pun" : "Belum ada siswa di kelas ini");
                 return;
             }
-            const rows = siswaKelas.map((s, idx) => {
-                const row = { No: idx + 1, Nama: s.nama, NIS: s.nis || "-" };
-                kolom.forEach((c) => {
-                    const n = toNum(efektifStr(s.id, c));
-                    const judul = c.sub ? ` (${c.sub.length > 18 ? c.sub.slice(0, 18) + "…" : c.sub})` : "";
-                    row[`${c.label}${judul}`] = n === null ? "-" : n;
-                });
-                const akhir = toNum(editValues[s.id]);
-                row["Nilai Rapor"] = akhir === null ? "-" : akhir;
-                return row;
+            const ws = buatSheetSumatif({
+                kelasList: targetKelas,
+                students,
+                grades,
+                bobot: localBobot,
+                raporNilai,
+                activeKelas: kelas,
+                activeEditValues: editValues,
+                activeKomponenEdit: komponenEdit,
+                profil,
+                tahunAjaran,
+                lmList,
+                modeData: "efektif",
+                tandaiKatrol: false,
+                batasKkm,
             });
-            exportMultiSheetExcel([{ name: `Rapor ${kelas}`, rows }], `Rapor_${kelas}.xlsx`);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "SUMATIF");
+            const mapelFile = String((profil && profil.mataPelajaran) || "MAPEL").replace(/[^a-zA-Z0-9_-]+/g, "_");
+            const labelFile = semuaKelas ? "SEMUA_KELAS" : `KELAS_${kelas}`;
+            XLSX.writeFile(wb, `DAFTAR_NILAI_SUMATIF_${mapelFile}_${labelFile}.xlsx`);
+            notify(`Daftar nilai sumatif (${semuaKelas ? targetKelas.join(", ") : "Kelas " + kelas}) berhasil diunduh`);
         };
-        // Ekspor hasil katrol: sheet 1 = nilai SETELAH katrol/edit (sesuai yang tampil di layar, termasuk
-        // yang belum disimpan) + status terhadap KKM; sheet 2 = nilai ASLI dari menu Input Nilai sebagai pembanding.
-        const unduhHasilKatrol = () => {
-            if (siswaKelas.length === 0) {
-                notify("Belum ada siswa di kelas ini");
+        // Ekspor hasil katrol dalam format Daftar Nilai Sumatif:
+        // Sheet 1 ("Hasil Katrol") = nilai sesudah katrol/edit + penanda warna biru lembut pada sel yang berubah;
+        // Sheet 2 ("Nilai Asli") = nilai murni dari menu Input Nilai sebagai pembanding.
+        const unduhHasilKatrol = (semuaKelas = false) => {
+            const targetKelas = semuaKelas
+                ? classes.filter((k) => students.some((s) => s.kelas === k))
+                : kelas ? [kelas] : [];
+            if (targetKelas.length === 0 || (!semuaKelas && siswaKelas.length === 0)) {
+                notify(semuaKelas ? "Belum ada data siswa di kelas mana pun" : "Belum ada siswa di kelas ini");
                 return;
             }
-            const judulKolom = (c) => {
-                const judul = c.sub ? ` (${c.sub.length > 18 ? c.sub.slice(0, 18) + "…" : c.sub})` : "";
-                return `${c.label}${judul}`;
-            };
             let jumlahDiubah = 0;
-            const rowsHasil = siswaKelas.map((s, idx) => {
-                const row = { No: idx + 1, Nama: s.nama, NIS: s.nis || "-" };
-                kolom.forEach((c) => {
-                    const n = toNum(efektifStr(s.id, c));
-                    row[judulKolom(c)] = n === null ? "-" : n;
+            if (!semuaKelas) {
+                siswaKelas.forEach((s) => kolom.forEach((c) => {
                     if (diubah(s.id, c))
                         jumlahDiubah += 1;
-                });
-                const akhir = toNum(editValues[s.id]);
-                row["Nilai Rapor"] = akhir === null ? "-" : akhir;
-                row[`Status (KKM ${batasKkm})`] = akhir === null ? "-" : akhir >= batasKkm ? "Tuntas" : "Belum Tuntas";
-                return row;
-            });
-            const rowsAsli = siswaKelas.map((s, idx) => {
-                const row = { No: idx + 1, Nama: s.nama, NIS: s.nis || "-" };
-                kolom.forEach((c) => {
-                    const a = asli(s.id, c);
-                    row[judulKolom(c)] = a === null ? "-" : a;
-                });
-                return row;
-            });
-            exportMultiSheetExcel([
-                { name: `Hasil Katrol ${kelas}`, rows: rowsHasil },
-                { name: `Nilai Asli ${kelas}`, rows: rowsAsli },
-            ], `Hasil_Katrol_${kelas}.xlsx`);
-            notify(`Hasil katrol kelas ${kelas} diunduh (${jumlahDiubah} nilai komponen berbeda dari nilai asli)`);
+                }));
+            }
+            const baseOpts = {
+                kelasList: targetKelas,
+                students,
+                grades,
+                bobot: localBobot,
+                raporNilai,
+                activeKelas: kelas,
+                activeEditValues: editValues,
+                activeKomponenEdit: komponenEdit,
+                profil,
+                tahunAjaran,
+                lmList,
+                batasKkm,
+            };
+            const wsKatrol = buatSheetSumatif({ ...baseOpts, modeData: "efektif", tandaiKatrol: true });
+            const wsAsli = buatSheetSumatif({ ...baseOpts, modeData: "asli", tandaiKatrol: false });
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, wsKatrol, "Hasil Katrol");
+            XLSX.utils.book_append_sheet(wb, wsAsli, "Nilai Asli");
+            const mapelFile = String((profil && profil.mataPelajaran) || "MAPEL").replace(/[^a-zA-Z0-9_-]+/g, "_");
+            const labelFile = semuaKelas ? "SEMUA_KELAS" : `KELAS_${kelas}`;
+            XLSX.writeFile(wb, `HASIL_KATROL_${mapelFile}_${labelFile}.xlsx`);
+            notify(semuaKelas
+                ? `Hasil katrol semua kelas (${targetKelas.join(", ")}) diunduh dalam format Daftar Nilai Sumatif`
+                : `Hasil katrol kelas ${kelas} diunduh (${jumlahDiubah} nilai komponen berbeda dari nilai asli)`);
         };
         const gayaNilai = (valStr, dimodifikasi) => {
             const n = toNum(valStr);
@@ -2550,15 +3301,30 @@
                     React.createElement("label", { style: label }, "KKM"),
                     React.createElement("input", { type: "number", min: 0, max: 100, value: kkm, onChange: (e) => setKkm(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
                 React.createElement("div", { style: { display: "flex", gap: 8, marginLeft: "auto", flexWrap: "wrap" } },
-                    React.createElement("button", { style: btnGhost, onClick: unduhRapor },
+                    React.createElement("button", { style: btnGhost, onClick: () => setBukaLm((v) => !v) },
+                        React.createElement(BookOpen, { size: 15 }),
+                        bukaLm ? " Tutup LM 1–4" : " Atur LM 1–4"),
+                    React.createElement("button", { style: btnGhost, onClick: () => unduhRapor(false) },
                         React.createElement(Download, { size: 15 }),
-                        " Unduh Excel"),
+                        " Excel Kelas Ini"),
+                    React.createElement("button", { style: btnGhost, onClick: () => unduhRapor(true) },
+                        React.createElement(FileSpreadsheet, { size: 15 }),
+                        " Excel Semua Kelas"),
                     React.createElement("button", { style: btnGhost, onClick: generateRapor },
                         React.createElement(RefreshCw, { size: 15 }),
                         " Generate Nilai Rapor"),
                     React.createElement("button", { style: btnPrimary, onClick: simpanRapor },
                         React.createElement(Save, { size: 15 }),
                         " Simpan Rapor"))),
+            bukaLm && (React.createElement("div", { style: card },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Keterangan Lingkup Materi (LM 1–4) untuk Header Excel"),
+                React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginBottom: 12 } }, "Teks di bawah otomatis tampil pada baris LM 1 – LM 4 di bagian atas file Excel saat ekspor Rapor maupun Katrol Nilai."),
+                React.createElement("div", { style: { display: "grid", gap: 8, marginBottom: 12 } }, lmList.map((isi, idx) => (React.createElement("div", { key: idx, style: { display: "flex", alignItems: "center", gap: 8 } },
+                    React.createElement("span", { style: { fontSize: 12.5, fontWeight: 700, color: "#3F3F46", minWidth: 42 } }, `LM ${idx + 1}`),
+                    React.createElement("input", { type: "text", value: isi, onChange: (e) => ubahLm(idx, e.target.value), placeholder: `Deskripsi Lingkup Materi ${idx + 1} (opsional)`, style: inputStyle }))))),
+                React.createElement("button", { style: btnPrimary, onClick: simpanLm },
+                    React.createElement(Save, { size: 15 }),
+                    " Simpan LM 1–4"))),
             mode === "katrol" && (React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Katrol Nilai Sekaligus"),
                 React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginBottom: 14 } },
@@ -2607,9 +3373,12 @@
                     React.createElement("button", { style: { ...btnGhost, opacity: undoSnap ? 1 : 0.5 }, onClick: urungkan, disabled: !undoSnap },
                         React.createElement(X, { size: 15 }),
                         " Urungkan"),
-                    React.createElement("button", { style: btnGhost, onClick: unduhHasilKatrol },
+                    React.createElement("button", { style: btnGhost, onClick: () => unduhHasilKatrol(false) },
                         React.createElement(Download, { size: 15 }),
-                        " Ekspor Hasil Katrol (Excel)")))),
+                        " Ekspor Katrol Kelas Ini"),
+                    React.createElement("button", { style: btnGhost, onClick: () => unduhHasilKatrol(true) },
+                        React.createElement(FileSpreadsheet, { size: 15 }),
+                        " Ekspor Katrol Semua Kelas")))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } },
                     mode === "katrol" ? "Katrol Nilai" : "Rapor",
@@ -2661,7 +3430,7 @@
     // ----------------------------------------------------------------------------
     // Admin Siswa
     // ----------------------------------------------------------------------------
-    function AdminSiswa({ classes, students, attendance, grades, journal, profil, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, notify, }) {
+    function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, notify, }) {
         const [newClass, setNewClass] = useState("");
         const [filterKelas, setFilterKelas] = useState("Semua");
         const [form, setForm] = useState({ nama: "", nis: "", kelas: classes[0] || "", jenisKelamin: "L" });
@@ -2704,6 +3473,86 @@
         const [editJadwalId, setEditJadwalId] = useState(null);
         const fileInputRef = useRef(null);
         const restoreInputRef = useRef(null);
+        const logoInputRef = useRef(null);
+        const [mengunggahLogo, setMengunggahLogo] = useState(false);
+
+        const bukaDialogLogo = () => { var _a; return (_a = logoInputRef.current) === null || _a === void 0 ? void 0 : _a.click(); };
+
+        const handleUnggahLogo = (e) => {
+            var _a;
+            const file = (_a = e.target.files) === null || _a === void 0 ? void 0 : _a[0];
+            if (!file)
+                return;
+            if (!file.type.startsWith("image/")) {
+                notify("File harus berupa gambar (PNG, JPG, WebP, atau SVG)");
+                e.target.value = "";
+                return;
+            }
+            setMengunggahLogo(true);
+            const reader = new FileReader();
+            reader.onload = async (evt) => {
+                const hasilDataUrl = evt.target.result;
+                if (file.type === "image/svg+xml") {
+                    if (hasilDataUrl.length > 500000) {
+                        notify("Ukuran file SVG terlalu besar (maksimal 350 KB)");
+                        setMengunggahLogo(false);
+                        e.target.value = "";
+                        return;
+                    }
+                    await onSaveLogoKustom(hasilDataUrl);
+                    setMengunggahLogo(false);
+                    e.target.value = "";
+                    notify("Logo sekolah berhasil diperbarui");
+                    return;
+                }
+                const img = new Image();
+                img.onload = async () => {
+                    try {
+                        const maksSisi = 320;
+                        let w = img.width || maksSisi;
+                        let h = img.height || maksSisi;
+                        if (w > maksSisi || h > maksSisi) {
+                            const rasio = Math.min(maksSisi / w, maksSisi / h);
+                            w = Math.round(w * rasio);
+                            h = Math.round(h * rasio);
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrlKompres = canvas.toDataURL("image/png");
+                        await onSaveLogoKustom(dataUrlKompres);
+                        notify("Logo sekolah berhasil diperbarui");
+                    }
+                    catch (err) {
+                        notify("Gagal memproses gambar logo");
+                    }
+                    finally {
+                        setMengunggahLogo(false);
+                        e.target.value = "";
+                    }
+                };
+                img.onerror = () => {
+                    notify("Gambar tidak dapat dibaca");
+                    setMengunggahLogo(false);
+                    e.target.value = "";
+                };
+                img.src = hasilDataUrl;
+            };
+            reader.onerror = () => {
+                notify("Gagal membaca file gambar");
+                setMengunggahLogo(false);
+                e.target.value = "";
+            };
+            reader.readAsDataURL(file);
+        };
+
+        const resetLogoBawaan = async () => {
+            await onSaveLogoKustom("");
+            notify("Logo dikembalikan ke logo bawaan");
+        };
         // --- Tahun Ajaran & Kenaikan Kelas ---
         const [formTahunAktif, setFormTahunAktif] = useState(tahunAjaran || { tahunAjaran: "", semester: "Ganjil" });
         const [tahunBaru, setTahunBaru] = useState(() => saranPeriodeBerikutnya(tahunAjaran));
@@ -2774,6 +3623,7 @@
             { label: "Data Nilai", ukuran: ukuranData(grades) },
             { label: "Data Jurnal", ukuran: ukuranData(journal) },
             { label: "Profil Guru", ukuran: ukuranData(profil) },
+            { label: "Logo Sekolah", ukuran: ukuranData(logoKustom) },
             { label: "Jadwal Mengajar", ukuran: ukuranData(jadwal) },
             { label: "Bobot Rapor", ukuran: ukuranData(bobotRapor) },
             { label: "Nilai Rapor", ukuran: ukuranData(raporNilai) },
@@ -2920,6 +3770,7 @@
                 grades,
                 journal,
                 profil,
+                logoKustom,
                 jadwal,
                 bobotRapor,
                 raporNilai,
@@ -2985,6 +3836,8 @@
             await onSaveJournal(data.journal || []);
             if (data.profil)
                 await onSaveProfil(data.profil);
+            if (typeof data.logoKustom === "string")
+                await onSaveLogoKustom(data.logoKustom);
             if (data.jadwal)
                 await onSaveJadwal(data.jadwal);
             if (data.bobotRapor)
@@ -3054,6 +3907,34 @@
             return list.sort((a, b) => a.nama.localeCompare(b.nama));
         }, [students, filterKelas]);
         return (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
+            React.createElement("div", { style: card },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Logo Sekolah / Aplikasi"),
+                React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginBottom: 14 } }, "Ganti logo yang tampil di sidebar dan layar pembuka aplikasi. Gunakan gambar berlatar transparan (PNG/SVG) agar terlihat rapi."),
+                React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" } },
+                    React.createElement("div", { style: {
+                            width: 76,
+                            height: 76,
+                            borderRadius: 12,
+                            border: "1px solid #E4E4E7",
+                            background: "#FAFAFA",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            padding: 8,
+                            flexShrink: 0,
+                        } },
+                        React.createElement(LogoSekolah, { size: 58, src: logoKustom })),
+                    React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } },
+                        React.createElement("div", { style: { fontSize: 12, color: "#52525B", fontWeight: 600 } }, logoKustom ? "Status: Menggunakan logo kustom" : "Status: Menggunakan logo bawaan"),
+                        React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+                            React.createElement("button", { style: btnPrimary, onClick: bukaDialogLogo, disabled: mengunggahLogo },
+                                React.createElement(Upload, { size: 15 }),
+                                " ",
+                                mengunggahLogo ? "Memproses…" : "Ganti Logo"),
+                            logoKustom && (React.createElement("button", { style: btnGhost, onClick: resetLogoBawaan, disabled: mengunggahLogo },
+                                React.createElement(RefreshCw, { size: 15 }),
+                                " Kembalikan Logo Bawaan")),
+                            React.createElement("input", { ref: logoInputRef, type: "file", accept: "image/png,image/jpeg,image/webp,image/svg+xml", onChange: handleUnggahLogo, style: { display: "none" } }))))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Profil Guru"),
                 React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginBottom: 14 } }, "Data ini muncul di sidebar aplikasi dan bisa dipakai sebagai identitas pada dokumen yang diunduh."),
