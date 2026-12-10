@@ -81,6 +81,10 @@
     const FileSpreadsheet = __buatIkon("<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"></path><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"></path><path d=\"M8 13h2\"></path><path d=\"M14 13h2\"></path><path d=\"M8 17h2\"></path><path d=\"M14 17h2\"></path>");
     const GraduationCap = __buatIkon("<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"></path><path d=\"M22 10v6\"></path><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"></path>");
     const RefreshCw = __buatIkon("<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path>");
+    const Copy = __buatIkon("<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path>");
+    const Sparkles = __buatIkon("<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"></path>");
+    const Shuffle = __buatIkon("<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\"></path><path d=\"m18 2 4 4-4 4\"></path><path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\"></path><path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\"></path><path d=\"m18 14 4 4-4 4\"></path>");
+    const Award = __buatIkon("<circle cx=\"12\" cy=\"8\" r=\"6\"></circle><path d=\"M15.477 12.89 17 22l-5-3-5 3 1.523-9.11\"></path>");
     // Logo resmi SMP Negeri 2 Sanggau, disematkan sebagai base64 supaya tidak
     // bergantung pada file eksternal.
     const LOGO_SEKOLAH_B64 = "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";
@@ -1100,6 +1104,629 @@
             React.createElement(ChevronDown, { size: 16, style: { position: "absolute", right: 12, top: 12, pointerEvents: "none", color: "#71717A" } })));
     }
     // ----------------------------------------------------------------------------
+    // Generator Deskripsi Capaian Kompetensi (e-Rapor Kurikulum Merdeka)
+    // ----------------------------------------------------------------------------
+    function hitungDeskripsiKelas({ namaKelas, students, grades, bobot, raporNilai, activeKelas, activeKomponenEdit, lmList, kkm }) {
+        const bTugas = Number((bobot && bobot["Tugas"]) || 0);
+        const bPrak = Number((bobot && bobot["Praktikum"]) || 0);
+        const bUH = Number((bobot && bobot["Ulangan Harian"]) || 0);
+        const bSumatifLM = bTugas + bPrak + bUH;
+        const propTP = bSumatifLM > 0 ? (bTugas + bPrak) / bSumatifLM : 0.4;
+        const propUH = bSumatifLM > 0 ? bUH / bSumatifLM : 0.6;
+        const batasKkm = Number(kkm) || 75;
+
+        const siswaK = students.filter((s) => s.kelas === namaKelas);
+        const nilaiK = grades.filter((g) => g.kelas === namaKelas);
+
+        const perJenis = {};
+        JENIS_NILAI.forEach((j) => {
+            const map = new Map();
+            nilaiK.filter((g) => g.jenis === j).forEach((g) => {
+                const key = `${j}|${g.tanggal}|${g.keterangan || ""}`;
+                if (!map.has(key))
+                    map.set(key, { jenis: j, tanggal: g.tanggal, keterangan: g.keterangan || "", key });
+            });
+            perJenis[j] = Array.from(map.values()).sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
+        });
+
+        const mapAsli = new Map();
+        nilaiK.forEach((g) => mapAsli.set(`${g.studentId}|${g.jenis}|${g.tanggal}|${g.keterangan || ""}`, Number(g.nilai)));
+
+        const mapKompEdit = {};
+        if (namaKelas === activeKelas && activeKomponenEdit) {
+            Object.entries(activeKomponenEdit).forEach(([sid, obj]) => { mapKompEdit[sid] = obj || {}; });
+        }
+        else {
+            (raporNilai || []).filter((r) => r.kelas === namaKelas).forEach((r) => {
+                if (r.komponen)
+                    mapKompEdit[r.studentId] = r.komponen;
+            });
+        }
+
+        const getVal = (sid, colObj) => {
+            const ed = mapKompEdit[sid] && mapKompEdit[sid][colObj.key];
+            if (ed !== undefined && ed !== "" && !isNaN(Number(ed)))
+                return Number(ed);
+            const k = `${sid}|${colObj.key}`;
+            return mapAsli.has(k) ? mapAsli.get(k) : null;
+        };
+
+        const sumatifSlots = [{ tps: [], uh: null }, { tps: [], uh: null }, { tps: [], uh: null }, { tps: [], uh: null }];
+        perJenis["Ulangan Harian"].slice(0, 4).forEach((c, idx) => { sumatifSlots[idx].uh = c; });
+
+        const tpAll = [...perJenis["Tugas"], ...perJenis["Praktikum"]]
+            .sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
+
+        tpAll.forEach((c) => {
+            let targetIdx = -1;
+            const m = String(c.keterangan || "").match(/\b(?:lm|sumatif|bab)\s*([1-4])\b/i);
+            if (m) {
+                const idx = parseInt(m[1], 10) - 1;
+                if (sumatifSlots[idx].tps.length < 3)
+                    targetIdx = idx;
+            }
+            if (targetIdx === -1 && c.tanggal && perJenis["Ulangan Harian"].some((u) => u.tanggal)) {
+                for (let i = 0; i < 4; i++) {
+                    if (sumatifSlots[i].uh && sumatifSlots[i].uh.tanggal && c.tanggal <= sumatifSlots[i].uh.tanggal && sumatifSlots[i].tps.length < 3) {
+                        targetIdx = i;
+                        break;
+                    }
+                }
+            }
+            if (targetIdx === -1) {
+                for (let i = 0; i < 4; i++) {
+                    if (sumatifSlots[i].tps.length < 3) {
+                        targetIdx = i;
+                        break;
+                    }
+                }
+            }
+            if (targetIdx !== -1)
+                sumatifSlots[targetIdx].tps.push(c);
+        });
+
+        const rapikanMateri = (teks, idx) => {
+            const bersih = String(teks || "").trim().replace(/\.$/, "");
+            if (!bersih)
+                return `materi Lingkup Materi ${idx + 1}`;
+            return bersih.charAt(0).toLowerCase() + bersih.slice(1);
+        };
+
+        return siswaK.map((s) => {
+            const naPerLm = sumatifSlots.map((slot, idx) => {
+                const tpVals = slot.tps.map((c) => getVal(s.id, c)).filter((v) => v !== null);
+                const uhVal = slot.uh ? getVal(s.id, slot.uh) : null;
+                let na = null;
+                if (tpVals.length > 0 && uhVal !== null)
+                    na = average(tpVals) * propTP + uhVal * propUH;
+                else if (tpVals.length > 0)
+                    na = average(tpVals);
+                else if (uhVal !== null)
+                    na = uhVal;
+                return { idx, lmLabel: `LM ${idx + 1}`, materi: rapikanMateri(lmList[idx], idx), na };
+            });
+
+            const terisi = naPerLm.filter((x) => x.na !== null);
+            if (terisi.length === 0) {
+                return { student: s, naPerLm, tertinggi: "", terendah: "" };
+            }
+
+            const urut = [...terisi].sort((a, b) => b.na - a.na);
+            const top = urut[0];
+            const low = urut[urut.length - 1];
+
+            const predikatAtas = top.na >= 90
+                ? "Menunjukkan penguasaan yang sangat baik dalam"
+                : top.na >= 80
+                    ? "Menunjukkan penguasaan yang baik dalam"
+                    : top.na >= batasKkm
+                        ? "Menunjukkan penguasaan yang cukup baik dalam"
+                        : "Mulai menunjukkan pemahaman dalam";
+
+            const kalimatTertinggi = `${predikatAtas} ${top.materi}.`;
+
+            let kalimatTerendah = "";
+            if (terisi.length === 1) {
+                kalimatTerendah = low.na < batasKkm
+                    ? `Perlu bimbingan dan pendampingan lebih lanjut dalam ${low.materi}.`
+                    : `Perlu penguatan dan latihan berkelanjutan agar penguasaan ${low.materi} semakin optimal.`;
+            }
+            else if (low.na < batasKkm) {
+                kalimatTerendah = `Perlu bimbingan lebih lanjut dalam ${low.materi}.`;
+            }
+            else if (low.na < 85) {
+                kalimatTerendah = `Perlu peningkatan dan penguatan lebih lanjut dalam ${low.materi}.`;
+            }
+            else {
+                kalimatTerendah = `Sudah baik dalam ${low.materi}, namun tetap dapat ditingkatkan lagi.`;
+            }
+
+            return { student: s, naPerLm, tertinggi: kalimatTertinggi, terendah: kalimatTerendah };
+        });
+    }
+    // ----------------------------------------------------------------------------
+    // Link Nama Siswa & Modal Profil Rekam Jejak Individual
+    // ----------------------------------------------------------------------------
+    function NamaSiswaLink({ studentId, nama, onPilihSiswa, style }) {
+        if (!onPilihSiswa || !studentId)
+            return React.createElement("span", { style }, nama);
+        return (React.createElement("button", {
+            type: "button",
+            onClick: (e) => { e.stopPropagation(); onPilihSiswa(studentId); },
+            title: "Klik untuk membuka profil & rekam jejak siswa",
+            style: {
+                border: "none",
+                background: "none",
+                padding: 0,
+                margin: 0,
+                font: "inherit",
+                fontWeight: 600,
+                color: "#18181B",
+                textAlign: "left",
+                textDecoration: "underline",
+                textDecorationColor: "#D4D4D8",
+                textUnderlineOffset: 3,
+                cursor: "pointer",
+                ...style,
+            },
+        }, nama));
+    }
+    function ModalProfilSiswa({ studentId, students, attendance, grades, catatanSiswa, poinKeaktifan, onSaveCatatan, onTambahPoin, onClose, notify }) {
+        const [kategori, setKategori] = useState("Keaktifan");
+        const [tglCatatan, setTglCatatan] = useState(todayISO());
+        const [isiCatatan, setIsiCatatan] = useState("");
+        const siswa = students.find((s) => s.id === studentId);
+        const absenRekap = useMemo(() => {
+            const counts = { H: 0, S: 0, I: 0, A: 0 };
+            const tidakHadir = [];
+            if (!siswa)
+                return { counts, total: 0, persen: null, tidakHadir };
+            Object.entries(attendance || {}).forEach(([k, rec]) => {
+                const [tgl, kls] = k.split("|");
+                if (kls !== siswa.kelas)
+                    return;
+                const st = rec[siswa.id];
+                if (st && counts[st] !== undefined) {
+                    counts[st] += 1;
+                    if (st !== "H")
+                        tidakHadir.push({ tanggal: tgl, status: st });
+                }
+            });
+            tidakHadir.sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1));
+            const total = counts.H + counts.S + counts.I + counts.A;
+            return { counts, total, persen: total ? (counts.H / total) * 100 : null, tidakHadir };
+        }, [attendance, siswa]);
+        const nilaiSiswa = useMemo(() => {
+            if (!siswa)
+                return [];
+            return grades
+                .filter((g) => g.studentId === siswa.id)
+                .sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
+        }, [grades, siswa]);
+        const rataTotal = average(nilaiSiswa.map((g) => Number(g.nilai)));
+        const tugasBolong = useMemo(() => {
+            if (!siswa)
+                return [];
+            const map = new Map();
+            grades.filter((g) => g.kelas === siswa.kelas).forEach((g) => {
+                const key = `${g.jenis}|${g.tanggal}|${g.keterangan || ""}`;
+                if (!map.has(key))
+                    map.set(key, { jenis: g.jenis, tanggal: g.tanggal, keterangan: g.keterangan || "", ada: new Set() });
+                map.get(key).ada.add(g.studentId);
+            });
+            return Array.from(map.values())
+                .filter((a) => !a.ada.has(siswa.id))
+                .sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1));
+        }, [grades, siswa]);
+        const daftarCatatan = useMemo(() => {
+            if (!siswa)
+                return [];
+            return (catatanSiswa || [])
+                .filter((c) => c.studentId === siswa.id)
+                .sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1));
+        }, [catatanSiswa, siswa]);
+        if (!siswa)
+            return null;
+        const tambahCatatan = async () => {
+            if (!isiCatatan.trim()) {
+                notify("Tulis isi catatan terlebih dahulu");
+                return;
+            }
+            const baru = { id: uid(), studentId: siswa.id, tanggal: tglCatatan || todayISO(), kategori, catatan: isiCatatan.trim() };
+            await onSaveCatatan([baru, ...(catatanSiswa || [])]);
+            setIsiCatatan("");
+            notify("Catatan anekdot tersimpan");
+        };
+        const hapusCatatan = async (id) => {
+            await onSaveCatatan((catatanSiswa || []).filter((c) => c.id !== id));
+            notify("Catatan dihapus");
+        };
+        const poin = Number((poinKeaktifan || {})[siswa.id]) || 0;
+        const KATEGORI_WARNA = {
+            Prestasi: { bg: "#EAF6F2", fg: "#2F8F7A" },
+            Keaktifan: { bg: "#EBF2FC", fg: "#3B6BD6" },
+            Perilaku: { bg: "#FDF3E7", fg: "#B4762A" },
+            Bimbingan: { bg: "#FDECEA", fg: "#C93B37" },
+        };
+        const renderGrafikNilai = () => {
+            if (nilaiSiswa.length < 2) {
+                return React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", padding: "10px 0" } },
+                    nilaiSiswa.length === 0 ? "Belum ada nilai tercatat." : "Minimal 2 nilai dibutuhkan untuk menampilkan grafik tren.");
+            }
+            const W = 560, H = 155, padL = 32, padR = 18, padT = 18, padB = 22;
+            const innerW = W - padL - padR, innerH = H - padT - padB;
+            const pts = nilaiSiswa.map((g, i) => {
+                const x = padL + (i / (nilaiSiswa.length - 1)) * innerW;
+                const y = padT + innerH - (Math.max(0, Math.min(100, Number(g.nilai))) / 100) * innerH;
+                return { x, y, g };
+            });
+            const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+            return (React.createElement("svg", { viewBox: `0 0 ${W} ${H}`, style: { width: "100%", height: "auto", maxHeight: 170, display: "block" } },
+                [0, 50, 75, 100].map((v) => {
+                    const y = padT + innerH - (v / 100) * innerH;
+                    return React.createElement("g", { key: v },
+                        React.createElement("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: v === 75 ? "#E8A33D" : "#E4E4E7", strokeDasharray: v === 75 ? "4 3" : "none" }),
+                        React.createElement("text", { x: padL - 6, y: y + 3, fontSize: 9.5, textAnchor: "end", fill: v === 75 ? "#B4762A" : "#71717A" }, v));
+                }),
+                React.createElement("polyline", { fill: "none", stroke: "#18181B", strokeWidth: 2, points: polyline }),
+                pts.map((p) => React.createElement("g", { key: p.g.id },
+                    React.createElement("circle", { cx: p.x, cy: p.y, r: 4, fill: p.g.nilai < 75 ? "#D9534F" : "#2F8F7A", stroke: "#FFFFFF", strokeWidth: 1.5 }),
+                    React.createElement("text", { x: p.x, y: p.y - 7, fontSize: 9, textAnchor: "middle", fontWeight: 700, fill: "#18181B" }, p.g.nilai)))));
+        };
+        return (React.createElement("div", {
+            onClick: onClose,
+            style: { position: "fixed", inset: 0, background: "rgba(24,24,27,0.45)", zIndex: 180, display: "flex", justifyContent: "center", alignItems: "center", padding: 16 },
+        },
+            React.createElement("div", {
+                onClick: (e) => e.stopPropagation(),
+                style: { background: "#FFFFFF", borderRadius: 14, width: "100%", maxWidth: 740, maxHeight: "90vh", overflowY: "auto", padding: 22, boxShadow: "0 20px 50px rgba(0,0,0,0.22)", display: "flex", flexDirection: "column", gap: 16 },
+            },
+                React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" } },
+                    React.createElement("div", null,
+                        React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontSize: 19, fontWeight: 700, color: "#18181B" } }, siswa.nama),
+                        React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginTop: 2 } },
+                            `Kelas ${siswa.kelas} · NIS: ${siswa.nis || "-"} · ${siswa.jenisKelamin === "P" ? "Perempuan" : "Laki-laki"}`)),
+                    React.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center" } },
+                        React.createElement("button", {
+                            style: { ...btnGhost, padding: "6px 10px", fontSize: 12.5 },
+                            onClick: () => { onTambahPoin(siswa.id, 1); notify(`+1 Poin Keaktifan untuk ${siswa.nama}`); },
+                        }, React.createElement(Award, { size: 14 }), ` +1 Poin (${poin})`),
+                        React.createElement("button", { onClick: onClose, style: { border: "none", background: "#F4F4F5", borderRadius: 8, padding: 7, color: "#52525B" } }, React.createElement(X, { size: 16 })))),
+                React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 10 } },
+                    [
+                        { lbl: "Kehadiran", val: absenRekap.persen === null ? "-" : `${absenRekap.persen.toFixed(0)}%`, sub: `H:${absenRekap.counts.H} S:${absenRekap.counts.S} I:${absenRekap.counts.I} A:${absenRekap.counts.A}` },
+                        { lbl: "Rata-rata Nilai", val: rataTotal === null ? "-" : rataTotal.toFixed(1), sub: `${nilaiSiswa.length} penilaian` },
+                        { lbl: "Tugas Bolong", val: tugasBolong.length, sub: tugasBolong.length === 0 ? "Semua lengkap" : "Perlu susulan" },
+                        { lbl: "Poin Keaktifan", val: poin, sub: "Alat Bantu Kelas" },
+                    ].map((m) => React.createElement("div", { key: m.lbl, style: { background: "#FAFAFA", border: "1px solid #E4E4E7", borderRadius: 10, padding: "10px 12px" } },
+                        React.createElement("div", { style: { fontSize: 11.5, color: "#71717A" } }, m.lbl),
+                        React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontSize: 20, fontWeight: 700, color: "#18181B", marginTop: 2 } }, m.val),
+                        React.createElement("div", { style: { fontSize: 11, color: "#71717A", marginTop: 2 } }, m.sub)))),
+                React.createElement("div", { style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 14 } },
+                    React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5, marginBottom: 6, color: "#18181B" } }, "Tren Nilai & Riwayat Penilaian"),
+                    renderGrafikNilai(),
+                    nilaiSiswa.length > 0 && React.createElement("div", { style: { maxHeight: 160, overflowY: "auto", marginTop: 8 } },
+                        React.createElement("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 12.5 } },
+                            React.createElement("tbody", null, [...nilaiSiswa].reverse().map((g) => React.createElement("tr", { key: g.id, style: { borderTop: "1px solid #F4F4F5" } },
+                                React.createElement("td", { style: { padding: "6px 6px" } }, g.tanggal),
+                                React.createElement("td", { style: { padding: "6px 6px", fontWeight: 600 } }, g.jenis),
+                                React.createElement("td", { style: { padding: "6px 6px", color: "#71717A" } }, g.keterangan || "-"),
+                                React.createElement("td", { style: { padding: "6px 6px", textAlign: "right", fontWeight: 700, color: g.nilai < 75 ? "#D9534F" : "#18181B" } },
+                                    g.nilaiAsli !== undefined ? `${g.nilai} (pra-rem: ${g.nilaiAsli})` : g.nilai))))))),
+                React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 12 } },
+                    React.createElement("div", { style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 14 } },
+                        React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5, marginBottom: 8, color: "#18181B" } }, `Tugas / Penilaian Belum Diisi (${tugasBolong.length})`),
+                        tugasBolong.length === 0
+                            ? React.createElement("div", { style: { fontSize: 12.5, color: "#2F8F7A" } }, "Tidak ada tanggungan tugas atau ulangan.")
+                            : React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 6, maxHeight: 150, overflowY: "auto" } }, tugasBolong.map((t, i) => React.createElement("div", { key: i, style: { fontSize: 12.5, padding: "6px 8px", borderRadius: 8, background: "#FDF3E7", color: "#8A5A1E" } },
+                                React.createElement("b", null, t.jenis), ` · ${t.keterangan || "tanpa keterangan"} (${t.tanggal})`)))),
+                    React.createElement("div", { style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 14 } },
+                        React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5, marginBottom: 8, color: "#18181B" } }, `Riwayat Ketidakhadiran S/I/A (${absenRekap.tidakHadir.length})`),
+                        absenRekap.tidakHadir.length === 0
+                            ? React.createElement("div", { style: { fontSize: 12.5, color: "#2F8F7A" } }, "Selalu hadir pada pertemuan yang tercatat.")
+                            : React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, maxHeight: 150, overflowY: "auto" } }, absenRekap.tidakHadir.slice(0, 18).map((x, i) => {
+                                const st = STATUS_HADIR.find((h) => h.key === x.status);
+                                return React.createElement("span", { key: i, style: { fontSize: 11.5, fontWeight: 600, padding: "4px 8px", borderRadius: 99, background: (st ? st.color : "#71717A") + "1E", color: st ? st.color : "#52525B" } },
+                                    `${x.tanggal} · ${st ? st.label : x.status}`);
+                            })))),
+                React.createElement("div", { style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 14 } },
+                    React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5, marginBottom: 10, color: "#18181B" } }, "Catatan Anekdot / Sikap"),
+                    React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 8, marginBottom: 8 } },
+                        React.createElement("input", { type: "date", value: tglCatatan, onChange: (e) => setTglCatatan(e.target.value), style: inputStyle }),
+                        React.createElement(Select, { value: kategori, onChange: setKategori, options: ["Prestasi", "Keaktifan", "Perilaku", "Bimbingan"] }),
+                        React.createElement("input", { value: isiCatatan, onChange: (e) => setIsiCatatan(e.target.value), placeholder: "cth. Aktif membantu praktikum mikroskop...", style: { ...inputStyle, gridColumn: "1 / -1" }, onKeyDown: (e) => e.key === "Enter" && tambahCatatan() })),
+                    React.createElement("button", { style: { ...btnPrimary, marginBottom: 12 }, onClick: tambahCatatan }, React.createElement(Plus, { size: 14 }), " Tambah Catatan"),
+                    daftarCatatan.length === 0
+                        ? React.createElement("div", { style: { fontSize: 12.5, color: "#71717A" } }, "Belum ada catatan anekdot untuk siswa ini.")
+                        : React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, daftarCatatan.map((c) => {
+                            const kw = KATEGORI_WARNA[c.kategori] || { bg: "#F4F4F5", fg: "#52525B" };
+                            return React.createElement("div", { key: c.id, style: { display: "flex", alignItems: "flex-start", gap: 10, padding: "8px 10px", borderRadius: 8, background: "#FAFAFA", border: "1px solid #F4F4F5" } },
+                                React.createElement("span", { style: { fontSize: 11, fontWeight: 700, padding: "2px 8px", borderRadius: 99, background: kw.bg, color: kw.fg, flexShrink: 0 } }, c.kategori),
+                                React.createElement("div", { style: { flex: 1 } },
+                                    React.createElement("div", { style: { fontSize: 13, color: "#18181B" } }, c.catatan),
+                                    React.createElement("div", { style: { fontSize: 11, color: "#71717A", marginTop: 2 } }, c.tanggal)),
+                                React.createElement("button", { onClick: () => hapusCatatan(c.id), style: { border: "none", background: "none", color: "#D9534F" } }, React.createElement(Trash2, { size: 14 })));
+                        }))))));
+    }
+    // ----------------------------------------------------------------------------
+    // Alat Bantu Kelas (Classroom Tools Pop-up)
+    // ----------------------------------------------------------------------------
+    function ModalClassroomTools({ classes, students, attendance, grades, poinKeaktifan, onSavePoin, onSaveGrades, onClose, notify }) {
+        const [toolTab, setToolTab] = useState("acak"); // "acak" | "kelompok" | "poin"
+        const [kelas, setKelas] = useState(classes[0] || "");
+        const [kecualikanAbsen, setKecualikanAbsen] = useState(true);
+        const [tanpaUlang, setTanpaUlang] = useState(true);
+        const [sudahTerpilih, setSudahTerpilih] = useState([]);
+        const [sedangAcak, setSedangAcak] = useState(false);
+        const [hasilAcak, setHasilAcak] = useState(null);
+        const [jumlahKelompok, setJumlahKelompok] = useState(4);
+        const [metodeKelompok, setMetodeKelompok] = useState("gabungan");
+        const [hasilKelompok, setHasilKelompok] = useState([]);
+        const [modeKonversi, setModeKonversi] = useState("baru");
+        const [pengaliPoin, setPengaliPoin] = useState(2);
+        const [nilaiDasar, setNilaiDasar] = useState(75);
+        const [keteranganTugas, setKeteranganTugas] = useState("Keaktifan Kelas IPA");
+        const [targetTugasKey, setTargetTugasKey] = useState("");
+        const [resetSetelahKonversi, setResetSetelahKonversi] = useState(true);
+        const today = todayISO();
+        const absenHariIni = attendance[`${today}|${kelas}`] || {};
+        const siswaKelas = useMemo(() => {
+            const list = students.filter((s) => s.kelas === kelas);
+            if (!kecualikanAbsen)
+                return list;
+            return list.filter((s) => !absenHariIni[s.id] || absenHariIni[s.id] === "H");
+        }, [students, kelas, kecualikanAbsen, absenHariIni]);
+        const skorSiswa = useMemo(() => {
+            const map = {};
+            siswaKelas.forEach((s) => {
+                const prak = grades.filter((g) => g.studentId === s.id && g.jenis === "Praktikum").map((g) => Number(g.nilai));
+                const semua = grades.filter((g) => g.studentId === s.id).map((g) => Number(g.nilai));
+                map[s.id] = prak.length ? average(prak) : (semua.length ? average(semua) : 0);
+            });
+            return map;
+        }, [siswaKelas, grades]);
+        const mulaiAcak = () => {
+            const kandidat = tanpaUlang ? siswaKelas.filter((s) => !sudahTerpilih.includes(s.id)) : siswaKelas;
+            if (kandidat.length === 0) {
+                notify("Semua siswa sudah terpilih — klik Reset Daftar untuk mulai ulang");
+                return;
+            }
+            setSedangAcak(true);
+            let tick = 0;
+            const timer = setInterval(() => {
+                const pick = kandidat[Math.floor(Math.random() * kandidat.length)];
+                setHasilAcak(pick);
+                tick += 1;
+                if (tick >= 12) {
+                    clearInterval(timer);
+                    setSedangAcak(false);
+                    if (tanpaUlang)
+                        setSudahTerpilih((prev) => [...prev, pick.id]);
+                }
+            }, 65);
+        };
+        const bagiKelompok = () => {
+            const nKel = Math.max(2, Math.min(siswaKelas.length || 2, Number(jumlahKelompok) || 2));
+            if (siswaKelas.length === 0) {
+                notify("Tidak ada siswa tersedia di kelas ini");
+                return;
+            }
+            const acakArr = (arr) => [...arr].sort(() => Math.random() - 0.5);
+            const groups = Array.from({ length: nKel }, () => []);
+            const distribusikanSnake = (list) => {
+                list.forEach((s, idx) => {
+                    const ronde = Math.floor(idx / nKel);
+                    const pos = ronde % 2 === 0 ? (idx % nKel) : (nKel - 1 - (idx % nKel));
+                    groups[pos].push(s);
+                });
+            };
+            if (metodeKelompok === "acak") {
+                distribusikanSnake(acakArr(siswaKelas));
+            }
+            else if (metodeKelompok === "gender") {
+                const laki = acakArr(siswaKelas.filter((s) => s.jenisKelamin !== "P"));
+                const perempuan = acakArr(siswaKelas.filter((s) => s.jenisKelamin === "P"));
+                distribusikanSnake([...laki, ...perempuan]);
+            }
+            else if (metodeKelompok === "praktikum") {
+                const urutSkor = [...siswaKelas].sort((a, b) => (skorSiswa[b.id] || 0) - (skorSiswa[a.id] || 0));
+                distribusikanSnake(urutSkor);
+            }
+            else {
+                const laki = siswaKelas.filter((s) => s.jenisKelamin !== "P").sort((a, b) => (skorSiswa[b.id] || 0) - (skorSiswa[a.id] || 0));
+                const perempuan = siswaKelas.filter((s) => s.jenisKelamin === "P").sort((a, b) => (skorSiswa[b.id] || 0) - (skorSiswa[a.id] || 0));
+                distribusikanSnake([...laki, ...perempuan]);
+            }
+            setHasilKelompok(groups);
+        };
+        const salinKelompok = () => {
+            if (!hasilKelompok.length)
+                return;
+            const teks = hasilKelompok.map((g, i) => `Kelompok ${i + 1}:\n` + g.map((s, j) => `${j + 1}. ${s.nama} (${s.jenisKelamin || "L"})`).join("\n")).join("\n\n");
+            if (navigator.clipboard)
+                navigator.clipboard.writeText(teks);
+            notify("Daftar kelompok disalin ke clipboard");
+        };
+        const daftarTugasKelas = useMemo(() => {
+            const map = new Map();
+            grades.filter((g) => g.kelas === kelas && g.jenis === "Tugas").forEach((g) => {
+                const key = `${g.tanggal}|${g.keterangan || ""}`;
+                if (!map.has(key))
+                    map.set(key, { key, tanggal: g.tanggal, keterangan: g.keterangan || "(tanpa keterangan)" });
+            });
+            return Array.from(map.values()).sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1));
+        }, [grades, kelas]);
+        const ubahPoin = async (sid, delta) => {
+            const nextVal = Math.max(0, (Number(poinKeaktifan[sid]) || 0) + delta);
+            await onSavePoin({ ...poinKeaktifan, [sid]: nextVal });
+        };
+        const konversiPoinKeTugas = async () => {
+            const siswaBerpoin = students.filter((s) => s.kelas === kelas && (Number(poinKeaktifan[s.id]) || 0) > 0);
+            if (siswaBerpoin.length === 0) {
+                notify("Belum ada siswa dengan poin keaktifan > 0 di kelas ini");
+                return;
+            }
+            const kali = Number(pengaliPoin) || 1;
+            let nextGrades = [...grades];
+            if (modeKonversi === "baru") {
+                const dasar = Number(nilaiDasar) || 0;
+                const baru = siswaBerpoin.map((s) => {
+                    const p = Number(poinKeaktifan[s.id]) || 0;
+                    return {
+                        id: uid(),
+                        studentId: s.id,
+                        kelas,
+                        jenis: "Tugas",
+                        nilai: Math.min(100, Math.round(dasar + p * kali)),
+                        tanggal: today,
+                        keterangan: `${keteranganTugas.trim() || "Keaktifan"} (${p} poin)`,
+                    };
+                });
+                nextGrades = [...nextGrades, ...baru];
+            }
+            else {
+                if (!targetTugasKey) {
+                    notify("Pilih tugas yang ingin ditambahkan poin keaktifannya");
+                    return;
+                }
+                const [tglTarget, ketTarget] = targetTugasKey.split("|");
+                let jumlahDiubah = 0;
+                nextGrades = nextGrades.map((g) => {
+                    if (g.kelas !== kelas || g.jenis !== "Tugas" || g.tanggal !== tglTarget || (g.keterangan || "") !== ketTarget)
+                        return g;
+                    const p = Number(poinKeaktifan[g.studentId]) || 0;
+                    if (p <= 0)
+                        return g;
+                    jumlahDiubah += 1;
+                    return { ...g, nilai: Math.min(100, Math.round(Number(g.nilai) + p * kali)) };
+                });
+                if (jumlahDiubah === 0) {
+                    notify("Tidak ada nilai tugas cocok untuk siswa berpoin tersebut");
+                    return;
+                }
+            }
+            await onSaveGrades(nextGrades);
+            if (resetSetelahKonversi) {
+                const nextPoin = { ...poinKeaktifan };
+                siswaBerpoin.forEach((s) => { nextPoin[s.id] = 0; });
+                await onSavePoin(nextPoin);
+            }
+            notify(`Poin keaktifan ${siswaBerpoin.length} siswa berhasil dikonversi ke nilai Tugas`);
+        };
+        const segBtn = (aktif) => ({
+            ...btnGhost,
+            padding: "7px 12px",
+            fontSize: 13,
+            background: aktif ? "#18181B" : "#FFFFFF",
+            color: aktif ? "#FFFFFF" : "#3F3F46",
+            border: `1px solid ${aktif ? "#18181B" : "#D4D4D8"}`,
+        });
+        return (React.createElement("div", {
+            onClick: onClose,
+            style: { position: "fixed", inset: 0, background: "rgba(24,24,27,0.45)", zIndex: 185, display: "flex", justifyContent: "center", alignItems: "center", padding: 16 },
+        },
+            React.createElement("div", {
+                onClick: (e) => e.stopPropagation(),
+                style: { background: "#FFFFFF", borderRadius: 14, width: "100%", maxWidth: 750, maxHeight: "90vh", overflowY: "auto", padding: 22, boxShadow: "0 20px 50px rgba(0,0,0,0.22)", display: "flex", flexDirection: "column", gap: 14 },
+            },
+                React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 } },
+                    React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontSize: 18, fontWeight: 700, color: "#18181B" } }, "Alat Bantu Kelas"),
+                    React.createElement("button", { onClick: onClose, style: { border: "none", background: "#F4F4F5", borderRadius: 8, padding: 7, color: "#52525B" } }, React.createElement(X, { size: 16 }))),
+                React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" } },
+                    React.createElement("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" } },
+                        React.createElement("button", { style: segBtn(toolTab === "acak"), onClick: () => setToolTab("acak") }, React.createElement(Shuffle, { size: 14 }), " Acak Nama"),
+                        React.createElement("button", { style: segBtn(toolTab === "kelompok"), onClick: () => setToolTab("kelompok") }, React.createElement(Users, { size: 14 }), " Pembagi Kelompok"),
+                        React.createElement("button", { style: segBtn(toolTab === "poin"), onClick: () => setToolTab("poin") }, React.createElement(Award, { size: 14 }), " Poin Keaktifan")),
+                    React.createElement("div", { style: { width: 140 } }, React.createElement(Select, { value: kelas, onChange: (v) => { setKelas(v); setSudahTerpilih([]); setHasilAcak(null); setHasilKelompok([]); }, options: classes }))),
+                toolTab !== "poin" && React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, color: "#52525B", cursor: "pointer" } },
+                    React.createElement("input", { type: "checkbox", checked: kecualikanAbsen, onChange: (e) => setKecualikanAbsen(e.target.checked) }),
+                    `Kecualikan siswa tidak hadir hari ini (${siswaKelas.length} siswa siap)`),
+                toolTab === "acak" && React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+                    React.createElement("div", { style: { textAlign: "center", padding: "28px 16px", borderRadius: 12, background: "#FAFAFA", border: "1px solid #E4E4E7" } },
+                        React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 6 } }, sedangAcak ? "Mengacak siswa..." : "Siswa Terpilih"),
+                        React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, fontWeight: 700, color: "#18181B", minHeight: 38 } },
+                            hasilAcak ? hasilAcak.nama : "\u2014"),
+                        hasilAcak && !sedangAcak && React.createElement("div", { style: { marginTop: 12, display: "flex", justifyContent: "center", gap: 8 } },
+                            React.createElement("button", {
+                                style: { ...btnGhost, fontSize: 12.5 },
+                                onClick: () => { ubahPoin(hasilAcak.id, 1); notify(`+1 Poin Keaktifan untuk ${hasilAcak.nama}`); },
+                            }, React.createElement(Award, { size: 14 }), ` +1 Poin Keaktifan (${Number(poinKeaktifan[hasilAcak.id]) || 0})`))),
+                    React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 } },
+                        React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, cursor: "pointer" } },
+                            React.createElement("input", { type: "checkbox", checked: tanpaUlang, onChange: (e) => setTanpaUlang(e.target.checked) }),
+                            `Mode tanpa pengulangan (${sudahTerpilih.length}/${siswaKelas.length} sudah terpilih)`),
+                        React.createElement("div", { style: { display: "flex", gap: 8 } },
+                            sudahTerpilih.length > 0 && React.createElement("button", { style: btnGhost, onClick: () => { setSudahTerpilih([]); setHasilAcak(null); } }, "Reset Daftar"),
+                            React.createElement("button", { style: btnPrimary, onClick: mulaiAcak, disabled: sedangAcak }, React.createElement(Shuffle, { size: 15 }), " Acak Sekarang")))),
+                toolTab === "kelompok" && React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+                    React.createElement("div", { style: { display: "flex", gap: 10, flexWrap: "wrap", alignItems: "flex-end" } },
+                        React.createElement("div", { style: { width: 120 } },
+                            React.createElement("label", { style: label }, "Jumlah Kelompok"),
+                            React.createElement("input", { type: "number", min: 2, max: 15, value: jumlahKelompok, onChange: (e) => setJumlahKelompok(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
+                        React.createElement("div", { style: { flex: 1, minWidth: 210 } },
+                            React.createElement("label", { style: label }, "Metode Pemerataan"),
+                            React.createElement(Select, { value: metodeKelompok, onChange: setMetodeKelompok, options: [
+                                    { value: "gabungan", label: "Merata L/P & Nilai Praktikum" },
+                                    { value: "gender", label: "Merata Jenis Kelamin (L/P)" },
+                                    { value: "praktikum", label: "Merata Capaian Nilai Praktikum" },
+                                    { value: "acak", label: "Acak Murni" },
+                                ] })),
+                        React.createElement("button", { style: btnPrimary, onClick: bagiKelompok }, React.createElement(Shuffle, { size: 15 }), " Bagi Kelompok"),
+                        hasilKelompok.length > 0 && React.createElement("button", { style: btnGhost, onClick: salinKelompok }, React.createElement(Copy, { size: 15 }), " Salin")),
+                    hasilKelompok.length > 0 && React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 10 } },
+                        hasilKelompok.map((g, i) => {
+                            const jmlL = g.filter((s) => s.jenisKelamin !== "P").length;
+                            const jmlP = g.length - jmlL;
+                            const rataG = average(g.map((s) => skorSiswa[s.id] || 0).filter((v) => v > 0));
+                            return React.createElement("div", { key: i, style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 12, background: "#FAFAFA" } },
+                                React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5, marginBottom: 2 } }, `Kelompok ${i + 1}`),
+                                React.createElement("div", { style: { fontSize: 11, color: "#71717A", marginBottom: 8 } },
+                                    `${g.length} siswa (L:${jmlL}, P:${jmlP})${rataG ? ` · Rata: ${rataG.toFixed(1)}` : ""}`),
+                                g.map((s, j) => React.createElement("div", { key: s.id, style: { fontSize: 12.5, padding: "3px 0", borderTop: j === 0 ? "none" : "1px solid #EFEFEF" } },
+                                    `${j + 1}. ${s.nama} `, React.createElement("span", { style: { color: "#71717A", fontSize: 11 } }, `(${s.jenisKelamin || "L"})`))));
+                        }))),
+                toolTab === "poin" && React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+                    React.createElement("div", { style: { maxHeight: 230, overflowY: "auto", border: "1px solid #E4E4E7", borderRadius: 10, padding: "4px 10px" } },
+                        students.filter((s) => s.kelas === kelas).length === 0
+                            ? React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", padding: 14, textAlign: "center" } }, "Belum ada siswa di kelas ini.")
+                            : students.filter((s) => s.kelas === kelas).map((s, idx) => {
+                                const p = Number(poinKeaktifan[s.id]) || 0;
+                                return React.createElement("div", { key: s.id, style: { display: "flex", alignItems: "center", gap: 10, padding: "7px 2px", borderTop: idx === 0 ? "none" : "1px solid #F4F4F5" } },
+                                    React.createElement("div", { style: { flex: 1, fontSize: 13, fontWeight: 600 } }, s.nama),
+                                    React.createElement("span", { style: { minWidth: 52, textAlign: "center", fontWeight: 700, fontSize: 13, color: p > 0 ? "#2F8F7A" : "#71717A" } }, `${p} pt`),
+                                    React.createElement("button", { style: { ...btnGhost, padding: "4px 8px", fontSize: 12 }, onClick: () => ubahPoin(s.id, -1) }, "-1"),
+                                    React.createElement("button", { style: { ...btnGhost, padding: "4px 8px", fontSize: 12 }, onClick: () => ubahPoin(s.id, 1) }, "+1"),
+                                    React.createElement("button", { style: { ...btnPrimary, padding: "4px 8px", fontSize: 12 }, onClick: () => ubahPoin(s.id, 2) }, "+2"));
+                            })),
+                    React.createElement("div", { style: { border: "1px solid #E4E4E7", borderRadius: 10, padding: 12, background: "#FAFAFA", display: "flex", flexDirection: "column", gap: 10 } },
+                        React.createElement("div", { style: { fontWeight: 700, fontSize: 13.5 } }, "Konversi Poin ke Nilai Tugas (Maks. 100)"),
+                        React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 8 } },
+                            React.createElement("div", null,
+                                React.createElement("label", { style: label }, "Mode Konversi"),
+                                React.createElement(Select, { value: modeKonversi, onChange: setModeKonversi, options: [
+                                        { value: "baru", label: "Buat Nilai Tugas Baru" },
+                                        { value: "tambah", label: "Tambah ke Tugas yang Ada" },
+                                    ] })),
+                            React.createElement("div", null,
+                                React.createElement("label", { style: label }, "1 Poin = +Nilai"),
+                                React.createElement("input", { type: "number", min: 1, max: 20, value: pengaliPoin, onChange: (e) => setPengaliPoin(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
+                            modeKonversi === "baru" && React.createElement("div", null,
+                                React.createElement("label", { style: label }, "Nilai Dasar"),
+                                React.createElement("input", { type: "number", min: 0, max: 100, value: nilaiDasar, onChange: (e) => setNilaiDasar(e.target.value), style: { ...inputStyle, textAlign: "center" } })),
+                            modeKonversi === "baru"
+                                ? React.createElement("div", null,
+                                    React.createElement("label", { style: label }, "Keterangan Tugas"),
+                                    React.createElement("input", { value: keteranganTugas, onChange: (e) => setKeteranganTugas(e.target.value), style: inputStyle }))
+                                : React.createElement("div", null,
+                                    React.createElement("label", { style: label }, "Pilih Tugas Tujuan"),
+                                    React.createElement(Select, { value: targetTugasKey, onChange: setTargetTugasKey, placeholder: "Pilih tugas", options: daftarTugasKelas.map((t) => ({ value: t.key, label: `${t.tanggal} · ${t.keterangan}` })) }))),
+                        React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 } },
+                            React.createElement("label", { style: { display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, cursor: "pointer" } },
+                                React.createElement("input", { type: "checkbox", checked: resetSetelahKonversi, onChange: (e) => setResetSetelahKonversi(e.target.checked) }),
+                                "Reset poin siswa kelas ini ke 0 setelah dikonversi"),
+                            React.createElement("button", { style: btnPrimary, onClick: konversiPoinKeTugas }, React.createElement(Save, { size: 14 }), " Konversi ke Nilai Tugas")))))));
+    }
+    // ----------------------------------------------------------------------------
     // Aplikasi utama
     // ----------------------------------------------------------------------------
     function AplikasiMengajar() {
@@ -1129,9 +1756,14 @@
         const [libur, setLibur] = useState([]); // [{id, mulai, selesai, keterangan, jadwalId?}]
         const [pengOtomatis, setPengOtomatis] = useState(PENG_OTOMATIS_DEFAULT);
         const [logOtomatis, setLogOtomatis] = useState([]); // [{id, tanggal, kelas, jadwalId, jenis, diperiksa}]
+        const [catatanSiswa, setCatatanSiswa] = useState([]); // [{id, studentId, tanggal, kategori, catatan}]
+        const [poinKeaktifan, setPoinKeaktifan] = useState({}); // { [studentId]: number }
+        const [deskripsiRapor, setDeskripsiRapor] = useState({}); // { [studentId]: { tertinggi, terendah } }
+        const [profilSiswaId, setProfilSiswaId] = useState(null);
+        const [bukaAlatKelas, setBukaAlatKelas] = useState(false);
         useEffect(() => {
             (async () => {
-                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp, lk] = await Promise.all([
+                const [c, s, a, g, j, p, jd, b, r, ta, lb, po, lg, tp, lk, cs, pk, dr] = await Promise.all([
                     loadKey("kelas-list", ["7A", "7B", "8A", "8B"]),
                     loadKey("siswa-list", []),
                     loadKey("absensi-data", {}),
@@ -1147,6 +1779,9 @@
                     loadKey("isi-otomatis-log", []),
                     loadKey("pengaturan-tampilan", { kaca: true }),
                     loadKey("logo-sekolah", ""),
+                    loadKey("catatan-siswa", []),
+                    loadKey("poin-keaktifan", {}),
+                    loadKey("rapor-deskripsi", {}),
                 ]);
                 setClasses(c);
                 setStudents(urutkanSiswa(s));
@@ -1163,6 +1798,9 @@
                 setPengOtomatis({ ...PENG_OTOMATIS_DEFAULT, ...po });
                 setLogOtomatis(lg);
                 setEfekKaca(tp.kaca !== false);
+                setCatatanSiswa(Array.isArray(cs) ? cs : []);
+                setPoinKeaktifan(pk && typeof pk === "object" ? pk : {});
+                setDeskripsiRapor(dr && typeof dr === "object" ? dr : {});
                 setLoading(false);
             })();
         }, []);
@@ -1228,6 +1866,22 @@
             setEfekKaca(nilai);
             await saveKey("pengaturan-tampilan", { kaca: nilai });
         }, []);
+        const persistCatatanSiswa = useCallback(async (next) => {
+            setCatatanSiswa(next);
+            await saveKey("catatan-siswa", next);
+        }, []);
+        const persistPoinKeaktifan = useCallback(async (next) => {
+            setPoinKeaktifan(next);
+            await saveKey("poin-keaktifan", next);
+        }, []);
+        const persistDeskripsiRapor = useCallback(async (next) => {
+            setDeskripsiRapor(next);
+            await saveKey("rapor-deskripsi", next);
+        }, []);
+        const tambahPoinCepat = useCallback(async (studentId, delta) => {
+            const nextVal = Math.max(0, (Number(poinKeaktifan[studentId]) || 0) + delta);
+            await persistPoinKeaktifan({ ...poinKeaktifan, [studentId]: nextVal });
+        }, [poinKeaktifan, persistPoinKeaktifan]);
         useEffect(() => {
             if (typeof document !== "undefined" && document.documentElement) {
                 document.documentElement.classList.toggle("mode-ringan", !efekKaca);
@@ -1430,18 +2084,22 @@
                         classes.length,
                         " kelas"))),
             React.createElement("div", { style: { flex: 1, minWidth: 0, height: "100%", overflow: "hidden", display: "flex", flexDirection: "column", position: "relative", zIndex: 1 } },
-                React.createElement("header", { style: headerStyle },
+                React.createElement("header", { style: { ...headerStyle, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" } },
                     React.createElement("div", null,
                         React.createElement("div", { style: { fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 20, color: "#18181B" } }, (_a = NAV.find((n) => n.key === tab)) === null || _a === void 0 ? void 0 : _a.label),
-                        React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginTop: 2 } }, formatTanggal(todayISO())))),
+                        React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginTop: 2 } }, formatTanggal(todayISO()))),
+                    React.createElement("button", {
+                        style: { ...btnGhost, borderColor: "#18181B", color: "#18181B", fontWeight: 600, padding: "8px 13px" },
+                        onClick: () => setBukaAlatKelas(true),
+                    }, React.createElement(Sparkles, { size: 15 }), " Alat Bantu Kelas")),
                 React.createElement("main", { style: { flex: 1, minHeight: 0, overflowY: "auto", padding: "20px 24px 100px" } },
-                    tab === "dashboard" && (React.createElement(Dashboard, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, notify: notify })),
-                    tab === "absensi" && (React.createElement(Absensi, { classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, notify: notify })),
+                    tab === "dashboard" && (React.createElement(Dashboard, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, jadwal: jadwal, libur: libur, onSaveLibur: persistLibur, onPilihSiswa: setProfilSiswaId, notify: notify })),
+                    tab === "absensi" && (React.createElement(Absensi, { classes: classes, students: students, attendance: attendance, onSave: persistAttendance, logOtomatis: logOtomatis, onSaveLog: persistLogOtomatis, onPilihSiswa: setProfilSiswaId, notify: notify })),
                     tab === "nilai" && (React.createElement(InputNilai, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
                     tab === "jurnal" && (React.createElement(JurnalMengajar, { classes: classes, journal: journal, jadwal: jadwal, onSave: persistJournal, notify: notify })),
-                    tab === "remidial" && (React.createElement(Remidial, { classes: classes, students: students, grades: grades, onSave: persistGrades, notify: notify })),
-                    tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, profil: profil, tahunAjaran: tahunAjaran, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, notify: notify })),
-                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, tahunAjaran: tahunAjaran, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, notify: notify }))),
+                    tab === "remidial" && (React.createElement(Remidial, { classes: classes, students: students, grades: grades, onSave: persistGrades, onPilihSiswa: setProfilSiswaId, notify: notify })),
+                    tab === "rapor" && (React.createElement(Rapor, { classes: classes, students: students, grades: grades, bobot: bobotRapor, raporNilai: raporNilai, deskripsiRapor: deskripsiRapor, profil: profil, tahunAjaran: tahunAjaran, onSaveBobot: persistBobotRapor, onSaveRapor: persistRaporNilai, onSaveDeskripsi: persistDeskripsiRapor, onPilihSiswa: setProfilSiswaId, notify: notify })),
+                    tab === "admin" && (React.createElement(AdminSiswa, { classes: classes, students: students, attendance: attendance, grades: grades, journal: journal, profil: profil, logoKustom: logoKustom, onSaveLogoKustom: persistLogoKustom, jadwal: jadwal, bobotRapor: bobotRapor, raporNilai: raporNilai, catatanSiswa: catatanSiswa, poinKeaktifan: poinKeaktifan, deskripsiRapor: deskripsiRapor, tahunAjaran: tahunAjaran, efekKaca: efekKaca, onUbahKaca: ubahEfekKaca, libur: libur, pengOtomatis: pengOtomatis, onSaveLibur: persistLibur, onSavePengOtomatis: persistPengOtomatis, onSaveLogOtomatis: persistLogOtomatis, onSaveClasses: persistClasses, onSaveStudents: persistStudents, onSaveAttendance: persistAttendance, onSaveGrades: persistGrades, onSaveJournal: persistJournal, onSaveJadwal: persistJadwal, onSaveBobotRapor: persistBobotRapor, onSaveRaporNilai: persistRaporNilai, onSaveCatatanSiswa: persistCatatanSiswa, onSavePoinKeaktifan: persistPoinKeaktifan, onSaveDeskripsiRapor: persistDeskripsiRapor, onSaveProfil: persistProfil, onSaveTahunAjaran: persistTahunAjaran, onPilihSiswa: setProfilSiswaId, notify: notify }))),
                 React.createElement("div", { className: "mobile-nav", style: mobileNavStyle }, NAV.map((n) => {
                     const active = tab === n.key;
                     const Icon = n.icon;
@@ -1461,6 +2119,8 @@
                         React.createElement(Icon, { size: 18 }),
                         n.label));
                 }))),
+            profilSiswaId && React.createElement(ModalProfilSiswa, { studentId: profilSiswaId, students: students, attendance: attendance, grades: grades, catatanSiswa: catatanSiswa, poinKeaktifan: poinKeaktifan, onSaveCatatan: persistCatatanSiswa, onTambahPoin: tambahPoinCepat, onClose: () => setProfilSiswaId(null), notify: notify }),
+            bukaAlatKelas && React.createElement(ModalClassroomTools, { classes: classes, students: students, attendance: attendance, grades: grades, poinKeaktifan: poinKeaktifan, onSavePoin: persistPoinKeaktifan, onSaveGrades: persistGrades, onClose: () => setBukaAlatKelas(false), notify: notify }),
             toast && React.createElement(Toast, { message: toast, onClose: () => setToast(null) })));
     }
     // ----------------------------------------------------------------------------
@@ -1552,7 +2212,7 @@
     // ----------------------------------------------------------------------------
     // Dashboard
     // ----------------------------------------------------------------------------
-    function Dashboard({ classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, notify }) {
+    function Dashboard({ classes, students, attendance, grades, journal, jadwal, libur, onSaveLibur, onPilihSiswa, notify }) {
         const today = todayISO();
         const [selectedSemester, setSelectedSemester] = useState(semesterOf(today).key);
         const sudahDiingatkanRef = useRef(new Set());
@@ -1794,7 +2454,7 @@
                         React.createElement("tbody", null, siswaTidakHadirHariIni.map((s, idx) => {
                             const st = STATUS_HADIR.find((x) => x.key === s.status);
                             return (React.createElement("tr", { key: s.id, style: { borderTop: idx === 0 ? "none" : "1px solid #F4F4F5" } },
-                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa })),
                                 React.createElement("td", { style: td }, s.kelas),
                                 React.createElement("td", { style: td },
                                     React.createElement("span", { style: {
@@ -1895,7 +2555,7 @@
                             " siswa belum",
                             " ",
                             a.jenis === "Ulangan Harian" ? "mengikuti" : "mengumpulkan"),
-                        React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 } }, a.missing.map((s) => (React.createElement("span", { key: s.id, style: pillStyle }, s.nama))))))))))))),
+                        React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 } }, a.missing.map((s) => (React.createElement("button", { key: s.id, type: "button", onClick: () => onPilihSiswa && onPilihSiswa(s.id), title: "Klik untuk membuka profil siswa", style: { ...pillStyle, border: "1px solid #F3DFC0", cursor: "pointer" } }, s.nama))))))))))))),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 12, color: "#18181B" } }, "Nilai Terbaru Diinput"),
                 nilaiTerbaru.length === 0 ? (React.createElement(EmptyState, { icon: NotebookPen, title: "Belum ada nilai" })) : (React.createElement("div", { style: { overflowX: "auto" } },
@@ -1910,7 +2570,7 @@
                         React.createElement("tbody", null, nilaiTerbaru.map((g) => {
                             const s = students.find((s) => s.id === g.studentId);
                             return (React.createElement("tr", { key: g.id, style: { borderTop: "1px solid #F4F4F5" } },
-                                React.createElement("td", { style: td }, (s === null || s === void 0 ? void 0 : s.nama) || "(dihapus)"),
+                                React.createElement("td", { style: td }, s ? React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa }) : "(dihapus)"),
                                 React.createElement("td", { style: td }, g.kelas),
                                 React.createElement("td", { style: td }, g.jenis),
                                 React.createElement("td", { style: { ...td, fontWeight: 700 } }, g.nilai),
@@ -1931,7 +2591,7 @@
     // ----------------------------------------------------------------------------
     // Absensi
     // ----------------------------------------------------------------------------
-    function Absensi({ classes, students, attendance, onSave, logOtomatis, onSaveLog, notify }) {
+    function Absensi({ classes, students, attendance, onSave, logOtomatis, onSaveLog, onPilihSiswa, notify }) {
         const today = todayISO();
         const [kelas, setKelas] = useState(classes[0] || "");
         const [tanggal, setTanggal] = useState(today);
@@ -2077,7 +2737,7 @@
                     idx + 1,
                     "."),
                 React.createElement("div", { style: { flex: 1, minWidth: 140, fontSize: 13.5, fontWeight: 600, color: "#18181B" } },
-                    s.nama,
+                    React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa }),
                     React.createElement("div", { style: { fontWeight: 400, fontSize: 11.5, color: "#71717A" } },
                         "NIS: ",
                         s.nis || "-")),
@@ -2120,7 +2780,7 @@
                                 React.createElement("th", { style: th }, "Alpa"),
                                 React.createElement("th", { style: th }, "% Kehadiran"))),
                         React.createElement("tbody", null, rekapBulanan.map((s) => (React.createElement("tr", { key: s.id, style: { borderTop: "1px solid #F4F4F5" } },
-                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa })),
                             React.createElement("td", { style: td }, s.counts.H),
                             React.createElement("td", { style: td }, s.counts.S),
                             React.createElement("td", { style: td }, s.counts.I),
@@ -2779,27 +3439,38 @@
                         j.catatan))))))))));
     }
     // ----------------------------------------------------------------------------
-    // Remidial
+    // Remidial (dengan Riwayat Nilai Pra- & Pasca-Remedial)
     // ----------------------------------------------------------------------------
-    function Remidial({ classes, students, grades, onSave, notify }) {
+    function Remidial({ classes, students, grades, onSave, onPilihSiswa, notify }) {
+        const [subTab, setSubTab] = useState("perlu"); // "perlu" | "riwayat"
         const [filterKelas, setFilterKelas] = useState("Semua");
         const [filterJenis, setFilterJenis] = useState("Semua");
         const [kkm, setKkm] = useState(75);
         const [editingId, setEditingId] = useState(null);
         const [editNilai, setEditNilai] = useState("");
+        const [editTanggalRem, setEditTanggalRem] = useState(todayISO());
+        const batas = Number(kkm) || 0;
         const daftarRemidial = useMemo(() => {
-            const batas = Number(kkm) || 0;
             let list = grades.filter((g) => g.nilai < batas);
             if (filterKelas !== "Semua")
                 list = list.filter((g) => g.kelas === filterKelas);
             if (filterJenis !== "Semua")
                 list = list.filter((g) => g.jenis === filterJenis);
             return list.sort((a, b) => a.nilai - b.nilai || (a.tanggal < b.tanggal ? 1 : -1));
-        }, [grades, filterKelas, filterJenis, kkm]);
+        }, [grades, filterKelas, filterJenis, batas]);
+        const riwayatRemedialList = useMemo(() => {
+            let list = grades.filter((g) => g.nilaiAsli !== undefined && g.nilaiRemedial !== undefined);
+            if (filterKelas !== "Semua")
+                list = list.filter((g) => g.kelas === filterKelas);
+            if (filterJenis !== "Semua")
+                list = list.filter((g) => g.jenis === filterJenis);
+            return list.sort((a, b) => ((a.tanggalRemedial || "") < (b.tanggalRemedial || "") ? 1 : -1));
+        }, [grades, filterKelas, filterJenis]);
         const jumlahSiswaTerdampak = useMemo(() => new Set(daftarRemidial.map((g) => g.studentId)).size, [daftarRemidial]);
         const mulaiEdit = (g) => {
             setEditingId(g.id);
             setEditNilai(String(g.nilai));
+            setEditTanggalRem(g.tanggalRemedial || todayISO());
         };
         const batalEdit = () => setEditingId(null);
         const simpanEdit = async (g) => {
@@ -2807,34 +3478,75 @@
                 notify("Nilai harus berupa angka");
                 return;
             }
-            const updated = grades.map((x) => (x.id === g.id ? { ...x, nilai: Number(editNilai) } : x));
+            const nilaiBaru = Math.max(0, Math.min(100, Number(editNilai)));
+            const tglRem = editTanggalRem || todayISO();
+            const nilaiAsliTetap = g.nilaiAsli !== undefined ? g.nilaiAsli : g.nilai;
+            const updated = grades.map((x) => {
+                if (x.id !== g.id)
+                    return x;
+                const logLama = Array.isArray(x.riwayatRemedial) ? x.riwayatRemedial : [];
+                return {
+                    ...x,
+                    nilaiAsli: nilaiAsliTetap,
+                    nilaiRemedial: nilaiBaru,
+                    tanggalRemedial: tglRem,
+                    nilai: nilaiBaru,
+                    riwayatRemedial: [...logLama, { tanggal: tglRem, sebelum: x.nilai, sesudah: nilaiBaru }],
+                };
+            });
             await onSave(updated);
             setEditingId(null);
-            notify(Number(editNilai) >= kkm
-                ? "Nilai diperbarui — siswa sudah mencapai KKM"
-                : "Nilai remedial diperbarui");
+            notify(nilaiBaru >= batas
+                ? `Nilai remedial tersimpan (${nilaiAsliTetap} \u2192 ${nilaiBaru}) \u2014 Tuntas KKM`
+                : `Nilai remedial tersimpan (${nilaiAsliTetap} \u2192 ${nilaiBaru})`);
         };
         const unduhExcel = () => {
-            if (daftarRemidial.length === 0) {
+            const sumber = subTab === "riwayat" ? riwayatRemedialList : daftarRemidial;
+            if (sumber.length === 0) {
                 notify("Tidak ada data remedial untuk diunduh");
                 return;
             }
-            const rows = daftarRemidial.map((g) => {
+            const rows = sumber.map((g, idx) => {
                 const s = students.find((x) => x.id === g.studentId);
+                const pra = g.nilaiAsli !== undefined ? g.nilaiAsli : g.nilai;
+                const pasca = g.nilaiRemedial !== undefined ? g.nilaiRemedial : "-";
+                const selisih = g.nilaiRemedial !== undefined ? Number((g.nilaiRemedial - pra).toFixed(1)) : "-";
                 return {
+                    No: idx + 1,
                     Nama: (s === null || s === void 0 ? void 0 : s.nama) || "(dihapus)",
                     NIS: (s === null || s === void 0 ? void 0 : s.nis) || "-",
                     Kelas: g.kelas,
                     Jenis: g.jenis,
-                    Nilai: g.nilai,
-                    KKM: kkm,
-                    Tanggal: g.tanggal,
+                    "Tanggal Asli": g.tanggal,
                     Keterangan: g.keterangan || "-",
+                    "Nilai Asli (Pra-Remedial)": pra,
+                    "Nilai Remedial (Pasca-Remedial)": pasca,
+                    "Perubahan (+/-)": selisih,
+                    "Tanggal Remedial": g.tanggalRemedial || "-",
+                    KKM: batas,
+                    Status: g.nilai >= batas ? "Tuntas" : "Belum Tuntas",
                 };
             });
-            exportToExcel(rows, `Remidial_KKM${kkm}.xlsx`, "Remidial");
+            exportToExcel(
+                rows,
+                subTab === "riwayat" ? `Laporan_Pra_Pasca_Remedial_KKM${batas}.xlsx` : `Daftar_Perlu_Remedial_KKM${batas}.xlsx`,
+                subTab === "riwayat" ? "Laporan Remedial" : "Perlu Remedial"
+            );
         };
+        const segBtn = (aktif) => ({
+            ...btnGhost,
+            background: aktif ? "#18181B" : "#FFFFFF",
+            color: aktif ? "#FFFFFF" : "#3F3F46",
+            border: `1px solid ${aktif ? "#18181B" : "#D4D4D8"}`,
+        });
         return (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
+            React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+                React.createElement("button", { style: segBtn(subTab === "perlu"), onClick: () => setSubTab("perlu") },
+                    React.createElement(AlertTriangle, { size: 15 }),
+                    ` Perlu Remidial (${daftarRemidial.length})`),
+                React.createElement("button", { style: segBtn(subTab === "riwayat"), onClick: () => setSubTab("riwayat") },
+                    React.createElement(ClipboardCheck, { size: 15 }),
+                    ` Riwayat Pra & Pasca Remedial (${riwayatRemedialList.length})`)),
             React.createElement("div", { style: { ...card, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" } },
                 React.createElement("div", { style: { minWidth: 150 } },
                     React.createElement("label", { style: label }, "Kelas"),
@@ -2848,17 +3560,17 @@
                 React.createElement("div", { style: { marginLeft: "auto" } },
                     React.createElement("button", { style: btnGhost, onClick: unduhExcel },
                         React.createElement(Download, { size: 15 }),
-                        " Unduh Excel"))),
-            React.createElement("div", { style: card },
+                        subTab === "riwayat" ? " Unduh Laporan Pra-Pasca (Excel)" : " Unduh Daftar Remidial"))),
+            subTab === "perlu" ? (React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } },
                     "Siswa Perlu Remidial (Nilai < ",
-                    kkm,
+                    batas,
                     ")"),
                 React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } },
                     daftarRemidial.length,
                     " entri nilai dari ",
                     jumlahSiswaTerdampak,
-                    " siswa di bawah KKM. Edit nilai langsung di sini setelah remedial \u2014 perubahan ini memperbarui data yang sama dengan menu Input Nilai."),
+                    " siswa di bawah KKM. Nilai asli pra-remedial akan tetap tersimpan otomatis saat Bapak menginput nilai perbaikan."),
                 daftarRemidial.length === 0 ? (React.createElement(EmptyState, { icon: Check, title: "Tidak ada siswa di bawah KKM", hint: "Semua nilai pada filter ini sudah memenuhi batas KKM" })) : (React.createElement("div", { style: { overflowX: "auto" } },
                     React.createElement("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 13 } },
                         React.createElement("thead", null,
@@ -2866,32 +3578,60 @@
                                 React.createElement("th", { style: th }, "Siswa"),
                                 React.createElement("th", { style: th }, "Kelas"),
                                 React.createElement("th", { style: th }, "Jenis"),
-                                React.createElement("th", { style: th }, "Nilai"),
-                                React.createElement("th", { style: th }, "Tanggal"),
+                                React.createElement("th", { style: th }, "Nilai Asli"),
+                                React.createElement("th", { style: th }, "Nilai Remedial"),
+                                React.createElement("th", { style: th }, "Tgl Remedial"),
                                 React.createElement("th", { style: th }, "Keterangan"),
                                 React.createElement("th", { style: th }))),
                         React.createElement("tbody", null, daftarRemidial.map((g) => {
                             const s = students.find((x) => x.id === g.studentId);
                             const sedangEdit = editingId === g.id;
+                            const pra = g.nilaiAsli !== undefined ? g.nilaiAsli : g.nilai;
                             return (React.createElement("tr", { key: g.id, style: { borderTop: "1px solid #F4F4F5", background: sedangEdit ? "#FAFAFA" : "transparent" } },
-                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, (s === null || s === void 0 ? void 0 : s.nama) || "(dihapus)"),
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s ? React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa }) : "(dihapus)"),
                                 React.createElement("td", { style: td }, g.kelas),
                                 React.createElement("td", { style: td }, g.jenis),
-                                React.createElement("td", { style: td }, sedangEdit ? (React.createElement("input", { type: "number", min: 0, max: 100, value: editNilai, onChange: (e) => setEditNilai(e.target.value), style: { ...inputStyle, width: 70, padding: "6px 6px", textAlign: "center" } })) : (React.createElement("span", { style: { fontWeight: 700, color: "#D9534F" } }, g.nilai))),
-                                React.createElement("td", { style: td }, g.tanggal),
+                                React.createElement("td", { style: { ...td, fontWeight: 700, color: "#D9534F" } }, pra),
+                                React.createElement("td", { style: td }, sedangEdit ? (React.createElement("input", { type: "number", min: 0, max: 100, value: editNilai, onChange: (e) => setEditNilai(e.target.value), style: { ...inputStyle, width: 72, padding: "6px 6px", textAlign: "center" } })) : (g.nilaiRemedial !== undefined ? React.createElement("span", { style: { fontWeight: 700, color: "#D9534F" } }, g.nilaiRemedial) : "-")),
+                                React.createElement("td", { style: td }, sedangEdit ? (React.createElement("input", { type: "date", value: editTanggalRem, onChange: (e) => setEditTanggalRem(e.target.value), style: { ...inputStyle, width: 140, padding: "5px 6px" } })) : (g.tanggalRemedial || "-")),
                                 React.createElement("td", { style: { ...td, color: "#71717A" } }, g.keterangan || "-"),
                                 React.createElement("td", { style: td }, sedangEdit ? (React.createElement("div", { style: { display: "flex", gap: 8 } },
-                                    React.createElement("button", { onClick: () => simpanEdit(g), style: { border: "none", background: "none", color: "#2F8F7A" } },
-                                        React.createElement(Check, { size: 16 })),
-                                    React.createElement("button", { onClick: batalEdit, style: { border: "none", background: "none", color: "#71717A" } },
-                                        React.createElement(X, { size: 16 })))) : (React.createElement("button", { onClick: () => mulaiEdit(g), style: { border: "none", background: "none", color: "#4C7DE0" } },
-                                    React.createElement(Pencil, { size: 15 }))))));
+                                    React.createElement("button", { onClick: () => simpanEdit(g), style: { border: "none", background: "none", color: "#2F8F7A" }, title: "Simpan remedial" }, React.createElement(Check, { size: 16 })),
+                                    React.createElement("button", { onClick: batalEdit, style: { border: "none", background: "none", color: "#71717A" }, title: "Batal" }, React.createElement(X, { size: 16 })))) : (React.createElement("button", { onClick: () => mulaiEdit(g), style: { border: "none", background: "none", color: "#4C7DE0" }, title: "Input nilai remedial" }, React.createElement(Pencil, { size: 15 }))))));
+                        }))))))) : (React.createElement("div", { style: card },
+                React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Laporan Perbandingan Nilai Pra- & Pasca-Remedial"),
+                React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginBottom: 12 } }, "Menampilkan seluruh riwayat perbaikan nilai siswa sebagai bukti pelaksanaan program remedial (supervisi / administrasi Kurikulum Merdeka)."),
+                riwayatRemedialList.length === 0 ? (React.createElement(EmptyState, { icon: ClipboardCheck, title: "Belum ada riwayat remedial", hint: "Riwayat otomatis tercatat setelah Bapak menginput nilai perbaikan di tab Perlu Remidial" })) : (React.createElement("div", { style: { overflowX: "auto" } },
+                    React.createElement("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 13 } },
+                        React.createElement("thead", null,
+                            React.createElement("tr", { style: { textAlign: "left", color: "#71717A" } },
+                                React.createElement("th", { style: th }, "Siswa"),
+                                React.createElement("th", { style: th }, "Kelas"),
+                                React.createElement("th", { style: th }, "Penilaian"),
+                                React.createElement("th", { style: th }, "Nilai Asli"),
+                                React.createElement("th", { style: th }, "Pasca Remedial"),
+                                React.createElement("th", { style: th }, "Selisih"),
+                                React.createElement("th", { style: th }, "Tgl Remedial"),
+                                React.createElement("th", { style: th }, "Status"))),
+                        React.createElement("tbody", null, riwayatRemedialList.map((g) => {
+                            const s = students.find((x) => x.id === g.studentId);
+                            const selisih = Number((g.nilaiRemedial - g.nilaiAsli).toFixed(1));
+                            const tuntas = g.nilaiRemedial >= batas;
+                            return (React.createElement("tr", { key: g.id, style: { borderTop: "1px solid #F4F4F5" } },
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s ? React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa }) : "(dihapus)"),
+                                React.createElement("td", { style: td }, g.kelas),
+                                React.createElement("td", { style: td }, `${g.jenis}${g.keterangan ? ` · ${g.keterangan}` : ""}`),
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: "#D9534F" } }, g.nilaiAsli),
+                                React.createElement("td", { style: { ...td, fontWeight: 700, color: tuntas ? "#2F8F7A" : "#D9534F" } }, g.nilaiRemedial),
+                                React.createElement("td", { style: { ...td, fontWeight: 600, color: selisih >= 0 ? "#2F8F7A" : "#D9534F" } }, `${selisih >= 0 ? "+" : ""}${selisih}`),
+                                React.createElement("td", { style: td }, g.tanggalRemedial || "-"),
+                                React.createElement("td", { style: td }, React.createElement("span", { style: { fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 99, background: tuntas ? "#EAF6F2" : "#FDECEA", color: tuntas ? "#2F8F7A" : "#D9534F" } }, tuntas ? "Tuntas" : "Belum Tuntas"))));
                         }))))))));
     }
     // ----------------------------------------------------------------------------
     // Rapor
     // ----------------------------------------------------------------------------
-    function Rapor({ classes, students, grades, bobot, raporNilai, profil, tahunAjaran, onSaveBobot, onSaveRapor, notify }) {
+    function Rapor({ classes, students, grades, bobot, raporNilai, deskripsiRapor, profil, tahunAjaran, onSaveBobot, onSaveRapor, onSaveDeskripsi, onPilihSiswa, notify }) {
         const [lmList, setLmList] = useState(["", "", "", ""]);
         const [bukaLm, setBukaLm] = useState(false);
         useEffect(() => {
@@ -2906,7 +3646,8 @@
             notify("Daftar Lingkup Materi (LM 1–4) tersimpan untuk header Excel");
         };
         const [kelas, setKelas] = useState(classes[0] || "");
-        const [mode, setMode] = useState("rapor"); // "rapor" | "katrol"
+        const [mode, setMode] = useState("rapor"); // "rapor" | "katrol" | "deskripsi"
+        const [editDeskripsi, setEditDeskripsi] = useState({});
         const [localBobot, setLocalBobot] = useState(bobot);
         const [kkm, setKkm] = useState(75);
         const [editValues, setEditValues] = useState({}); // { studentId: "nilai akhir" }
@@ -3185,10 +3926,38 @@
             });
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "SUMATIF");
+            const rowsDesk = [];
+            targetKelas.forEach((k) => {
+                const hasilD = hitungDeskripsiKelas({
+                    namaKelas: k, students, grades, bobot: localBobot, raporNilai,
+                    activeKelas: kelas, activeKomponenEdit: komponenEdit, lmList, kkm: batasKkm,
+                });
+                hasilD.forEach((item, idx) => {
+                    const lokalD = (k === kelas && editDeskripsi[item.student.id]) ? editDeskripsi[item.student.id] : null;
+                    const simpanD = (deskripsiRapor && deskripsiRapor[item.student.id]) || {};
+                    const dAtas = lokalD && lokalD.tertinggi !== undefined ? lokalD.tertinggi : (simpanD.tertinggi !== undefined ? simpanD.tertinggi : item.tertinggi);
+                    const dBawah = lokalD && lokalD.terendah !== undefined ? lokalD.terendah : (simpanD.terendah !== undefined ? simpanD.terendah : item.terendah);
+                    rowsDesk.push({
+                        No: idx + 1,
+                        Kelas: k,
+                        NIS: item.student.nis || "-",
+                        "Nama Siswa": item.student.nama,
+                        "NA LM 1": item.naPerLm[0].na !== null ? Math.round(item.naPerLm[0].na) : "-",
+                        "NA LM 2": item.naPerLm[1].na !== null ? Math.round(item.naPerLm[1].na) : "-",
+                        "NA LM 3": item.naPerLm[2].na !== null ? Math.round(item.naPerLm[2].na) : "-",
+                        "NA LM 4": item.naPerLm[3].na !== null ? Math.round(item.naPerLm[3].na) : "-",
+                        "Deskripsi Capaian Tertinggi": dAtas || "-",
+                        "Deskripsi Capaian Terendah": dBawah || "-",
+                    });
+                });
+            });
+            const wsDesk = XLSX.utils.json_to_sheet(rowsDesk);
+            wsDesk["!cols"] = [{ wch: 5 }, { wch: 8 }, { wch: 14 }, { wch: 26 }, { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 50 }, { wch: 50 }];
+            XLSX.utils.book_append_sheet(wb, wsDesk, "Deskripsi e-Rapor");
             const mapelFile = String((profil && profil.mataPelajaran) || "MAPEL").replace(/[^a-zA-Z0-9_-]+/g, "_");
             const labelFile = semuaKelas ? "SEMUA_KELAS" : `KELAS_${kelas}`;
             XLSX.writeFile(wb, `DAFTAR_NILAI_SUMATIF_${mapelFile}_${labelFile}.xlsx`);
-            notify(`Daftar nilai sumatif (${semuaKelas ? targetKelas.join(", ") : "Kelas " + kelas}) berhasil diunduh`);
+            notify(`Daftar nilai sumatif + Deskripsi e-Rapor (${semuaKelas ? targetKelas.join(", ") : "Kelas " + kelas}) berhasil diunduh`);
         };
         // Ekspor hasil katrol dalam format Daftar Nilai Sumatif:
         // Sheet 1 ("Hasil Katrol") = nilai sesudah katrol/edit + penanda warna biru lembut pada sel yang berubah;
@@ -3260,6 +4029,60 @@
         }));
         const stickyTd = { ...td, position: "sticky", left: 0, background: "#FFFFFF", borderRight: "1px solid #E4E4E7", zIndex: 1, fontWeight: 600, color: "#18181B", minWidth: 150 };
         const stickyTh = { ...th, position: "sticky", left: 0, background: "#FAFAFA", borderRight: "1px solid #E4E4E7", zIndex: 2, minWidth: 150 };
+        const hasilDeskripsiAuto = useMemo(() => {
+            if (!kelas)
+                return [];
+            return hitungDeskripsiKelas({
+                namaKelas: kelas, students, grades, bobot: localBobot, raporNilai,
+                activeKelas: kelas, activeKomponenEdit: komponenEdit, lmList, kkm: batasKkm,
+            });
+        }, [kelas, students, grades, localBobot, raporNilai, komponenEdit, lmList, batasKkm]);
+        useEffect(() => {
+            const next = {};
+            hasilDeskripsiAuto.forEach((h) => {
+                const saved = (deskripsiRapor && deskripsiRapor[h.student.id]) || {};
+                next[h.student.id] = {
+                    tertinggi: saved.tertinggi !== undefined ? saved.tertinggi : h.tertinggi,
+                    terendah: saved.terendah !== undefined ? saved.terendah : h.terendah,
+                };
+            });
+            setEditDeskripsi(next);
+        }, [hasilDeskripsiAuto, deskripsiRapor]);
+        const ubahDeskripsiSiswa = (sid, field, val) => {
+            setEditDeskripsi((prev) => ({ ...prev, [sid]: { ...(prev[sid] || {}), [field]: val } }));
+        };
+        const generateUlangDeskripsi = () => {
+            const next = {};
+            hasilDeskripsiAuto.forEach((h) => {
+                next[h.student.id] = { tertinggi: h.tertinggi, terendah: h.terendah };
+            });
+            setEditDeskripsi(next);
+            notify("Deskripsi e-Rapor digenerate ulang dari capaian LM 1–4 — klik Simpan Deskripsi");
+        };
+        const simpanDeskripsi = async () => {
+            if (!onSaveDeskripsi)
+                return;
+            const nextAll = { ...(deskripsiRapor || {}) };
+            siswaKelas.forEach((s) => {
+                if (editDeskripsi[s.id]) {
+                    nextAll[s.id] = {
+                        tertinggi: editDeskripsi[s.id].tertinggi || "",
+                        terendah: editDeskripsi[s.id].terendah || "",
+                    };
+                }
+            });
+            await onSaveDeskripsi(nextAll);
+            notify("Deskripsi capaian kompetensi (e-Rapor) tersimpan");
+        };
+        const salinTeks = (teks, labelInfo) => {
+            if (!teks) {
+                notify("Teks deskripsi masih kosong");
+                return;
+            }
+            if (navigator.clipboard)
+                navigator.clipboard.writeText(teks);
+            notify(`${labelInfo} disalin ke clipboard`);
+        };
         const segBtn = (aktif) => ({
             ...btnGhost,
             background: aktif ? "#18181B" : "#FFFFFF",
@@ -3267,13 +4090,16 @@
             border: `1px solid ${aktif ? "#18181B" : "#D4D4D8"}`,
         });
         return (React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
-            React.createElement("div", { style: { display: "flex", gap: 8 } },
+            React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
                 React.createElement("button", { style: segBtn(mode === "rapor"), onClick: () => setMode("rapor") },
                     React.createElement(GraduationCap, { size: 15 }),
                     " Rapor"),
                 React.createElement("button", { style: segBtn(mode === "katrol"), onClick: () => setMode("katrol") },
                     React.createElement(Pencil, { size: 15 }),
-                    " Katrol Nilai")),
+                    " Katrol Nilai"),
+                React.createElement("button", { style: segBtn(mode === "deskripsi"), onClick: () => setMode("deskripsi") },
+                    React.createElement(Sparkles, { size: 15 }),
+                    " Deskripsi e-Rapor")),
             React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } }, "Bobot Penilaian Rapor"),
                 React.createElement("div", { style: { fontSize: 12.5, color: "#71717A", marginBottom: 14 } }, "Atur persentase bobot tiap jenis nilai untuk perhitungan nilai akhir rapor. Total idealnya 100%."),
@@ -3379,7 +4205,50 @@
                     React.createElement("button", { style: btnGhost, onClick: () => unduhHasilKatrol(true) },
                         React.createElement(FileSpreadsheet, { size: 15 }),
                         " Ekspor Katrol Semua Kelas")))),
-            React.createElement("div", { style: card },
+            mode === "deskripsi" ? (React.createElement("div", { style: card },
+                React.createElement("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap", marginBottom: 10 } },
+                    React.createElement("div", null,
+                        React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, color: "#18181B" } },
+                            "Generator Deskripsi Capaian Kompetensi (e-Rapor) — Kelas ",
+                            kelas || "-"),
+                        React.createElement("div", { style: { fontSize: 12, color: "#71717A", marginTop: 3 } },
+                            "Kalimat otomatis disusun dari perbandingan nilai tertinggi & terendah Lingkup Materi (LM 1–4). Isi judul materi pada tombol ",
+                            React.createElement("b", null, "Atur LM 1–4"),
+                            " di atas agar kalimat lebih spesifik.")),
+                    React.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+                        React.createElement("button", { style: btnGhost, onClick: generateUlangDeskripsi },
+                            React.createElement(RefreshCw, { size: 15 }),
+                            " Generate Ulang"),
+                        React.createElement("button", { style: btnPrimary, onClick: simpanDeskripsi },
+                            React.createElement(Save, { size: 15 }),
+                            " Simpan Deskripsi"))),
+                lmList.every((x) => !String(x || "").trim()) && React.createElement("div", { style: { padding: "10px 12px", borderRadius: 10, background: "#FDF3E7", border: "1px solid #F3DFC0", fontSize: 12.5, color: "#8A5A1E", marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" } },
+                    React.createElement("span", null, "Nama Lingkup Materi (LM 1–4) belum diisi. Isi dulu agar deskripsi e-Rapor mencantumkan topik materi IPA secara otomatis."),
+                    React.createElement("button", { style: { ...btnGhost, padding: "5px 10px", fontSize: 12 }, onClick: () => setBukaLm(true) }, "Isi LM 1–4 Sekarang")),
+                !kelas ? (React.createElement(EmptyState, { icon: GraduationCap, title: "Pilih kelas terlebih dahulu" })) : hasilDeskripsiAuto.length === 0 ? (React.createElement(EmptyState, { icon: Users, title: "Belum ada siswa di kelas ini" })) : (React.createElement("div", { style: { overflowX: "auto" } },
+                    React.createElement("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: 12.5 } },
+                        React.createElement("thead", null,
+                            React.createElement("tr", { style: { textAlign: "left", color: "#71717A" } },
+                                React.createElement("th", { style: { ...th, minWidth: 155 } }, "Siswa & NA LM 1–4"),
+                                React.createElement("th", { style: { ...th, minWidth: 250 } }, "Deskripsi Capaian Tertinggi"),
+                                React.createElement("th", { style: { ...th, minWidth: 250 } }, "Deskripsi Capaian Terendah"))),
+                        React.createElement("tbody", null, hasilDeskripsiAuto.map((item, idx) => {
+                            const s = item.student;
+                            const ed = editDeskripsi[s.id] || { tertinggi: item.tertinggi, terendah: item.terendah };
+                            return (React.createElement("tr", { key: s.id, style: { borderTop: idx === 0 ? "none" : "1px solid #F4F4F5", verticalAlign: "top" } },
+                                React.createElement("td", { style: td },
+                                    React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa }),
+                                    React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 4, marginTop: 6 } }, item.naPerLm.map((lm) => React.createElement("span", {
+                                        key: lm.lmLabel,
+                                        style: { fontSize: 10.5, fontWeight: 600, padding: "2px 6px", borderRadius: 6, background: lm.na === null ? "#F4F4F5" : lm.na < batasKkm ? "#FDECEA" : "#EAF6F2", color: lm.na === null ? "#A1A1AA" : lm.na < batasKkm ? "#D9534F" : "#2F8F7A" },
+                                    }, `${lm.lmLabel}: ${lm.na === null ? "-" : Math.round(lm.na)}`)))),
+                                React.createElement("td", { style: td },
+                                    React.createElement("textarea", { rows: 3, value: ed.tertinggi || "", onChange: (e) => ubahDeskripsiSiswa(s.id, "tertinggi", e.target.value), placeholder: "Belum ada nilai LM", style: { ...inputStyle, fontSize: 12.5, padding: "7px 9px", resize: "vertical" } }),
+                                    React.createElement("button", { style: { ...btnGhost, marginTop: 6, padding: "4px 9px", fontSize: 11.5 }, onClick: () => salinTeks(ed.tertinggi, `Capaian tertinggi ${s.nama}`) }, React.createElement(Copy, { size: 12 }), " Salin")),
+                                React.createElement("td", { style: td },
+                                    React.createElement("textarea", { rows: 3, value: ed.terendah || "", onChange: (e) => ubahDeskripsiSiswa(s.id, "terendah", e.target.value), placeholder: "Belum ada nilai LM", style: { ...inputStyle, fontSize: 12.5, padding: "7px 9px", resize: "vertical" } }),
+                                    React.createElement("button", { style: { ...btnGhost, marginTop: 6, padding: "4px 9px", fontSize: 11.5 }, onClick: () => salinTeks(ed.terendah, `Capaian terendah ${s.nama}`) }, React.createElement(Copy, { size: 12 }), " Salin"))));
+                        }))))))) : React.createElement("div", { style: card },
                 React.createElement("div", { style: { fontWeight: 700, fontSize: 14.5, marginBottom: 4, color: "#18181B" } },
                     mode === "katrol" ? "Katrol Nilai" : "Rapor",
                     " Kelas ",
@@ -3409,7 +4278,7 @@
                         React.createElement("tbody", null, siswaKelas.map((s, idx) => {
                             var _a;
                             return (React.createElement("tr", { key: s.id, style: { borderTop: idx === 0 ? "none" : "1px solid #F4F4F5" } },
-                                React.createElement("td", { style: stickyTd }, s.nama),
+                                React.createElement("td", { style: stickyTd }, React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa })),
                                 mode === "katrol"
                                     ? kolom.map((c) => (React.createElement("td", { key: c.key, style: { ...td, textAlign: "center" } },
                                         React.createElement("input", { type: "number", min: 0, max: 100, value: efektifStr(s.id, c), onChange: (e) => ubahKomponen(s.id, c.key, e.target.value), placeholder: "-", style: gayaNilai(efektifStr(s.id, c), diubah(s.id, c)) }))))
@@ -3430,7 +4299,7 @@
     // ----------------------------------------------------------------------------
     // Admin Siswa
     // ----------------------------------------------------------------------------
-    function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveTahunAjaran, notify, }) {
+    function AdminSiswa({ classes, students, attendance, grades, journal, profil, logoKustom, onSaveLogoKustom, jadwal, bobotRapor, raporNilai, catatanSiswa, poinKeaktifan, deskripsiRapor, tahunAjaran, efekKaca, onUbahKaca, libur, pengOtomatis, onSaveLibur, onSavePengOtomatis, onSaveLogOtomatis, onSaveClasses, onSaveStudents, onSaveAttendance, onSaveGrades, onSaveJournal, onSaveProfil, onSaveJadwal, onSaveBobotRapor, onSaveRaporNilai, onSaveCatatanSiswa, onSavePoinKeaktifan, onSaveDeskripsiRapor, onSaveTahunAjaran, onPilihSiswa, notify, }) {
         const [newClass, setNewClass] = useState("");
         const [filterKelas, setFilterKelas] = useState("Semua");
         const [form, setForm] = useState({ nama: "", nis: "", kelas: classes[0] || "", jenisKelamin: "L" });
@@ -3606,8 +4475,15 @@
             await onSaveGrades([]);
             await onSaveJournal([]);
             await onSaveJadwal([]);
+            const idsAktif = new Set(siswaBaru.map((s) => s.id));
             await onSaveRaporNilai([]);
             await onSaveLogOtomatis([]);
+            if (onSaveCatatanSiswa)
+                await onSaveCatatanSiswa((catatanSiswa || []).filter((c) => idsAktif.has(c.studentId)));
+            if (onSavePoinKeaktifan)
+                await onSavePoinKeaktifan({});
+            if (onSaveDeskripsiRapor)
+                await onSaveDeskripsiRapor({});
             await onSaveTahunAjaran(tahunBaru);
             setFormTahunAktif(tahunBaru);
             setMemprosesKenaikan(false);
@@ -3627,7 +4503,10 @@
             { label: "Jadwal Mengajar", ukuran: ukuranData(jadwal) },
             { label: "Bobot Rapor", ukuran: ukuranData(bobotRapor) },
             { label: "Nilai Rapor", ukuran: ukuranData(raporNilai) },
-        ], [students, classes, attendance, grades, journal, profil, jadwal, bobotRapor, raporNilai]);
+            { label: "Catatan Anekdot Siswa", ukuran: ukuranData(catatanSiswa) },
+            { label: "Poin Keaktifan", ukuran: ukuranData(poinKeaktifan) },
+            { label: "Deskripsi e-Rapor", ukuran: ukuranData(deskripsiRapor) },
+        ], [students, classes, attendance, grades, journal, profil, logoKustom, jadwal, bobotRapor, raporNilai, catatanSiswa, poinKeaktifan, deskripsiRapor]);
         const totalUkuranPenyimpanan = daftarPenyimpanan.reduce((a, b) => a + b.ukuran, 0);
         const BATAS_PER_JENIS = 5 * 1024 * 1024; // 5MB, batas per key yang diketahui
         const jadwalTerurut = useMemo(() => {
@@ -3762,7 +4641,7 @@
         const unduhBackup = () => {
             const backup = {
                 aplikasi: "Perangkat Mengajar Pak Azis",
-                versi: 3,
+                versi: 4,
                 dibuatPada: new Date().toISOString(),
                 classes,
                 students,
@@ -3774,6 +4653,9 @@
                 jadwal,
                 bobotRapor,
                 raporNilai,
+                catatanSiswa,
+                poinKeaktifan,
+                deskripsiRapor,
                 libur,
                 pengOtomatis,
             };
@@ -3848,6 +4730,12 @@
                 await onSaveLibur(data.libur);
             if (data.pengOtomatis)
                 await onSavePengOtomatis({ ...PENG_OTOMATIS_DEFAULT, ...data.pengOtomatis });
+            if (Array.isArray(data.catatanSiswa) && onSaveCatatanSiswa)
+                await onSaveCatatanSiswa(data.catatanSiswa);
+            if (data.poinKeaktifan && typeof data.poinKeaktifan === "object" && onSavePoinKeaktifan)
+                await onSavePoinKeaktifan(data.poinKeaktifan);
+            if (data.deskripsiRapor && typeof data.deskripsiRapor === "object" && onSaveDeskripsiRapor)
+                await onSaveDeskripsiRapor(data.deskripsiRapor);
             setMemulihkan(false);
             setPulihkanSiap(null);
             notify("Data berhasil dipulihkan dari backup");
@@ -4262,7 +5150,7 @@
                                 React.createElement("th", { style: th }, "L/P"),
                                 React.createElement("th", { style: th }))),
                         React.createElement("tbody", null, daftar.map((s) => (React.createElement("tr", { key: s.id, style: { borderTop: "1px solid #F4F4F5" } },
-                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, s.nama),
+                            React.createElement("td", { style: { ...td, fontWeight: 600, color: "#18181B" } }, React.createElement(NamaSiswaLink, { studentId: s.id, nama: s.nama, onPilihSiswa: onPilihSiswa })),
                             React.createElement("td", { style: td }, s.nis || "-"),
                             React.createElement("td", { style: td }, s.kelas),
                             React.createElement("td", { style: td }, s.jenisKelamin),
