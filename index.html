@@ -17,39 +17,26 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" onerror="document.write('<script src=https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js><\/script>')"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" onerror="document.write('<script src=https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js><\/script>')"></script>
 <script>
-  // Penyimpanan data: disimpan di browser perangkat ini (localStorage), dengan cadangan di memori
-  // bila localStorage tidak tersedia. Data TIDAK dikirim ke server mana pun.
+  // Penyimpanan data: Firebase Firestore per akun Google. Aplikasi menunggu login dulu (window.__siap).
   (function () {
-    var memori = {};
-    var PREFIX = "pm:";
-    function bacaLS(k) { try { return window.localStorage.getItem(PREFIX + k); } catch (e) { return null; } }
-    function tulisLS(k, v) { try { window.localStorage.setItem(PREFIX + k, v); return true; } catch (e) { return false; } }
+    var cache = {}, uid = null, tulis = null;
+    window.__siap = new Promise(function (ok) { window.__bukaPenyimpanan = function (u, data, fnTulis) { uid = u; cache = data; tulis = fnTulis; ok(); }; });
     window.storage = {
-      get: function (k) {
-        return new Promise(function (ok, gagal) {
-          var v = bacaLS(k);
-          if (v === null && memori[k] !== undefined) v = memori[k];
-          if (v === null || v === undefined) gagal(new Error("tidak ada"));
-          else ok({ key: k, value: v, shared: false });
-        });
-      },
-      set: function (k, v) {
-        return new Promise(function (ok) {
-          memori[k] = v;
-          tulisLS(k, v);
-          ok({ key: k, value: v, shared: false });
-        });
-      },
-      delete: function (k) {
-        return new Promise(function (ok) {
-          delete memori[k];
-          try { window.localStorage.removeItem(PREFIX + k); } catch (e) {}
-          ok({ key: k, deleted: true, shared: false });
-        });
-      }
+      get: function (k) { return window.__siap.then(function () { if (cache[k] === undefined) throw new Error("tidak ada"); return { key: k, value: cache[k], shared: false }; }); },
+      set: function (k, v) { return window.__siap.then(function () { cache[k] = v; tulis(k, v); return { key: k, value: v, shared: false }; }); },
+      delete: function (k) { return window.__siap.then(function () { delete cache[k]; tulis(k, null); return { key: k, deleted: true, shared: false }; }); }
     };
   })();
 </script>
+<style>
+  #gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f1f5f9;font-family:system-ui,sans-serif;padding:20px}
+  #gate .kotak{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:32px 24px;max-width:360px;width:100%;text-align:center}
+  #gate h1{font-size:20px;margin:0 0 6px;color:#0f172a} #gate p{font-size:14px;color:#475569;margin:0 0 20px;line-height:1.5}
+  #gate button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:#0f172a;cursor:pointer}
+  #gate button:disabled{opacity:.6} #gate .err{color:#b91c1c;font-size:13px;margin-top:14px}
+  #akun{position:fixed;left:8px;bottom:8px;z-index:9999;background:#fffffff0;border:1px solid #cbd5e1;border-radius:999px;padding:4px 6px 4px 12px;font:12px system-ui,sans-serif;color:#334155;display:none;align-items:center;gap:8px;max-width:calc(100vw - 16px)}
+  #akun span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px} #akun button{border:0;background:#e2e8f0;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+</style>
 </head>
 <body>
 <div id="root"><div id="muat">Memuat aplikasi… (perlu koneksi internet saat pertama dibuka)</div></div>
@@ -4561,6 +4548,72 @@
     document.getElementById("muat").textContent =
       "Pustaka aplikasi belum berhasil dimuat. Periksa koneksi internet atau coba jaringan lain. Komponen yang belum tersedia: " + [!window.React && "React", !window.ReactDOM && "React DOM", !window.XLSX && "Excel (XLSX)"].filter(Boolean).join(", ") + ".";
   }
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// === ISI DENGAN KONFIGURASI FIREBASE ANDA (Project settings > Your apps > Web app) ===
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB40e-OlT_ECfEfM61v13Ka3NB7jGzCgDE",
+  authDomain: "aplikasi-perangkat-mengajar.firebaseapp.com",
+  projectId: "aplikasi-perangkat-mengajar",
+  storageBucket: "aplikasi-perangkat-mengajar.firebasestorage.app",
+  messagingSenderId: "427956083207",
+  appId: "1:427956083207:web:0d9a2c4bb23d01993b28a2"
+};
+
+const gate = document.createElement("div");
+gate.id = "gate";
+gate.innerHTML = '<div class="kotak"><h1>Perangkat Mengajar</h1><p>Masuk dengan akun Google agar data tersimpan di akun Anda dan bisa dibuka dari perangkat mana pun.</p><button id="btnMasuk"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Masuk dengan Google</button><div class="err" id="gateErr"></div></div>';
+document.body.appendChild(gate);
+const btn = gate.querySelector("#btnMasuk"), err = gate.querySelector("#gateErr");
+
+if (FIREBASE_CONFIG.apiKey.startsWith("ISI_")) {
+  err.textContent = "Konfigurasi Firebase belum diisi di index.html."; btn.disabled = true;
+} else {
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const db = initializeFirestore(app, { localCache: persistentLocalCache() });
+  btn.onclick = async () => {
+    err.textContent = ""; btn.disabled = true;
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (e) { err.textContent = "Gagal masuk: " + (e.code || e.message); btn.disabled = false; }
+  };
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { gate.style.display = "flex"; btn.disabled = false; return; }
+    btn.disabled = true; btn.textContent = "Memuat data…";
+    try {
+      const kol = collection(db, "pengguna", user.uid, "data");
+      const snap = await getDocs(kol);
+      const data = {};
+      snap.forEach((d) => { data[d.id] = d.data().v; });
+      // Migrasi: bila akun masih kosong, unggah data lama dari browser ini (sekali)
+      if (snap.empty) {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("pm:")) { const id = k.slice(3), v = localStorage.getItem(k); data[id] = v; setDoc(doc(kol, id), { v }).catch(() => {}); }
+          }
+        } catch (e) {}
+      }
+      const tulis = (k, v) => {
+        const r = doc(kol, k);
+        (v === null ? deleteDoc(r) : setDoc(r, { v })).catch((e) => console.error("Gagal sinkron", k, e));
+      };
+      window.__bukaPenyimpanan(user.uid, data, tulis);
+      gate.style.display = "none";
+      const chip = document.createElement("div"); chip.id = "akun"; chip.style.display = "flex";
+      chip.innerHTML = '<span></span><button>Keluar</button>';
+      chip.querySelector("span").textContent = user.email;
+      chip.querySelector("button").onclick = async () => { await signOut(auth); location.reload(); };
+      document.body.appendChild(chip);
+    } catch (e) {
+      err.textContent = "Gagal memuat data: " + (e.code || e.message); btn.disabled = false; btn.textContent = "Coba lagi";
+    }
+  });
+}
 </script>
 </body>
 </html>
