@@ -34,8 +34,10 @@
   #gate h1{font-size:20px;margin:0 0 6px;color:#0f172a} #gate p{font-size:14px;color:#475569;margin:0 0 20px;line-height:1.5}
   #gate button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:#0f172a;cursor:pointer}
   #gate button:disabled{opacity:.6} #gate .err{color:#b91c1c;font-size:13px;margin-top:14px}
-  #akun{position:fixed;left:8px;bottom:8px;z-index:9999;background:#fffffff0;border:1px solid #cbd5e1;border-radius:999px;padding:4px 6px 4px 12px;font:12px system-ui,sans-serif;color:#334155;display:none;align-items:center;gap:8px;max-width:calc(100vw - 16px)}
-  #akun span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px} #akun button{border:0;background:#e2e8f0;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+  #akun{position:fixed;top:6px;right:10px;z-index:9999;background:#fffffff2;border:1px solid #cbd5e1;border-radius:999px;padding:3px 4px 3px 12px;font:12px system-ui,sans-serif;color:#334155;display:none;align-items:center;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  #akun .em{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64748b} #akun .st{font-weight:600;white-space:nowrap}
+  #akun button{border:0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer} #akun .sv{background:#2563eb;color:#fff} #akun .kl{background:#e2e8f0;color:#334155}
+  @media(max-width:640px){#akun .em{display:none}}
 </style>
 </head>
 <body>
@@ -4552,7 +4554,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, collection, getDocs, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, collection, getDocs, doc, setDoc, deleteDoc, waitForPendingWrites } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // === ISI DENGAN KONFIGURASI FIREBASE ANDA (Project settings > Your apps > Web app) ===
 const FIREBASE_CONFIG = {
@@ -4598,16 +4600,38 @@ if (FIREBASE_CONFIG.apiKey.startsWith("ISI_")) {
           }
         } catch (e) {}
       }
+      let pending = 0, chipStatus = null;
+      const tampil = (t, w) => { if (chipStatus) { chipStatus.textContent = t; chipStatus.style.color = w || "#475569"; } };
       const tulis = (k, v) => {
-        const r = doc(kol, k);
-        (v === null ? deleteDoc(r) : setDoc(r, { v })).catch((e) => console.error("Gagal sinkron", k, e));
+        const r = doc(kol, k); pending++; tampil("Menyimpan…");
+        (v === null ? deleteDoc(r) : setDoc(r, { v }))
+          .then(() => { pending--; if (!pending) tampil("Tersimpan ✓", "#15803d"); })
+          .catch((e) => { pending--; console.error("Gagal sinkron", k, e); tampil("Gagal menyimpan", "#b91c1c"); });
       };
+      window.addEventListener("beforeunload", (e) => { if (pending > 0) { e.preventDefault(); e.returnValue = ""; } });
       window.__bukaPenyimpanan(user.uid, data, tulis);
       gate.style.display = "none";
       const chip = document.createElement("div"); chip.id = "akun"; chip.style.display = "flex";
-      chip.innerHTML = '<span></span><button>Keluar</button>';
-      chip.querySelector("span").textContent = user.email;
-      chip.querySelector("button").onclick = async () => { await signOut(auth); location.reload(); };
+      chip.innerHTML = '<span class="em"></span><span class="st">Tersimpan ✓</span><button class="sv">Simpan</button><button class="kl">Keluar</button>';
+      chip.querySelector(".em").textContent = user.email;
+      chipStatus = chip.querySelector(".st"); chipStatus.style.color = "#15803d";
+      const sv = chip.querySelector(".sv");
+      sv.onclick = async () => {
+        sv.disabled = true; sv.textContent = "Menyimpan…"; tampil("Menyimpan…");
+        try {
+          await Promise.race([
+            Promise.all(Object.keys(data).map((k) => setDoc(doc(kol, k), { v: data[k] }))).then(() => waitForPendingWrites(db)),
+            new Promise((_, no) => setTimeout(() => no(new Error("batas waktu")), 20000))
+          ]);
+          const j = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          tampil("Tersimpan ✓ " + j, "#15803d"); sv.textContent = "✓ Tersimpan";
+        } catch (e) { tampil("Gagal, cek internet", "#b91c1c"); sv.textContent = "Simpan"; }
+        setTimeout(() => { sv.disabled = false; sv.textContent = "Simpan"; }, 2000);
+      };
+      chip.querySelector(".kl").onclick = async () => {
+        if (pending > 0 && !confirm("Masih ada data yang belum tersimpan. Tetap keluar?")) return;
+        await signOut(auth); location.reload();
+      };
       document.body.appendChild(chip);
     } catch (e) {
       err.textContent = "Gagal memuat data: " + (e.code || e.message); btn.disabled = false; btn.textContent = "Coba lagi";
